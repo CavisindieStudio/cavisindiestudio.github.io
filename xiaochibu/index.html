@@ -429,12 +429,17 @@ h3.sec + .hint { margin-bottom: 7px; }
   .cols.brk { grid-template-columns: minmax(0, 1fr); } .crews { --cb: 34px; } .crews .crew { grid-template-columns: 28px 4.4em minmax(30px, 1fr) calc(3 * var(--cb) + 2 * var(--cg)) 4em; gap: 0 5px; } .crews .crew .pt.xs { width: 28px; height: 28px; } .evc.rcget { grid-template-columns: minmax(0, 176px) minmax(0, 1fr); } .rcget .paper img { width: 100%; height: auto; } .rcget .paper p { text-wrap: balance; }
 }
 /* 標題：直拿手機的畫面比較窄，選單收窄一點，門口才看得到店裡 */
-@container (max-width: 700px) and (min-height: 331px) { #title { padding-left: calc(var(--sl) + 22px); } #title .menu { width: 200px; } #title .in { width: 216px; gap: 10px; } #title .foot { line-height: 1.5; } #title .logo .big { --s: clamp(44px, min(10.4cqw, 21cqh), 62px); } #title .in:has(#reel:not([hidden]), #saves:not([hidden])) :is(.foot, .sub) { display: none; } #title #saves .sl { max-height: 38cqh; } }
+@container (max-width: 700px) and (min-height: 300px) { #title { padding-left: calc(var(--sl) + 22px); } #title .menu { width: 200px; } #title .in { width: 216px; gap: 10px; } #title .foot { line-height: 1.5; } #title .logo .big { --s: clamp(44px, min(10.4cqw, 21cqh), 62px); } #title .in:has(#reel:not([hidden]), #saves:not([hidden])) :is(.foot, .sub) { display: none; } #title #saves .sl { max-height: 38cqh; } }
 @container (max-width: 700px) { #title .duo { gap: 5px; } #title .duo .btn { padding-inline: 1px; } }
+/* 標題：手機橫拿，招牌、間距、按鈕收緊，整欄才放得進畫面 */
+@container (min-height: 300px) and (max-height: 394px) { #title .in { gap: 8px; } #title .menu { gap: 7px; } #title .logo .big { --s: 56px; } #title .menu .btn { min-height: 38px; } #title #reel { gap: 6px; } #title .in:has(#reel:not([hidden]), #saves:not([hidden])) :is(.foot, .sub, #save-note) { display: none; } }
+@container (min-height: 300px) and (max-height: 372px) { #title .in { gap: 7px; } #title .logo .big { --s: clamp(42px, 15.4cqh, 56px); } #title .menu .btn { min-height: 36px; padding-top: 4px; padding-bottom: 4px; } #title #reel .btn { min-height: 34px; } #title #saves .sl { max-height: 42cqh; } #title #saves .sl .btn { min-height: 38px; } }
+@container (min-height: 300px) and (max-height: 345px) { #title .foot { display: none; } }
+#save-note span { display: inline-block; }
 /* ---------- 很矮的畫面：手機橫拿，網站自己的列又佔掉一截 ---------- */
-@container (max-height: 330px) {
+@container (max-height: 299px) {
   #title { padding: 0 calc(var(--sr) + 20px) 0 calc(var(--sl) + 24px); background: linear-gradient(90deg, rgba(12, 10, 9, .88) 0%, rgba(12, 10, 9, .78) 26%, rgba(12, 10, 9, 0) 38%, rgba(12, 10, 9, 0) 62%, rgba(12, 10, 9, .62) 74%, rgba(12, 10, 9, .8) 100%); } #title .in { width: 100%; display: grid; grid-template-columns: minmax(0, 218px) minmax(0, 1fr) minmax(0, 206px); gap: 7px 0; align-items: start; align-content: center; } #title .in > .menu { grid-column: 3; grid-row: 1 / span 4; align-self: center; width: 100%; gap: 8px; } #title .in > .logo, #title .in > .sub, #title .in > #save-note, #title .in > .foot { grid-column: 1; justify-self: start; } #title .sub { margin-top: 3px; } #title .foot { line-height: 1.5; } #title .logo .big { --s: clamp(44px, min(8.4cqw, 21cqh), 62px); } #title #saves .sl { max-height: 176px; } }
-@container (max-width: 700px) and (max-height: 330px) { #title .in { grid-template-columns: minmax(0, 196px) minmax(0, 1fr) minmax(0, 186px); } #title .sub { letter-spacing: 2px; padding-left: 10px; } }
+@container (max-width: 700px) and (max-height: 299px) { #title .in { grid-template-columns: minmax(0, 196px) minmax(0, 1fr) minmax(0, 186px); } #title .sub { letter-spacing: 2px; padding-left: 10px; } }
 @container (max-height: 330px) {
   .panel aside { gap: 5px; padding-bottom: 9px; } .panel aside .cdh:not(:last-child) { display: none; } .panel aside .cdn { margin-top: 0; } .panel aside::before { flex-basis: 13px; -webkit-mask: linear-gradient(#000, #000) top / 100% 6px no-repeat, radial-gradient(circle at 8px 0, #000 6.500px, transparent 7.500px) 0 6px / 16px 7px repeat-x; mask: linear-gradient(#000, #000) top / 100% 6px no-repeat, radial-gradient(circle at 8px 0, #000 6.500px, transparent 7.500px) 0 6px / 16px 7px repeat-x; }
   .panel nav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px 4px; overflow: visible; } .panel nav button { min-height: 30px; padding: 0; position: relative; font-size: var(--t2); } .panel nav .dot { position: absolute; top: -4px; right: -4px; min-width: 13px; padding: 0 2px; line-height: 13px; font-size: calc(var(--t0) * .84); margin: 0; } .panel.morning aside > p { display: none; } .panel aside .btn.big { min-height: 36px; }
@@ -14062,7 +14067,7 @@ const OPT_KEY = 'manfu-opts', opts = { sound: true, music: true, save() { try { 
 try { const o = JSON.parse(localStorage.getItem(OPT_KEY) || '{}'); if ('sound' in o) opts.sound = !!o.sound; if ('music' in o) opts.music = !!o.music; } catch (e) { /* 忽略 */ }
 let storage = null; try { storage = window.localStorage; storage.getItem('x'); } catch (e) { storage = null; }
 const box = new SaveBox(storage); box.open(window.claude);
-const coarse = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+const coarse = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches) || (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 600);
 let ROT = false;
 const fsOn = () => !!(document.fullscreenElement || document.webkitFullscreenElement), fsCan = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
 opts.canFull = fsCan;
@@ -14097,7 +14102,7 @@ async function boot(hot) {
   let hotJson = hot && hot.v === 2 && hot.day ? JSON.stringify(hot) : null; if (hotJson) { box.adopt(hotJson); hotJson = null; } box.moved = id => { game.s.run = id; };
   const when = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; }, others = () => { const a = box.latest(); return box.list().filter(e => e !== a); };
   const savesMenu = () => {
-    const e = box.latest(), b = $('#btn-continue'), o = others(); b.hidden = !e; if (e) b.textContent = e.fin ? '繼續營業' : `接著顧（第 ${e.day} 天）`; const nw = $('#btn-new'); nw.textContent = e ? '從頭開始' : '開始顧店'; nw.classList.toggle('pri', !e); $('#btn-saves').hidden = !o.length; $('#btn-code').hidden = box.state === 'ok' || box.state === 'wait'; $('#save-note').textContent = box.note(); if (!o.length && !saves.hidden) pane2(0);
+    const e = box.latest(), b = $('#btn-continue'), o = others(); b.hidden = !e; if (e) b.textContent = e.fin ? '繼續營業' : `接著顧（第 ${e.day} 天）`; const nw = $('#btn-new'); nw.textContent = e ? '從頭開始' : '開始顧店'; nw.classList.toggle('pri', !e); $('#btn-saves').hidden = !o.length; $('#btn-code').hidden = box.state === 'ok' || box.state === 'wait'; $('#save-note').innerHTML = box.note().replace(/[^，]+，?/g, '<span>$&</span>'); if (!o.length && !saves.hidden) pane2(0);
     saves.querySelector('.sl').innerHTML = o.map(e => `<button type="button" class="btn" data-run="${e.id.replace(/[^\w-]/g, '')}"><b>${e.fin ? '顧完十五天' : `第 ${e.day} 天`}</b><small>${e.money.toLocaleString()} 元　${when(e.at)}</small></button>`).join('');
   };
   box.change = () => { if (game.phase === 'title') { savesMenu(); doorSide(); } }; opts.saveNote = () => box.note();
