@@ -38,6 +38,7 @@ body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-dir
   background:
     radial-gradient(1.7px 1.7px at 4% 58px, #fff, transparent), radial-gradient(1.2px 1.2px at 9% 146px, #FFE2C4, transparent), radial-gradient(1.4px 1.4px at 22% 13px, #DCE8FF, transparent), radial-gradient(1.8px 1.8px at 52% 16px, #fff, transparent),
     radial-gradient(1.2px 1.2px at 78% 11px, #FFE2C4, transparent), radial-gradient(1.6px 1.6px at 97% 40px, #fff, transparent), radial-gradient(1.2px 1.2px at 94% 158px, #DCE8FF, transparent), radial-gradient(1.3px 1.3px at 57% 163px, #fff, transparent),
+    linear-gradient(#0C1233, rgba(12, 18, 51, 0) 150px),
     radial-gradient(120% 70% at 50% 0%, var(--dusk) 0%, var(--night) 55%, var(--deep) 100%) var(--night);
 }
 a { color: inherit; }
@@ -63,6 +64,7 @@ h1 small { display: block; margin-top: 9px; font: 400 11px/1 var(--hand); letter
 .floor { position: relative; background: var(--wall); border: solid var(--line); border-width: 1.5px 1.5px 0; }
 
 .soon { display: grid; grid-template-columns: 92px 1fr 92px; gap: 12px; align-items: center; padding: 14px 12px 12px; }
+.soon svg { width: 100%; height: auto; }
 .soon p { margin: 0; text-align: center; font-size: 14px; line-height: 1.7; color: var(--dim); }
 .soon p span { display: inline-block; } .soon p span:first-child { display: block; }
 
@@ -128,9 +130,9 @@ h1 small { display: block; margin-top: 9px; font: 400 11px/1 var(--hand); letter
       <path d="M232 58V47h20v11M284 58V49h15v9"/><path class="thin" d="M242 47c-7-3-9-9-8-14 6 2 9 7 8 14zm0 0c0-9 4-14 10-16 1 7-3 13-10 16zM291 49c-4-6-3-12 0-17 4 5 4 11 0 17z"/>
     </svg>
     <section class="floor soon" aria-label="還沒開的樓層">
-      <svg class="draw" viewBox="0 0 120 92" aria-hidden="true"><use href="#hill"/></svg>
+      <svg class="draw" width="92" height="71" viewBox="0 0 120 92" aria-hidden="true"><use href="#hill"/></svg>
       <p><span>樓上還在整理，</span><span>下一款遊戲</span><span>會開在這裡。</span></p>
-      <svg class="draw" viewBox="0 0 120 92" aria-hidden="true"><use href="#plum"/></svg>
+      <svg class="draw" width="92" height="71" viewBox="0 0 120 92" aria-hidden="true"><use href="#plum"/></svg>
     </section>
 
     <!-- 之後的新遊戲：複製下面這一整段 article，貼在它的上面，換掉資料夾、名字、圖片和介紹 -->
