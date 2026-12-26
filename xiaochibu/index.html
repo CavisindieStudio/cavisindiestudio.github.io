@@ -1204,7 +1204,7 @@ function nearestServe(table, x, z) {
 const DAYS = 15;
 const WEEKDAYS = ['一', '二', '三', '四', '五', '六', '日'];
 const START_MONEY = 20000;
-const FIXED_COST = 1500;      // 每天房租、水電、瓦斯的分攤
+const FIXED_COST = 4500;      // 每天房租、水電、瓦斯的分攤
 const SHOP = '滿福小吃部';
 
 // 食材：cost 是基準進價（元／份），shelf 是可以放幾天（含進貨當天）
@@ -5331,9 +5331,10 @@ const TRIP = [
 ];
 const MONEY = {
   top: [c => `今天賺 ${n$(c.d.net)}？我把老花眼鏡戴起來又看了一次。`, c => `${n$(c.d.net)} 元。我跟阿桃姨炫耀了一個晚上，她已經不想理我了。`, '這個數字我要截圖，回去印出來貼在收銀機旁邊。', '賺這麼多，員工的飲料錢要捨得出喔。', '媽媽出國，店反而賺更多。我要不要晚幾天回去？開玩笑的。', '你爸說他看了帳，看完就去睡了，嘴角是笑的。', '今天數字漂亮。錢先收進保險箱，不要放在收銀機過夜。', c => `破紀錄了吧？${c.d.custs} 個客人，你有沒有坐下來喝口水？`],
-  mid: [c => `今天賺 ${n$(c.d.net)}，不錯嘛，沒有把店燒掉。`, c => `${c.d.custs} 個客人，腳有沒有很痠？泡個熱水，加一把鹽。`, '穩穩的。開店最難的就是穩。', '這樣的數字，我今天睡得著。', '有賺就好。瓦斯費月底要繳，先留起來。', '比我第一個月好多了。我第一個月都躲在冰箱旁邊哭。', c => `收入 ${n$(c.d.revenue)}，我用計算機按了兩次，沒錯。`, '今天這樣剛剛好，不用跟昨天比，也不用跟我比。'],
+  mid: [c => `今天賺 ${n$(c.d.net)}，不錯嘛，沒有把店燒掉。`, c => `${c.d.custs} 個客人，腳有沒有很痠？泡個熱水，加一把鹽。`, '穩穩的。開店最難的就是穩。', '這樣的數字，我今天睡得著。', '有賺就好。打烊冷氣記得關，一個晚上的電費可以買一箱蛋。', '比我第一個月好多了。我第一個月都躲在冰箱旁邊哭。', c => `收入 ${n$(c.d.revenue)}，我用計算機按了兩次，沒錯。`, '今天這樣剛剛好，不用跟昨天比，也不用跟我比。'],
   low: ['小賺也是賺。開店就是這樣，一天一天顧。', '有打平就及格了。人手跟菜量再抓一下，會更好。', '今天比較淡喔？淡的時候就擦桌子，桌子亮，客人就來。', c => `${c.d.custs} 個客人，一個一個顧好，他們下次會帶朋友來。`, '賺得不多沒關係，我開店第一年都不敢看存摺。'],
-  loss: [c => `賠 ${n$(-c.d.net)} 喔？正常啦，我第一年賠了一整年。`, '今天倒貼了。先看菜是不是叫太多，再看人是不是排太滿。', '沒關係，明天賺回來。做生意像海浪，有來有去。', c => `薪水 ${n$(c.d.wages)}，收入 ${n$(c.d.revenue)}。你自己算算看，班是不是可以排開一點。`],
+  loss: [c => `賠 ${n$(-c.d.net)} 喔？正常啦，我第一年賠了一整年。`, '今天倒貼了。先看菜是不是叫太多，再看人是不是排太滿。', '沒關係，明天賺回來。做生意像海浪，有來有去。', c => `薪水 ${n$(c.d.wages)}，收入 ${n$(c.d.revenue)}。你自己算算看，班是不是可以排開一點。`, '冷氣、冰箱、抽油煙機，開一天就是一天的錢。多來幾桌客人就攤掉了。', '賠錢的時候先不要急著請人，先把今天的客人顧好。', '薪水跟房租欠不得，抽屜裡要多留一點。', '滷肉飯一碗才四十。早上跟師傅試兩道新菜，價錢可以開高一點。', '我以前賠錢那天，就煮一碗麵坐在三號桌自己吃。吃完就有力氣了。', '你爸問我今天賺多少，我叫他先去睡。', '帳是紅的沒關係，人不要累垮。今天早點睡。', '冰箱裡賣不完的，丟掉就是丟錢。明天叫貨照建議的量就好。'],
+  loss1: [c => `第一天賠 ${n$(-c.d.net)}，正常啦。鐵門一拉開，房租水電就在跑了。`, '第一天賠一點沒關係。我第一天連瓦斯都忘記開，客人坐著等我找打火機。'],
   up: [c => `昨天 ${n$(c.y.revenue)}，今天 ${n$(c.d.revenue)}。你是去拜了哪一間廟？`, '比昨天好這麼多，做對了什麼要記起來，寫在本子上。', '今天比昨天旺很多欸，隔壁五金行說騎樓都站滿了。'],
   rain: ['下雨天嘛，人少是正常的，不要自己嚇自己。', '下雨天會來的都是熟客，要顧好。', '落雨天，生意淡一點就當作老天爺叫你休息。'],
 };
@@ -5477,8 +5478,9 @@ const MomChat = {
     // 同一個話題有好幾種說法，講過的不再講；都講完了就不提了
     c.say = (k, ...v) => { const left = v.map((t, i) => [t, k + '#' + i]).filter(q => !said.includes(q[1])); if (!left.length) return null; const neu = left.filter(q => !(s.momOld || []).includes(q[1])), q = this.pick(neu.length ? neu : left); said.push(q[1]); return typeof q[0] === 'function' ? q[0](c) : q[0]; };
     const out = [], add = t => { if (t) out.push(t); }; if (TRIP[day - 1]) add(c.say('trip' + day, ...TRIP[day - 1]));
-    const rain = this.weather === '雨', best = hist.length > 1 && d.revenue > Math.max(...hist.map(h => h.revenue)), kind = d.net < 0 ? 'loss' : d.net < 3000 ? rain ? 'rain' : 'low' : y && d.revenue > y.revenue * 1.35 && y.revenue > 0 && this.chance(0.6) ? 'up' : d.net >= 10000 || best ? 'top' : 'mid';
-    add(c.say(kind, ...MONEY[kind]) || c.say('mid', ...MONEY.mid));
+    const rain = this.weather === '雨', best = hist.length > 1 && d.revenue > Math.max(...hist.map(h => h.revenue)), kind = d.net < 0 ? day === 1 ? 'loss1' : 'loss' : d.net < 2000 ? rain ? 'rain' : 'low' : y && d.revenue > y.revenue * 1.35 && y.revenue > 0 && this.chance(0.6) ? 'up' : d.net >= 8000 || best ? 'top' : 'mid';
+    const again = l => { const t = this.pick(l); return typeof t === 'function' ? t(c) : t; };      // 賠錢的話講完了就重講，不要在賠錢的日子說「有賺就好」
+    add(c.say(kind, ...MONEY[kind]) || (d.net < 0 ? again(MONEY.loss) : c.say('mid', ...MONEY.mid)));
     const L = facts(c).sort((a, b) => b[0] + this.rand() * 9 - a[0] - this.rand() * 9), plan = plans(c); const big = L.filter(q => q[0] >= 90).length, max = Math.max(2, Math.min(4, 1 + big + (plan.length ? 0 : 1))), used = new Set(); let n = 0;
     // 食譜、新菜、改裝這三種一天只講一種；店裡出了事，至少講一件
     const tell = ([p, k, v]) => { const g = ['card', 'dish', 'idea'].includes(k) ? 'new' : k; if (used.has(g)) return; let t = c.say(k, ...v); if (!t && p >= 94) t = this.pick(v); if (t) { used.add(g); add(typeof t === 'function' ? t(c) : t); n++; } };
@@ -5490,7 +5492,7 @@ const MomChat = {
     d.askOk = day < DAYS && (d.hit || !s.momTip || day - s.momTip >= 3); d.reply = this.momReplies(c); if (!this.film) try { localStorage.setItem('manfu-mom', JSON.stringify(said)); } catch { /* 沒有就算了 */ } return out;
   },
   momReplies() {
-    const d = this.day, s = this.s, used = s.momTalk ||= {}, bad = d.net < 0 || d.stolen || s.flags.quitToday || d.mouse === 'no', ok = k => (used[k] || 0) < CHAT[k].a.length, pool = [bad ? 'sorry' : d.hit ? 'proud' : 'tired', ...['tired', 'fun', 'miss', 'gift', 'eat'].sort(() => this.rand() - 0.5)].filter((k, i, a) => a.indexOf(k) === i && ok(k) && !(k === 'gift' && s.day < 6)); return pool.slice(0, 2);
+    const d = this.day, s = this.s, used = s.momTalk ||= {}, bad = d.net < ((d.day || s.day) <= 5 ? -5000 : 0) || d.stolen || s.flags.quitToday || d.mouse === 'no', ok = k => (used[k] || 0) < CHAT[k].a.length, pool = [bad ? 'sorry' : d.hit ? 'proud' : 'tired', ...['tired', 'fun', 'miss', 'gift', 'eat'].sort(() => this.rand() - 0.5)].filter((k, i, a) => a.indexOf(k) === i && ok(k) && !(k === 'gift' && s.day < 6)); return pool.slice(0, 2);
   },
   momText(k) { return k === 'ask' ? '教我一道菜好不好？' : CHAT[k].t; },
   // 回她一句，她再回你一句
@@ -6242,7 +6244,7 @@ class SaveBox {
 // 這裡沒有任何畫面相關的程式，畫面與介面只讀取狀態並呼叫下面的指令。
 
 const MINSEC = 0.72;            // 一倍速時，遊戲裡的一分鐘是現實幾秒
-const PROFIT = 150000;                 // 結局裡「賺錢」拿滿分要多賺多少
+const PROFIT = 100000;                 // 結局裡「賺錢」拿滿分要多賺多少
 const WALK = 1.75;                    // 每遊戲分鐘走幾格
 const SAVE_KEY = 'manfu-save-v2';
 const postOf = d => POST_OF[d.id] || 'wok', isCook = r => KITCHEN_ROLES.includes(r);
@@ -11606,7 +11608,7 @@ const Howto = {
 // 菜鳥教學說明書：平常收在抽屜裡，想看再翻。每一章是一個可以收合的項目。i 是圖示的名字。
 
 const GUIDE = [
-  { id: 'day', i: 'scroll', t: '一天怎麼過', l: [['', '早上：叫貨、排班、看有沒有人來應徵，準備好就拉開鐵門。'], ['', '中午一輪、晚上一輪。中間休息的時候可以補貨、給大家打氣。'], ['', '打烊後先安排大家打掃，再拿手電筒巡一圈，最後看當天的帳。顧滿十五天，媽媽就回來了。'], ['bill', '每天打烊都要付開銷：員工薪水，加上房租水電瓦斯 1,500 元。手上的錢不夠付，店就收了。']] },
+  { id: 'day', i: 'scroll', t: '一天怎麼過', l: [['', '早上：叫貨、排班、看有沒有人來應徵，準備好就拉開鐵門。'], ['', '中午一輪、晚上一輪。中間休息的時候可以補貨、給大家打氣。'], ['', '打烊後先安排大家打掃，再拿手電筒巡一圈，最後看當天的帳。顧滿十五天，媽媽就回來了。'], ['bill', `每天打烊都要付開銷：員工薪水，加上房租水電瓦斯 ${FIXED_COST.toLocaleString('en-US')} 元。手上的錢不夠付，店就收了。剛開店那幾天賠一點很正常，人慢慢請就好。`]] },
   { id: 'view', i: 'look', t: '怎麼看店裡', l: [['', '一根手指拖著走，兩根手指撐開就是放大。'], ['chat', '大家說的話會飄在頭上，鏡頭拉多遠都看得到。'], ['', '你站在櫃檯，結帳和接電話會自己做。其他事用點的，最近的人會過去。'], ['phone', '你要離開櫃檯的時候，先挑一位外場幫你站，電話和結帳就交給他。'], ['pause', '右上角可以暫停、開兩倍速、翻店務簿。']] },
   { id: 'guest', i: 'hand', t: '客人頭上的圖案', l: [['hand', '舉手：要點餐，點一下派人過去。'], ['glass', '沙漏：在等菜。漏完他就走了，走之前會先喊你。'], ['done', '人走了、桌上還有碗盤：點那張桌子，就會有人去收。'], ['event', '驚嘆號：有狀況，放著不管會自己變糟。']] },
   { id: 'calm', i: 'glass', t: '客人等太久了', l: [['event', '真的等太久，客人會自己開口，頭上出現驚嘆號。點開來可以打 9 折，或是招待飲料。'], ['glass', '沙漏只是告訴你他等了多久，不用點。'], ['', '想先出手，就點下面那排單子：可以催菜、招待滷味、招待飲料、打 9 折。'], ['', '同一桌每一招只能用一次，第一招最有用。催太多次，師傅會不高興。']] },
