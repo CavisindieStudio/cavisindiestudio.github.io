@@ -73,7 +73,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #4A90D9; out
 .mk.half .st, .mk.half .sb { fill: #EE8130; } .mk.half .sl { stroke: #EE8130; } .mk.urgent .st, .mk.urgent .sb { fill: #DB352B; } .mk.urgent .sl { stroke: #DB352B; }
 .mk.wait.urgent i, .mk.order.urgent i, .mk.phone i, .mk.fed i { animation: shake .42s linear infinite; }
 .mk.wait { width: 54px; height: 54px; margin: -56px 0 0 -27px; }
-.mk.queue { width: 38px; height: 38px; margin: -39px 0 0 -19px; opacity: .94; } .mk.held { width: 42px; height: 42px; margin: -40px 0 0 -21px; } .mk.passive { pointer-events: none; }
+.mk.join { width: 54px; height: 54px; margin: -77px 0 0 -27px; border-radius: 50%; background: conic-gradient(var(--gold) calc(var(--r) * 360deg), rgba(42, 28, 22, .4) 0); padding: 4px; box-shadow: 0 3px 6px rgba(0, 0, 0, .35); } .mk.join i { border-radius: 50%; background: rgba(18, 14, 12, .82); padding: 3px; } .mk.queue { width: 38px; height: 38px; margin: -39px 0 0 -19px; opacity: .94; } .mk.queue.lab { margin-top: -60px; } .mk.held { width: 42px; height: 42px; margin: -40px 0 0 -21px; } .mk.passive { pointer-events: none; }
 .mk.event { width: 76px; height: 76px; margin: -76px 0 0 -38px; z-index: 3; } .mk.event i { animation: hop .6s ease-in-out infinite; transform-origin: 50% 100%; }
 .mk.pay, .mk.phone { width: 64px; height: 64px; margin: -64px 0 0 -32px; } .mk.small { width: 44px; height: 44px; margin: -45px 0 0 -22px; }
 .mk.slack, .mk.gab, .mk.doze { width: 56px; height: 56px; margin: -58px 0 0 -28px; } .mk.slack i { animation: shake .9s linear infinite; } .mk.doze i { animation: doze 1.8s ease-in-out infinite; transform-origin: 30% 100%; } .mk.gab i { animation: hop 1.1s ease-in-out infinite; transform-origin: 50% 100%; }
@@ -927,11 +927,12 @@ const TDEF = [
   { id: 10, round: false, x: 12.4, z: 5.55, cap: 4 },
 ];
 const TABLE_R = 0.98, TABLE_H = 0.55, STOOL_D = 0.9, STOOL_R = 1.42;
-// 方桌併在一起：哪兩張可以併、併的時候各自推到哪裡（左右相連，中間那兩張凳子收到桌子底下）
+// 方桌併在一起：哪兩張可以併、併的時候各自推到哪裡（左右相連，中間那兩張凳子收到桌子底下）。
+// s 是店員站在長桌的哪裡推，沒寫就站前面。位置都算過，改了要跑 check/joinfit.mjs
 const JOINS = [
-  { a: 3, b: 4, ax: 4.18, bx: 5.3, z: 6.2 },
-  { a: 5, b: 10, ax: 10.2, bx: 11.32, z: 5.55 },
-  { a: 7, b: 6, ax: 9.05, bx: 10.17, z: 8.6 },
+  { a: 3, b: 4, ax: 4.18, bx: 5.3, z: 6.2 }, { a: 5, b: 10, ax: 10.2, bx: 11.32, z: 5.55 }, { a: 7, b: 6, ax: 9.05, bx: 10.17, z: 8.6 }, { a: 6, b: 9, ax: 11.9, bx: 13.02, z: 8.7 }, { a: 4, b: 5, ax: 7.1, bx: 8.22, z: 5.9 }, { a: 5, b: 6, ax: 9.3, bx: 10.42, z: 6.9 },
+  { a: 10, b: 9, ax: 11.9, bx: 13.02, z: 5.55, s: [-1.3, 0.95] }, { a: 6, b: 10, ax: 11.2, bx: 12.32, z: 7, s: [-1.3, -0.95] }, { a: 2, b: 5, ax: 8, bx: 9.12, z: 5.1, s: [0, -1.05] }, { a: 2, b: 4, ax: 5.2, bx: 6.32, z: 4.8, s: [-1.3, -0.95] },
+  { a: 4, b: 7, ax: 6.6, bx: 7.72, z: 7.6, s: [-1.3, 0.95] }, { a: 7, b: 5, ax: 8.5, bx: 9.62, z: 7, s: [1.3, -0.95] }, { a: 3, b: 2, ax: 3.15, bx: 4.27, z: 5.5, s: [-1.3, -0.95] },
 ];
 
 // 一張桌子放在 (x,z) 時，位子、放菜的點、上菜的人站哪裡
@@ -970,6 +971,13 @@ function joinOf(j) {
   const serve = [B.serve[0], A.serve[1], B.serve[2], A.serve[3]];
   A.stools[2] = { x: j.ax + 0.3, z: j.z, in: true }; B.stools[1] = { x: j.bx - 0.3, z: j.z, in: true };
   return [A, B, { x: (j.ax + j.bx) / 2, z: j.z, seats, spots, serve }];
+}
+// 推桌子的人站哪裡
+function joinStand(j) { const [dx, dz] = j.s || [0, 1.05]; return { x: (j.ax + j.bx) / 2 + dx, z: j.z + dz }; }
+// 現在併起來，會不會擠到別桌的凳子和兒童椅。list 是其他桌子現在的樣子
+function joinFits(j, list) {
+  const [A, B] = joinOf(j), st = [...A.stools, ...B.stools].filter(s => !s.in);
+  return st.every(s => list.every(t => t.stools.every(q => q.in || Math.hypot(q.x - s.x, q.z - s.z) > 0.62) && !(t.hc && t.hc.some(q => Math.hypot(q.x - s.x, q.z - s.z) < 0.45))));
 }
 // 兒童椅：平常收在門口內右邊，疊成兩疊、一疊四張；搬到桌邊時放在凳子和凳子之間。st 是哪一疊，前面的先拿
 const HC = Array.from({ length: 8 }, (_, i) => ({ st: i % 2, x: 5.6 + (i % 2) * 0.78, z: 10.14, rot: 0 })), HC_STEP = 0.15;
@@ -2334,7 +2342,7 @@ const IDEAS = [
   { id: 'plants', name: '門口種幾盆花', cost: 500, who: 'any', at: [10.4, 11.4], say: '門口只有機車，光禿禿的。種幾盆花，路過的人心情好就會走進來。', eff: '口碑和街坊人情慢慢變好' },
   { id: 'camera', name: '裝一台監視器', cost: 1500, who: 'any', at: [0.5, 9.95], say: '隔壁雜貨店說晚上有怪聲音。裝一台監視器，就算沒插電也嚇得到人。', eff: '小偷比較不敢來，來了也跑不掉' },
   { id: 'karaoke', name: '擺一台卡拉OK', cost: 1600, who: 'any', at: [0.9, 0.7], say: '晚上聚餐的都想唱歌。擺一台卡拉OK，長輩一定天天來！', eff: '長輩和聚餐的會變多；上班族和學生會嫌吵', mix: true },
-  { id: 'slide', name: '桌腳裝滑墊', cost: 300, who: 'server', at: [6.2, 6.4], say: '每次要併桌都要兩個人抬，還會刮到地板。桌腳貼滑墊，一推就過去了。', eff: '併桌快一倍，圓桌滿了店員會自己去問客人' },
+  { id: 'slide', name: '桌腳裝滑墊', cost: 300, who: 'server', at: [6.2, 6.4], say: '每次要併桌都要兩個人抬，還會刮到地板。桌腳貼滑墊，一推就過去了。', eff: '併桌快一倍，圓桌一滿，店員馬上就去問客人' },
   { id: 'cushion', name: '凳子加花布坐墊', cost: 900, who: 'any', at: [5.8, 3.3], say: '鐵凳子冬天冰、夏天黏。我阿嬤會車縫，一張一個花布坐墊，坐得舒服才會多點菜。', eff: '內用的客人坐得更舒服' },
   { id: 'tiles', name: '走道鋪花磚', cost: 2200, who: 'any', at: [9.5, 10.2], say: '門口那幾塊花磚好多人在拍。乾脆把整條走道都鋪上去，拖起來也比較不會卡油。', eff: '地板比較不容易髒，口碑每天多一點點' },
   { id: 'neon', name: '窗戶掛霓虹燈', cost: 1900, who: 'any', at: [0.6, 1.9], say: '我爸以前做招牌的，倉庫還有一組「好吃」的霓虹燈管。掛在窗戶上，晚上一亮就很有氣氛。', eff: '晚餐的客人變多' },
@@ -4757,7 +4765,9 @@ const Yard = {
   // 同一個時段其他訂位已經登記了幾張
   hcBooked(call) { return this.s.res.filter(r => r.day === call.day && r.per === call.per && !r.done && Math.abs(r.time - call.time) < 75).reduce((n, r) => n + (r.hc || 0), 0); },
   askChair(call) { call.asked = true; call.hc = Math.min(call.tots || 0, this.hcTotal() - this.hcBooked(call)); this.s.gw = Math.min(100, this.s.gw + 0.3); return call.tots ? `「${call.kidSay || `要要要！${call.tots > 1 ? '兩張' : '一張'}，謝謝你還記得問。`}」` : `「${call.kidSay || '不用不用，都大人。你們好貼心喔。'}」`; },
-  hcTake(st, c) { c.by = st.p; st.p.haul = true; }, hcDrop(c, tb) { if (c.by) c.by.haul = false; c.by = null; if (tb) { const k = [0, 1, 2].find(i => !tb.hc.some(q => q.k === i)); if (k === undefined) return this.hcHome(c); Object.assign(c, hcSlot(tb, k), { k, tb }); tb.hc.push(c); for (const { p } of this.rt.staff) { const e = p.path && p.path.length ? p.path[p.path.length - 1] : p; if (p.hidden || p.haul || Math.hypot(e.x - c.x, e.z - c.z) > 0.5) continue; const q = nearestServe(tb, p.x, p.z), cb = p.path ? p.cb : () => this.face(p, tb); if (q) this.go(p, q.x, q.z, cb); } } else this.hcHome(c); this.sfx('chair'); },
+  hcTake(st, c) { c.by = st.p; st.p.haul = true; }, hcDrop(c, tb) { if (c.by) c.by.haul = false; c.by = null; if (tb) { const k = this.hcSpot(tb); if (k === undefined) return this.hcHome(c); Object.assign(c, hcSlot(tb, k), { k, tb }); tb.hc.push(c); for (const { p } of this.rt.staff) { const e = p.path && p.path.length ? p.path[p.path.length - 1] : p; if (p.hidden || p.haul || Math.hypot(e.x - c.x, e.z - c.z) > 0.5) continue; const q = nearestServe(tb, p.x, p.z), cb = p.path ? p.cb : () => this.face(p, tb); if (q) this.go(p, q.x, q.z, cb); } } else this.hcHome(c); this.sfx('chair'); },
+  // 放哪個角落：先挑不會碰到隔壁凳子的（隔壁可能推成長桌了）
+  hcSpot(tb) { const P = this.tablePos(), k = [0, 1, 2].filter(i => !tb.hc.some(q => q.k === i)), ok = i => { const c = hcSlot(tb, i); return this.rt.tables.every((t, n) => t === tb || t === tb.mate || P[n].stools.every(s => s.in || Math.hypot(s.x - c.x, s.z - c.z) > 0.45)); }; return k.find(ok) ?? k[0]; },
   hcHome(c) { if (c.by) c.by.haul = false; if (c.tb) c.tb.hc = c.tb.hc.filter(q => q !== c); Object.assign(c, HC[c.i], { tb: null, by: null, kid: null, k: null }); },
   sitChair(pa, p, c) { c.kid = p; p.seatHc = c; p.path = null; p.cb = null; p.x = c.x; p.z = c.z; p.rot = c.rot; p.sit = true; p.anim = pa.state === 'eating' ? 'eat' : 'sit'; },
   offChair(pa) { for (const p of pa.members) if (p.seatHc) { p.seatHc.kid = null; p.seatHc = null; } },
@@ -4792,7 +4802,7 @@ const Yard = {
     const need = j.type === 'chair' ? this.needChair(j.party) : Math.max(0, (j.res.hc || 0) - tb.hc.length);
     if (j.st === 0) { if (need > 0 && this.hcFree().length) { const c = j.pick = this.hcFree()[0]; this.go(p, c.x, HC_AT.z); j.st = 1; } else if (j.type === 'setup') { const pt = nearestServe(tb, p.x, p.z); this.go(p, pt.x, pt.z); j.st = 4; } else return quit(); }
     else if (j.st === 1) { if (!p.path) { const c = this.hcFree().includes(j.pick) ? j.pick : this.hcFree()[0]; if (!c) return quit(); p.rot = 0; p.anim = 'reach'; j.t = 0.35; j.pick = c; j.st = 2; } }
-    else if (j.st === 2) { j.t -= h * sp; if (j.t <= 0) { p.anim = 'idle'; if (!this.hcFree().includes(j.pick)) { j.st = 0; return; } j.c = j.pick; this.hcTake(a, j.c); const q = hcSlot(tb, [0, 1, 2].find(i => !tb.hc.some(x => x.k === i)) || 0); this.go(p, q.x + (q.x - tb.x) * 0.42, q.z + (q.z - tb.z) * 0.42); j.st = 3; } }
+    else if (j.st === 2) { j.t -= h * sp; if (j.t <= 0) { p.anim = 'idle'; if (!this.hcFree().includes(j.pick)) { j.st = 0; return; } j.c = j.pick; this.hcTake(a, j.c); const q = hcSlot(tb, this.hcSpot(tb) || 0); this.go(p, q.x + (q.x - tb.x) * 0.42, q.z + (q.z - tb.z) * 0.42); j.st = 3; } }
     else if (j.st === 3) { if (!p.path) { const c = j.c; j.c = null; this.hcDrop(c, tb); this.face(p, tb); j.st = 0; if (j.type === 'chair' && !this.needChair(j.party)) { this.say(p, this.pick(['椅子來了！', '小朋友，來坐這裡～']), 'happy'); this.endJob(a); } } }
     else if (j.st === 4) { if (!p.path) { this.face(p, tb); j.t = 1.5; j.st = 5; } }
     else { p.anim = 'work'; j.t -= h * sp; if (j.t <= 0) { tb.setup = true; this.sfx('good'); const n = tb.hc.length; this.toast(`${tb.id} 桌幫${j.res.name}擺好了${n ? `，兒童椅 ${n} 張` : ''}`, 'good', tb); this.endJob(a); } }
@@ -4891,24 +4901,55 @@ const Nurse = {
 };
 
 /* ===== join.js ===== */
-// 併桌：圓桌滿了、方桌還有空，可以問大組的客人願不願意併兩張。店員把桌子推在一起，吃完再推回去。方法會掛到 Game 上。
+// 併桌：五、六個人坐不下一張方桌，圓桌又滿了，就把兩張方桌推在一起，吃完再推回去。方法會掛到 Game 上。
+// 店長可以點客人頭上的圖案先去問；沒有點的話，店員過一下自己也會去問（joinTick）。
 
 const KEEP$1 = ['x', 'z', 'cap', 'seats', 'serve', 'spots', 'stools'];
 const YES = ['可以啊，坐得下就好！', '好啊好啊，併起來比較熱鬧。', '沒問題，我們肚子好餓了。', '行，我們自己幫忙搬椅子！'], NO = ['我們想圍著圓桌轉菜，再等一下沒關係。', '今天長輩生日，還是想坐圓桌，我們等。'], LONG$1 = ['三張併起來太長了啦，頭尾講話都要用喊的！', '桌子太長不好聊天，坐最旁邊的人會很孤單。', '不要三張，像在開會一樣。兩張就好啦。'];
+// 到了門口先說有幾個人；店員去問；說好要等圓桌的，等太久也會改口
+const NUM$1 = { 5: '五', 6: '六' }, COME = ['我們#個人，坐得下嗎？', '有#個人的位子嗎？', '#位，有大一點的桌子嗎？'], OFFER = ['#位齁？我幫你們併桌！', '#位的話，併兩張方桌好不好？', '圓桌滿了，幫你們併桌好嗎？'], FINE = ['等好久了，併桌也可以啦！', '肚子好餓，併桌就併桌吧！'];
 const Join = {
   tablePos() { return this.rt.tables.map(t => t.phys ? { x: t.phys.x, z: t.phys.z, stools: t.phys.stools } : t); },
   joinReset() { for (const t of this.rt.tables) if (t.join || t.phys) this.unjoin(t.host || t, true); this.gridSync(); },
-  // 現在有哪兩張方桌可以併
-  joinSpots() { const T = this.rt.tables; return JOINS.filter(j => [j.a, j.b].every(i => { const t = T[i - 1]; return t.state === 'free' && !t.phys && !t.hc.length && !t.hcClaim && !t.claim; })); },
+  // 現在有哪兩張方桌可以併（兩張都空著，併起來也不會擠到別桌）
+  joinSpots() {
+    const T = this.rt.tables, ok = i => { const t = T[i - 1]; return t.state === 'free' && !t.phys && !t.hc.length && !t.hcClaim && !t.claim; };
+    const soon = this.rt.queue.filter(q => q && q.joining && !T[q.joining.a - 1].join).flatMap(q => joinOf(q.joining).slice(0, 2));      // 說好了、桌子還沒推過去的
+    return JOINS.filter(j => ok(j.a) && ok(j.b) && joinFits(j, [...T.filter(t => t.id !== j.a && t.id !== j.b).map(t => t.phys ? { stools: t.phys.stools, hc: t.hc } : t), ...soon]));
+  },
+  // 併哪兩張：搬得最少、離門口近一點的
+  joinBest(c = this.joinSpots()) { const T = this.rt.tables, k = j => Math.hypot(T[j.a - 1].x - j.ax, T[j.a - 1].z - j.z) + Math.hypot(T[j.b - 1].x - j.bx, T[j.b - 1].z - j.z) + Math.abs(j.ax - 4.5) * 0.12; return c.slice().sort((a, b) => k(a) - k(b))[0]; },
+  // 帶小組入座：坐了這張，還剩不剩能併的兩張。回傳 1 表示坐了就沒得併，能不坐就先不坐
+  joinCut(keep = this.joinSpots()) { return t => +(keep.length > 0 && !keep.some(j => j.a !== t.id && j.b !== t.id)); },
+  // 只剩圓桌的時候，一、兩個人等一下也先坐。外面有大組在等就先給他們；等一下有大組訂位，要先留夠
+  roundOk(pa) { const rt = this.rt; return pa.state === 'queue' && pa.wait > 4 && !rt.queue.some(q => q && q.size >= 5) && rt.tables.filter(t => t.round && t.state === 'free').length > rt.res.filter(r => !r.done && !r.table && r.size >= 5 && r.time - rt.clock < 70).length; },
   joinTick() {
-    const rt = this.rt; for (const pa of rt.queue) { if (!pa || pa.size < 5 || pa.joining || pa.joinNo) { if (pa) pa.joinOk = false; continue; } pa.joinOk = !rt.closing && pa.members.every(p => !p.path) && this.joinSpots().length > 0; if (pa.joinOk && this.has('slide') && pa.wait > 1.5) { const r = this.joinAsk(pa, 2); this.toast(r.ok ? `店員問了 ${pa.size} 位客人，要幫他們併桌` : `${pa.size} 位客人想等圓桌`, r.ok ? 'good' : 'info', pa.members[0]); } }
+    const rt = this.rt; for (const pa of rt.queue) {
+      if (!pa || pa.size < 5) continue; if (pa.joining) { pa.joinOk = false; continue; } const lead = pa.members[0], here = pa.members.every(p => !p.path), can = here && !rt.closing && this.joinSpots().length > 0;
+      if (here && !pa.joinHi) { pa.joinHi = true; this.say(lead, this.pick(COME).replace('#', NUM$1[pa.size]), null); }
+      if (can && pa.joinNo && pa.wait > pa.waitMax * 0.45) { pa.joinNo = false; pa.joinSure = true; this.say(lead, this.pick(FINE), 'sweat'); }
+      pa.joinOk = can && !pa.joinNo; if (!pa.joinOk) { pa.joinAt = pa.joinSaid = null; continue; } if (pa.joinAt == null) pa.joinAt = pa.wait;
+      // 沒有人點，店員就自己去問：先開口，客人再回答。桌腳有滑墊的話，一站定就去問
+      if (pa.joinSaid != null) { if (pa.wait - pa.joinSaid > 1.4) { const r = this.joinAsk(pa, 2); pa.joinSaid = null; this.toast(r.ok ? `${pa.size} 位客人要併桌，店員去推桌子了` : `${pa.size} 位客人想坐圓桌，再等一下`, r.ok ? 'good' : 'info', lead); } }
+      else if (pa.wait - pa.joinAt > (pa.joinSure ? 1.2 : Math.min(this.has('slide') ? 0.8 : 4, (pa.waitMax - pa.joinAt) * 0.3))) { pa.joinSaid = pa.wait; this.joinOffer(pa); }
+    }
+  },
+  // 誰去問：離那兩張桌子最近、手上沒事的外場；大家都在忙，就由櫃檯的店長開口
+  joinOffer(pa) {
+    const lead = pa.members[0], q = joinStand(this.joinBest()), all = this.floor().filter(s => !s.p.stun && !s.p.hidden), st = all.filter(s => !s.job && !s.slack && !(s.jolt > 0)).sort((a, b) => this.far(a, q.x, q.z) - this.far(b, q.x, q.z))[0], p = st ? st.p : this.mgrAway() ? all[0] && all[0].p : this.rt.mgr.p;
+    if (st && !st.chore && !p.path) p.rot = Math.atan2(lead.x - p.x, lead.z - p.z); this.say(p, this.pick(OFFER).replace('#', NUM$1[pa.size]), null);
+  },
+  // 在門口等的客人頭上的圖案。大組要寫清楚在等什麼，不然店裡有空桌卻站在外面，看起來像壞掉
+  queueMark(pa, p) {
+    const m = { p, ratio: 1 - pa.wait / pa.waitMax, target: pa }; if (pa.joinOk) return { ...m, key: 'j' + pa.id, kind: 'join', edge: true, label: `${pa.size} 位，要併桌` };
+    const k = pa.size < 5 || pa.members.some(q => q.path) ? '' : pa.joining ? 'c' : pa.joinNo ? 'r' : 'b'; return { ...m, key: 'q' + k + pa.id, kind: 'queue', passive: true, label: { c: '正在併桌', r: '等圓桌', b: `${pa.size} 位，等大桌` }[k] };
   },
   // 問客人：n 是要併幾張
   joinAsk(pa, n) {
     if (pa.state !== 'queue') return { ok: false, text: '客人已經走了。' }; const lead = pa.members[0]; if (n > 2) { pa.joinLong = true; pa.sat.b -= 1; const text = this.pick(LONG$1); this.say(lead, text, 'sweat'); return { ok: false, long: true, text }; }
-    const c = this.joinSpots(); if (!c.length) return { ok: false, text: '方桌剛剛被坐走了，再等一下。' }; if (!this.chance(pa.type === 'group' && pa.joinLong ? 0.95 : 0.87)) { pa.joinNo = true; pa.joinOk = false; pa.waitMax *= 1.25; const text = this.pick(NO); this.say(lead, text, 'happy'); return { ok: false, text }; }
-    const j = c.sort((a, b) => Math.abs(a.ax - 5) - Math.abs(b.ax - 5))[0], [A, B] = [j.a, j.b].map(i => this.rt.tables[i - 1]), text = this.pick(YES); this.say(lead, text, 'happy'); pa.joining = j; pa.joinOk = false; pa.sat.b += 3; for (const t of [A, B]) { t.state = 'held'; t.heldFor = 'join' + pa.id; }
-    const [, , M] = joinOf(j), go = { x: M.x, z: M.z + 1.05 }, key = 'join' + pa.id, retry = () => { if (pa.joining === j && !(A.join && A.state === 'held' && A.ready)) this.dispatch(mk(), go.x, go.z, key, () => {}); }, mk = () => ({ type: 'errand', i: 0, st: 0, abort: retry, steps: [{ ...go, t: 0.4, anim: 'work', at: M, say: '來，桌子併一下～', done: () => { if (pa.joining === j && !A.join) this.joinNow(j); } }, { x: go.x, z: go.z, t: this.has('slide') ? 0.7 : 1.8, anim: 'work', at: M, done: () => { if (pa.joining === j) { A.ready = true; this.sfx('good'); } } }] });
+    const c = this.joinSpots(); if (!c.length) return { ok: false, text: '方桌剛剛被坐走了，再等一下。' }; if (!pa.joinSure && !this.chance(pa.type === 'group' && pa.joinLong ? 0.95 : 0.87)) { pa.joinNo = true; pa.joinOk = false; pa.waitMax *= 1.25; const text = this.pick(NO); this.say(lead, text, 'happy'); return { ok: false, text }; }
+    const j = this.joinBest(c), [A, B] = [j.a, j.b].map(i => this.rt.tables[i - 1]), text = this.pick(YES); this.say(lead, text, 'happy'); pa.joining = j; pa.joinOk = false; pa.sat.b += 3; for (const t of [A, B]) { t.state = 'held'; t.heldFor = 'join' + pa.id; }
+    const [, , M] = joinOf(j), go = joinStand(j), key = 'join' + pa.id, retry = () => { if (pa.joining === j && !(A.join && A.state === 'held' && A.ready)) this.dispatch(mk(), go.x, go.z, key, () => {}); }, mk = () => ({ type: 'errand', i: 0, st: 0, abort: retry, steps: [{ ...go, t: 0.4, anim: 'work', at: M, say: '來，桌子併一下～', done: () => { if (pa.joining === j && !A.join) this.joinNow(j); } }, { x: go.x, z: go.z, t: this.has('slide') ? 0.7 : 1.8, anim: 'work', at: M, done: () => { if (pa.joining === j) { A.ready = true; this.sfx('good'); } } }] });
     this.dispatch(mk(), go.x, go.z, key, () => {}); return { ok: true, text, j };
   },
   joinNow(j) {
@@ -4919,7 +4960,7 @@ const Join = {
   tablesMoved() { this.gridSync(); for (const p of this.rt.people) if (p.path && p.path.length > p.pi) { const e = p.path[p.path.length - 1], cb = p.cb; this.go(p, e.x, e.z, cb); } },
   joinDrop(pa) { const j = pa.joining; if (!j) return; pa.joining = null; const A = this.rt.tables[j.a - 1], B = this.rt.tables[j.b - 1]; this.rt.asks = this.rt.asks.filter(q => q.key !== 'join' + pa.id); for (const st of this.rt.staff) if (st.job && st.job.key === 'join' + pa.id) { st.job.abort = null; this.endJob(st); } if (pa.table) return; for (const t of [A, B]) if (t.state === 'held' && t.heldFor === 'join' + pa.id) { t.state = 'free'; t.heldFor = null; } },
   // 吃完、收乾淨以後推回去
-  partJob(A) { const go = { x: A.x, z: A.z + 1.05 }; A.state = 'parting'; return { type: 'errand', i: 0, st: 0, abort: () => { if (A.state === 'parting') A.state = 'free'; }, steps: [{ ...go, t: 0.6, anim: 'work', at: { x: A.x, z: A.z }, say: '桌子推回去～', done: () => { if (A.join) this.unjoin(A); } }] }; },
+  partJob(A) { const go = joinStand(A.join); A.state = 'parting'; return { type: 'errand', i: 0, st: 0, abort: () => { if (A.state === 'parting') A.state = 'free'; }, steps: [{ ...go, t: 0.6, anim: 'work', at: { x: A.x, z: A.z }, say: '桌子推回去～', done: () => { if (A.join) this.unjoin(A); } }] }; },
 };
 
 /* ===== trouble.js ===== */
@@ -5433,7 +5474,7 @@ function facts(c) {
   }; if (d.gift && GF[d.gift]) put(86, 'gift_' + d.gift, ...GF[d.gift]);
   if (d.nudges >= 4 && nu) put(62, 'nudge', `${nu[0]}說你今天一直唸${d.nudges > 6 ? '，唸到耳朵長繭' : ''}。唸是要唸，也要讓人家喘口氣啦。`, `${nu[0]}又在滑手機喔？你走過去站在旁邊就好，不用開口，他會自己收起來。`, `今天抓了 ${d.nudges} 次偷懶？眼睛這麼利，跟我一樣。`);
   if (d.rushes >= 3) put(61, 'rush', c.cook ? `${c.cook}傳訊息跟我抱怨，說你一直催。催菜要有技巧，一天一兩次就好。` : '廚房說你一直催。催菜要有技巧，一天一兩次就好。', '催菜不要站在出餐口催。端一杯水過去，順便問一句，菜就會比較快。');
-  if (d.joins) put(64, 'join', `你讓客人併桌喔？${d.joins > 1 ? `一天併了 ${d.joins} 次，` : ''}這招我以前也用，不認識的坐一坐都變朋友。`, '併桌的客人記得送一碟小菜，人家是給我們方便。');
+  if (d.joins) put(64, 'join', `今天有人多的客人，你們把桌子併起來給人家坐喔？${d.joins > 1 ? `一天併了 ${d.joins} 次。` : ''}一家人就是要坐同一桌，吃飯才會香。`, '併桌的客人記得送一碟小菜，人家是給我們方便。');
   if (d.nurses) put(60, 'nurse', '有媽媽用了育嬰室齁？我當年抱著你，都是躲在倉庫裡餵的，還要一邊聽外面有沒有人喊結帳。', '那間育嬰室很多媽媽在群組講，說終於有一間小吃店想到她們。');
   if (d.photos >= 6) put(48, 'photo', `有人把打卡牆的照片傳到我這裡來了，今天 ${d.photos} 組人在拍？那個大碗公是我找隔壁阿伯釘的。`, `${d.photos} 組客人在門口拍照，你有沒有請他們標記我們店？`);
   if (d.review) put(58, 'review', `我剛剛滑到有人寫我們家：「${d.review.replace(/[「」]/g, '')}」我念給阿桃姨聽，念了兩遍。`, `有客人留言：「${d.review.replace(/[「」]/g, '')}」這種話我會存起來，生氣的時候拿出來看。`);
@@ -6726,10 +6767,11 @@ class Game {
     const rt = this.rt;
     if (pa.res && pa.res.table && pa.res.table.state === 'held' && pa.res.table.heldFor === pa.res.id) return pa.res.table;
     if (pa.joining) { const A = rt.tables[pa.joining.a - 1]; if (A.ready && A.join === pa.joining && A.state === 'held') return A; const o = rt.tables.find(t => t.round && t.state === 'free'); if (!o || A.join) return null; this.joinDrop(pa); return o; }
-    const c = rt.tables.filter(t => t.state === 'free' && t.cap >= pa.size && (!t.round || pa.size >= 3) && (!t.join || pa.size >= 5));
+    const c = rt.tables.filter(t => t.state === 'free' && t.cap >= pa.size && (!t.round || pa.size >= 3 || this.roundOk(pa)) && (!t.join || pa.size >= 5));
     if (!c.length) return null;
-    c.sort((a, b) => a.cap - b.cap || Math.hypot(a.x - 4, a.z - 9) - Math.hypot(b.x - 4, b.z - 9) + (this.rand() - 0.5) * 6);
-    return c[0];
+    // 先坐小桌、離門口近的；小組盡量不要把能併的兩張拆散，留給人多的客人
+    const cut = pa.size < 5 ? this.joinCut() : () => 0, k = new Map(c.map(t => [t, cut(t) * 30 + Math.hypot(t.x - 4, t.z - 9) + (this.rand() - 0.5) * 6]));
+    return c.sort((a, b) => a.cap - b.cap || k.get(a) - k.get(b))[0];
   }
   tryEnter(pa) {
     const rt = this.rt;
@@ -6750,7 +6792,7 @@ class Game {
   queueTick() {
     const rt = this.rt;
     const waiting = rt.queue.filter(Boolean).sort((a, b) => a.tq - b.tq);
-    for (const pa of waiting) { const tb = this.findTable(pa); if (tb) this.seatParty(pa, tb); }
+    for (const pa of waiting) { const tb = this.findTable(pa); if (!tb) continue; if (tb.round && pa.size < 3) this.say(pa.members[0], pa.size < 2 ? '一個人坐圓桌，好像大老闆' : this.pick(['圓桌給我們坐喔？謝謝！', '兩個人坐圓桌，好寬敞']), 'happy'); this.seatParty(pa, tb); }
   }
   seatParty(pa, tb) {
     const rt = this.rt;
@@ -7367,7 +7409,7 @@ class Game {
     for (const r of rt.res) {
       if (r.done) continue;
       if (!r.table && !r.arrived && rt.clock >= r.time - 40) {
-        const t = rt.tables.filter(t => t.state === 'free' && t.cap >= r.size && (r.size >= 5 ? t.round : !t.round)).sort((a, b) => a.cap - b.cap)[0]
+        const cut = this.joinCut(), t = rt.tables.filter(t => t.state === 'free' && t.cap >= r.size && (r.size >= 5 ? t.round : !t.round)).sort((a, b) => a.cap - b.cap || cut(a) - cut(b))[0]
           || rt.tables.find(t => t.state === 'free' && t.cap >= r.size);
         if (t) { t.state = 'held'; t.heldFor = r.id; r.table = t; this.toast(`幫${r.name}留了 ${t.id} 桌（${Math.floor(r.time / 60)}:${String(r.time % 60).padStart(2, '0')}，${r.size} 位）`, 'info', t); }
       }
@@ -7593,7 +7635,7 @@ class Game {
     if (rt.scrap) out.push({ key: 'scrap', kind: rt.scrap.src === 'p' ? 'scrap' : 'post', p: rt.scrap.st.p, ratio: rt.scrap.t / 26, target: rt.scrap, edge: true });
     for (const pa of rt.parties) {
       const p = pa.members[0], who = pa.trip && pa.trip.p === p ? pa.members[1] || p : p;
-      if (pa.state === 'queue') out.push(pa.joinOk ? { key: 'j' + pa.id, kind: 'join', p, ratio: 1 - pa.wait / pa.waitMax, target: pa, edge: true } : { key: 'q' + pa.id, kind: 'queue', p, ratio: 1 - pa.wait / pa.waitMax, target: pa, passive: true });
+      if (pa.state === 'queue') out.push(this.queueMark(pa, p));
       else if (pa.state === 'wantOrder') out.push({ key: 'o' + pa.id, kind: 'order', p: who, ratio: 1 - pa.wait / pa.waitMax, target: pa, claimed: !!pa.claim || pa.asked, edge: !pa.claim && !pa.asked });
       else if (pa.state === 'waitFood') { if (!pa.pin) out.push({ key: 'w' + pa.id, kind: 'wait', p: who, ratio: 1 - pa.wait / pa.waitMax, target: pa, passive: true }); }
       else if (pa.state === 'eating' && pa.eatT >= pa.eatDur && pa.wait2 > 0 && !pa.pin) out.push({ key: 'w' + pa.id, kind: 'wait', p: who, ratio: 1 - pa.wait2 / (20 * pa.pat), target: pa, passive: true });
@@ -8532,8 +8574,12 @@ const Tables3D = {
   // 桌椅慢慢滑到該在的位置
   syncTables(rt, dt, phase) {
     const jump = !!this.film || phase === 'title', step = jump ? 99 : 1.5 * dt; let moved = false; const to = (q, x, z, v = step) => { const dx = x - q.x, dz = z - q.z, d = Math.hypot(dx, dz); if (d < 1e-4) return false; const k = Math.min(1, v / d); q.x += dx * k; q.z += dz * k; return true; };
-    for (const tb of rt.tables) { const q = tb.phys || tb, G = this.tableG.get(tb.id); if (to(G, q.x, q.z)) G.g.position.set(G.x, 0, G.z); }
-    for (const s of this.stools) { const tb = rt.tables[s.id - 1], q = (tb.phys || tb).stools[s.i]; if (to(s, q.x, q.z, step * 1.15)) moved = true; const up = tb.up ? 1 : 0, u = s.u || 0; if (u !== up) { s.w = (s.w || 0) + (jump ? 9 : dt); if (s.w > s.i * 0.11) { s.u = up > u ? Math.min(1, u + (jump ? 1 : dt * 2.4)) : Math.max(0, u - (jump ? 1 : dt * 2.8)); moved = true; } } else s.w = 0; } if (moved) this.placeStools();
+    for (const tb of rt.tables) {
+      const q = tb.phys || tb, G = this.tableG.get(tb.id), d = Math.hypot(q.x - G.x, q.z - G.z); G.tuck = !jump && (d > 1.2 || (G.tuck && d > 0.2));
+      if (G.tuck && (G.hold || 0) < 1.6) { const ux = (q.x - G.x) / d, uz = (q.z - G.z) / d; if (rt.people.some(p => { if (p.sit || p.hidden || !p.path) return false; const x = p.x - G.x, z = p.z - G.z, a = x * ux + z * uz; return a > 0 && a < 1.2 && Math.abs(x * uz - z * ux) < 0.8; })) { G.hold = (G.hold || 0) + dt; continue; } }
+      if (to(G, q.x, q.z)) G.g.position.set(G.x, 0, G.z); else G.hold = 0;
+    }
+    for (const s of this.stools) { const tb = rt.tables[s.id - 1], G = this.tableG.get(s.id), o = TABLES[s.id - 1], q = G.tuck ? { x: G.x + (o.stools[s.i].x - o.x) * 0.45, z: G.z + (o.stools[s.i].z - o.z) * 0.45 } : (tb.phys || tb).stools[s.i]; if (to(s, q.x, q.z, step * 1.15)) moved = true; const up = tb.up ? 1 : 0, u = s.u || 0; if (u !== up) { s.w = (s.w || 0) + (jump ? 9 : dt); if (s.w > s.i * 0.11) { s.u = up > u ? Math.min(1, u + (jump ? 1 : dt * 2.4)) : Math.max(0, u - (jump ? 1 : dt * 2.8)); moved = true; } } else s.w = 0; } if (moved) this.placeStools();
     const t = this.t; for (const tb of rt.tables) { const r = this.reqRing.get(tb.id), h = tb.host || tb; r.visible = h.state === 'dirty' && !!h.busReq; if (r.visible) { const k = 1 + Math.sin(t * 6) * 0.03; r.scale.set(k, 1, k); } }
   },
   syncDishes(rt, stock) {
@@ -11334,7 +11380,7 @@ const face = (c, inner) => W$3(`<circle cx="24" cy="25" r="18" fill="${c}" ${st$
 const eye = (x, y, r = 2.6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${S$3}"/>`;
 const ICON = {
   truck: W$3(`<path d="M4 15h24v19H4z" fill="#C99A5C" ${st$4}/><path d="M9 15c0-6 6-7 7-2 3-5 9-2 8 2" fill="#7DC45E" ${st$4} stroke-width="2.200"/><path d="M28 19h9l7 8v7H28z" fill="#4C86C6" ${st$4}/><path d="M32 23h4l4 5h-8z" fill="#DDF0F8" stroke="${S$3}" stroke-width="1.800" stroke-linejoin="round"/><path d="M4 26h24" stroke="${S$3}" stroke-width="1.800"/><circle cx="13" cy="36" r="5" fill="#46525C" ${st$4}/><circle cx="35" cy="36" r="5" fill="#46525C" ${st$4}/><circle cx="13" cy="36" r="1.600" fill="#fff"/><circle cx="35" cy="36" r="1.600" fill="#fff"/>`),
-  join: W$3(`<path d="M9 26v14M20 26v14M28 26v14M39 26v14" ${st$4} stroke-width="5" stroke-linecap="round"/><path d="M4 18h18v9H4zM26 18h18v9H26z" fill="#E2A456" ${st$4} stroke-linejoin="round"/><path d="M24 4v9M19 9l5 5 5-5" fill="none" ${st$4} stroke-width="4"/><path d="M22 22.500h4" ${st$4} stroke-width="4"/>`),
+  join: W$3(`<g fill="#E0503F" ${st$4}><circle cx="15.500" cy="9" r="5"/><circle cx="32.500" cy="9" r="5"/><circle cx="15.500" cy="39" r="5"/><circle cx="32.500" cy="39" r="5"/><circle cx="5.500" cy="24" r="4.500"/><circle cx="42.500" cy="24" r="4.500"/></g><path d="M9 14.500h30v19H9z" fill="#E8AE62" ${st$4}/><path d="M12.500 21h8M27.500 21h8M12.500 27h8M27.500 27h8" stroke="#B9783A" stroke-width="1.800" stroke-linecap="round"/><path d="M24 14.500v19" ${st$4}/>`),
   chair: W$3(`<path d="M17 27L10 44M31 27l7 17M13.500 37h21" fill="none" ${st$4} stroke-width="6.500"/><path d="M17 27L10 44M31 27l7 17M13.500 37h21" fill="none" stroke="#FFFDF6" stroke-width="2.800" stroke-linecap="round"/><path d="M15 6c5-4 13-4 18 0 2 7 1 15-1 21H16c-2-6-3-14-1-21z" fill="#FFFDF6" ${st$4}/><path d="M21 8v11M27 8v11" stroke="#8E949A" stroke-width="2.600" stroke-linecap="round"/><path d="M8 20h32a3 3 0 0 1 0 7H8a3 3 0 0 1 0-7z" fill="#A9DCCB" ${st$4}/>`),
   cheer: W$3(`<path d="M5 8h32v21H23l-8 8v-8H5z" fill="#FFF9E6" ${st$4}/><path d="M21 25l-7-7a4.200 4.200 0 0 1 7-5 4.200 4.200 0 0 1 7 5z" fill="#E0342C" stroke="${S$3}" stroke-width="1.800" stroke-linejoin="round"/><path d="M40 6l3-3M42 13h4M39 33l4 4" stroke="#F2B632" stroke-width="3.200" stroke-linecap="round"/>`),
   redbag: W$3(`<path d="M11 5h26v38H11z" fill="#D8352A" ${st$4}/><path d="M11 5h26v9c-7 7-19 7-26 0z" fill="#E8584A" ${st$4} stroke-width="2.200"/><circle cx="24" cy="25" r="7.500" fill="#F2C230" stroke="${S$3}" stroke-width="2.200"/><path d="M20.500 21.500v7M24 21.500v7M27.500 21.500v7M20.500 28.500h7" stroke="${S$3}" stroke-width="1.700" stroke-linecap="round"/>`),
@@ -11758,7 +11804,7 @@ const GUIDE = [
   { id: 'care', i: 'cheer', t: '給員工打氣', l: [['', '點員工，下面有三種打氣的方法。中午休息和店務簿裡也可以。'], ['cheer', '口頭鼓勵：不用錢，耐心回復最少。講太多次會沒感覺。'], ['cold', '請喝飲料：從冰櫃拿一瓶，回復比較多。'], ['redbag', '發獎金：下班多發 200 元，回復最多。一個人一天一次。']] },
   { id: 'sup', i: 'box', t: '備品和員工福利', l: [['box', '外帶餐盒：外帶、打包都要用。用完了，外帶的客人只好走。'], ['plates', '碗盤筷匙：洗著洗著會少幾副。不夠用，出菜就會變慢。'], ['napkin', '餐巾紙：內用的客人一人一份，沒有了他們會不高興。'], ['soap', '清潔劑：掃洗手間、打烊拖地、刷廚房要用。用完了也能掃，只是沒那麼乾淨。'], ['redbag', '員工福利會讓大家動作變快：請喝飲料管一餐，請吃飯管一整天。績效獎金當天達標才發。']] },
   { id: 'truck', i: 'truck', t: '貨車來卸貨', l: [['', '右邊廁所前面黃色框框是卸貨區，有時候貨車會停在那裡卸貨。那些菜媽媽出國前就付過錢了。'], ['truck', '點頭上的貨車，派一個人過去清點，點完就會搬進廚房。'], ['', '放著不管，司機會自己放了就走，貨常常會少。']] },
-  { id: 'chair', i: 'chair', t: '訂位和兒童椅', l: [['phone', '接訂位電話，先問一句要不要兒童椅。沒問的話，到時候可能會手忙腳亂。'], ['chair', '兒童椅一共八張，疊成兩疊收在門口內的右邊。小小孩沒椅子坐，點他就會有人去搬。'], ['resv', '客人快到的時候，員工會來問要不要先擺桌。先擺好，客人會很開心。'], ['join', '圓桌坐滿了，可以問大組的客人要不要併兩張方桌。最多併兩張，三張太長他們不肯。']] },
+  { id: 'chair', i: 'chair', t: '訂位、併桌、兒童椅', l: [['phone', '接訂位電話，先問一句要不要兒童椅。沒問的話，到時候可能會手忙腳亂。'], ['chair', '兒童椅一共八張，疊成兩疊收在門口內的右邊。小小孩沒椅子坐，點他就會有人去搬。'], ['resv', '客人快到的時候，員工會來問要不要先擺桌。先擺好，客人會很開心。'], ['join', '五、六個人坐不下一張方桌。圓桌也滿了，就點他們頭上的長桌，問要不要併桌。沒去問，店員等一下也會問。最多併兩張，三張太長他們不肯。'], ['glass', '沙漏下面寫「等大桌」，是現在沒有能併的桌子。寫「等圓桌」，是他們想圍著圓桌吃。']] },
   { id: 'rep', i: 'star', t: '口碑和星星', l: [['star', '口碑 25 分是二星，50 分三星，75 分四星，100 分五星。一開始只有二星。'], ['', '做好事、客人寫好評，口碑會加。被投訴、突發狀況沒處理好，口碑會扣。一次大概五分。'], ['', '口碑愈高，來的客人愈多，要求也愈高：三星以後，同一件好事加得比較少。自己貼錢辦的社區活動不打折。'], ['', '早上的「活動」會寫口碑加多少。自己貼的錢愈多，口碑漲得愈多，想先賺錢還是先賺口碑，你自己決定。']] },
   { id: 'mob', i: 'mobile', t: '你的手機', l: [['mobile', '左下角的手機，點開來遊戲會先暫停。'], ['pan', '食譜：每道菜要什麼料、還能做幾份，秘方線索也在這裡。'], ['cv', '招攬：人手不夠就上網徵人，中午、晚上各能貼一次。'], ['', '有人回訊息，可以叫他現在過來談。談得來，當場就上工。沒空理他，明天早上在「員工」那一頁等你。'], ['star', '評論：口碑和星星為什麼會動，看客人寫了什麼就知道。']] },
   { id: 'ach', i: 'medal', t: '成就和禮物', l: [['medal', '顧店的時候做到特別的事，就會拿到成就。手機最右邊那一頁看得到全部，早上在「店裡」也有。'], ['gift', '湊滿 3、6、9、12、15 個，最後 17 個全拿，隔天早上都會有人送東西來，一共六樣，每樣都有一點好處。'], ['', '收到以後，點點看，它們會動。']] },
@@ -11777,7 +11823,7 @@ const GUIDE = [
   { id: 'after', i: 'medal', t: '十五天以後', l: [['', '看完結局可以按「繼續營業」，狀況會繼續輪流來，只是沒有媽媽的獎金和訊息。每天的開銷一樣要付得出來。衛生局第 20 天會再來最後一次。'], ['scroll', '市政府的人會來找你，參加在地美食友誼賽。報名以後，進度寫在早上的「今日」那一頁。'], ['star', '要蓋滿三個章：五顆星、總金額 25 萬元、四次稽查裡有三次「優」以上。'], ['', '稽查四次都來過了還湊不到三次優，可以在比賽進度那邊申請複查。'], ['medal', '章蓋滿了，就等著上台領獎。']] },
 ];
 // 店裡第一次發生某件事的時候，說明書會亮一個小點，翻開就停在那一章
-const CHAP = { sloppy: 'staff', tired: 'care', slack: 'staff', wait: 'calm', event: 'guest', bus: 'guest', kid: 'kid', wc: 'wc', fridge: 'guest', cv: 'cv', truck: 'truck', chair: 'chair', mob: 'mob' };
+const CHAP = { sloppy: 'staff', tired: 'care', slack: 'staff', wait: 'calm', event: 'guest', bus: 'guest', kid: 'kid', wc: 'wc', fridge: 'guest', cv: 'cv', truck: 'truck', chair: 'chair', join: 'chair', mob: 'mob' };
 
 /* ===== phoneui.js ===== */
 // 手機的畫面：食譜、線上招攬員工、評論。會掛到 UI 上。左下角的口碑和手機圖示也從這裡開。
@@ -12036,6 +12082,7 @@ const TOUCH = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)
 // kinds 是頭上圖案的種類；more 是整套教完以後，遇到了還是會說的。廁所排在收桌後面：客人的事講完就帶他去看
 const LESSON = [
   { id: 'event', kinds: ['event'], t: '驚嘆號是突發狀況。\n點開來，選你覺得好的做法。', more: 1 },
+  { id: 'join', kinds: ['join'], t: m => `${m.target.size} 個人坐不下一張方桌，圓桌也滿了。\n點一下，問他們要不要併桌。`, more: 1 },
   { id: 'clear', kinds: ['clear'], t: '這桌吃飽了。\n點桌上的 OK，請人來收。' },
   { id: 'wc', kinds: ['wc'], t: '廁所也要顧。\n點拖把，請人去掃乾淨。', none: '廁所在這邊，用久了會髒。\n看到拖把就點一下，請人去掃。' },
   { id: 'slack', kinds: ['slack', 'gab', 'doze'], t: '有人在偷懶！\n點一下，就會回來做事。' },
@@ -12142,7 +12189,8 @@ const Coach = {
   coBox(s) {
     if (s.el) { const r = s.el.isConnected && s.el.offsetWidth ? this.coRect(s.el) : null; return r && { x: r.x - 4, y: r.y - 4, w: r.w + 8, h: r.h + 8 }; }
     let x, y, r; if (s.spot) { this.w.project(s.spot.x, s.spot.y, s.spot.z, this.pt); x = this.pt.x; y = this.pt.y; r = Math.max(25, 0.36 * this.w.size.h / this.w.view.h); }
-    else { const b = this.marks.get(s.key); if (!b || b.style.display === 'none') return null; const q = this.coRect(b); x = q.x + q.w / 2; y = q.y + q.h / 2; r = Math.max(q.w, q.h) / 2 + 8; }
+    else { const b = this.marks.get(s.key); if (!b || b.style.display === 'none') return null; const q = this.coRect(b), n = b.lastChild; x = q.x + q.w / 2; y = q.y + q.h / 2; r = Math.max(q.w, q.h) / 2 + 8;
+      if (n.tagName === 'EM' && !b._off) { const e = this.coRect(n), l = Math.min(q.x, e.x) - 9, t = q.y - 8; return { x: l, y: t, w: Math.max(q.x + q.w, e.x + e.w) + 9 - l, h: e.y + e.h + 7 - t }; } }        // 圖案下面有字：框框把字一起包進去
     return { x: x - r, y: y - r, w: r * 2, h: r * 2, round: 1 };
   },
   coachFrame() {
@@ -12701,19 +12749,19 @@ class UI {
       seen.add(m.key); let b = this.marks.get(m.key);
       if (!b) { const [ic, lab] = m.icon ? [m.icon, m.tag] : MARK[m.kind]; b = document.createElement(m.passive ? 'div' : 'button'); b.innerHTML = `<i>${ICON[ic]}</i><u></u>${m.label ? `<em>${m.label}</em>` : ''}`; if (!m.passive) { b.type = 'button'; b.setAttribute('aria-label', lab); } this.el.marks.appendChild(b); this.marks.set(m.key, b); b._cls = ''; this.markTip(m.kind); }
       b._m = m; b._off = off; b._wx = q.x; b._wz = q.z; if (b.style.display) b.style.display = '';
-      const cls = `mk ${m.kind}${m.small ? ' small' : ''}${m.passive ? ' passive' : ''}${m.claimed ? ' claimed' : ''}${off ? ' off' : ''}${m.ratio < 0.3 && m.kind !== 'rest' ? ' urgent' : m.ratio < 0.58 ? ' half' : ''}`; if (cls !== b._cls) { b.className = cls; b._cls = cls; }
+      const cls = `mk ${m.kind}${m.small ? ' small' : ''}${m.passive ? ' passive' : ''}${m.claimed ? ' claimed' : ''}${off ? ' off' : ''}${m.ratio < 0.3 && m.kind !== 'rest' ? ' urgent' : m.ratio < 0.58 ? ' half' : ''}${m.label ? ' lab' : ''}`; if (cls !== b._cls) { b.className = cls; b._cls = cls; }
       const r = Math.max(0, Math.min(1, m.ratio)).toFixed(2); if (r !== b._r) { b.style.setProperty('--r', r); b._r = r; }
-      let x = pt.x, y = pt.y; if (off) { const cx = w / 2, cy = h / 2, a = Math.atan2(y - cy, x - cx); x = Math.max(34, Math.min(w - 34, x)); y = Math.max(54, Math.min(h - 96, y)); b.style.setProperty('--a', a.toFixed(2) + 'rad'); } else if (!m.passive) y = Math.max(y, (b._h || (b._h = b.offsetHeight)) * 1.25 * k + 4);
+      let x = pt.x, y = pt.y; if (off) { const cx = w / 2, cy = h / 2, a = Math.atan2(y - cy, x - cx); x = Math.max(34, Math.min(w - 34, x)); y = Math.max(54, Math.min(h - 96, y)); b.style.setProperty('--a', a.toFixed(2) + 'rad'); } else if (!m.passive) y = Math.max(y, (b._h || (b._h = b.offsetHeight)) * 1.25 * k + (m.label ? 24 : 4));
       b.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${off ? 0.8 : k.toFixed(2)})`; b._k = k; b._x = x; b._y = y;
     }
     for (const [key, b] of this.marks) if (!seen.has(key)) { b.remove(); this.marks.delete(key); }
     const now = performance.now();
-    for (const s of this.says) { if (now > s.end || s.p.gone || s.p.hidden) { s.dead = true; s.d.classList.add('out'); setTimeout(() => s.d.remove(), 220); continue; } this.w.project(s.p.x - (s.p.bd && s.p.bd.c > 0.5 ? 1.3 : 0), this.people.topOf(s.p) + 0.05, s.p.z, pt); s.x = pt.x; s.y = pt.y - (s.up ? 46 * k : 0); s.d.style.transform = `translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,0)`; }
+    for (const s of this.says) { if (now > s.end || s.p.gone || s.p.hidden) { s.dead = true; s.d.classList.add('out'); setTimeout(() => s.d.remove(), 220); continue; } this.w.project(s.p.x - (s.p.bd && s.p.bd.c > 0.5 ? 1.3 : 0), this.people.topOf(s.p) + 0.05, s.p.z, pt); s.x = pt.x; s.up += (this.hatOf(s.p) - s.up) * Math.min(1, dt * 9); s.y = pt.y - s.up * k; s.d.style.transform = `translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,0)`; }
     if (this.says.length) { this.sayLay(w, h, dt, now); if (this.says.some(s => s.dead)) this.says = this.says.filter(s => !s.dead); }
   }
   // 每一句台詞不管鏡頭多遠都看得到。從最新的開始排，會撞在一起的往旁邊、往上讓一點；真的沒有位置，舊的那句先收。頭上的圖示和邊邊的按鈕能閃就閃
   sayLay(w, h, dt, now) {
-    const l = this.says, put = [], e = 1 - Math.exp(-dt * 13), soft = this.hud ? [...this.hud] : []; for (const b of this.marks.values()) if (b._x != null && b.style.display !== 'none') { const s = (b._h || (b._h = b.offsetHeight)) * (b._off ? 0.8 : b._k); soft.push([b._x - s * 0.44, b._y - s, b._x + s * 0.44, b._y - s * 0.1]); }
+    const l = this.says, put = [], e = 1 - Math.exp(-dt * 13), soft = this.hud ? [...this.hud] : []; for (const b of this.marks.values()) if (b._x != null && b.style.display !== 'none') { const s = (b._h || (b._h = b.offsetHeight)) * (b._off ? 0.8 : b._k); const up = b._m.kind === 'join' || b._m.kind === 'queue' ? b._m.label && !b._off ? 21 : 0 : 0; soft.push([b._x - s * 0.44, b._y - s - up, b._x + s * 0.44, b._y - s * 0.1 - up]); if (up) soft.push([b._x - 38, b._y - up, b._x + 38, b._y - 4]); }
     for (let i = l.length - 1; i >= 0; i--) {
       const s = l[i]; if (s.dead) continue; const hw = s.w / 2, lim = Math.max(0, hw - 11), row = s.h + 3, x0 = clamp$3(0, 5 + hw - s.x, w - 5 - hw - s.x), top = s.y - 6 - s.h - 4;
       const free = (x, y) => { const cx = s.x + x, y1 = s.y - 6 - y; for (const q of put) if (Math.abs(q.x - cx) < q.hw + hw + 3 && y1 - s.h < q.y1 + 2 && y1 > q.y1 - q.h - 2) return false; return true; }, cost = (x, y) => { let c = Math.abs(x - x0) * 0.55 + Math.abs(y) * 1.1; const a = s.x + x - hw, y1 = s.y - 6 - y; for (const r of soft) if (r[0] < a + s.w && r[2] > a && r[1] < y1 && r[3] > y1 - s.h) c += 38; return c; };
@@ -12726,7 +12774,7 @@ class UI {
   markTip(kind) {
     if (kind === 'wait') this.tip('wait'); if (kind === 'event') this.tip('event');
     if (kind === 'slack' || kind === 'gab' || kind === 'doze') this.tip('slack'); if (kind === 'kid') this.tip('kid'); if (kind === 'wc') this.tip('wc');
-    if (kind === 'tired' || kind === 'fed') this.tip('tired'); if (kind === 'truck') this.tip('truck'); if (kind === 'chair') this.tip('chair');
+    if (kind === 'tired' || kind === 'fed') this.tip('tired'); if (kind === 'truck') this.tip('truck'); if (kind === 'chair') this.tip('chair'); if (kind === 'join') this.tip('join');
   }
   clearMarks() { for (const b of this.marks.values()) b.remove(); this.marks.clear(); for (const s of this.says) s.d.remove(); this.says = []; }
   tapMark(m) { const g = this.g; if (!this.el.modal.hidden) return; switch (m.kind) { case 'back': this.backGo(); break; case 'look': g.cmdSpot(m.target); break; case 'thief': g.cmdThief(); break; case 'meal': g.mealGo(); break; case 'scrap': case 'post': g.cmdScrap(); break; case 'order': g.cmdOrder(m.target); break; case 'pay': g.cmdCheckout(); break; case 'phone': g.cmdPhone(); break; case 'event': g.cmdEvent(m.target); break; case 'tired': case 'fed': case 'rest': this.showStaff(m.target); break; case 'xi': g.xiTap(); break; case 'slack': case 'gab': case 'doze': case 'bird': g.cmdNudge(m.target); break; case 'kid': g.cmdKid(); break; case 'truck': g.cmdTruck(); break; case 'chair': g.cmdChair(m.target); break; case 'clear': g.cmdBus(m.target); break; case 'out': this.outOpen(m.target); break; case 'join': this.showJoin(m.target); break; case 'wc': g.cmdWc(); break; case 'leak': this.showWc(); this.w.focus(P$1.wcHere.x, P$1.wcHere.z); break; } }
@@ -12747,11 +12795,13 @@ class UI {
     if (best) { best(); return true; } this.hideCard(); return false;
   }
   hudBox() { this.hud = ['ctl', 'crew', 'toasts', 'bar'].map(k => this.el[k]).filter(e => !e.hidden && e.offsetHeight > 8).map(e => [e.offsetLeft, e.offsetTop, e.offsetLeft + e.offsetWidth, e.offsetTop + e.offsetHeight]); }
+  // 頭上有圖案的人講話，泡泡要放在圖案上面。圖案下面還有字的再高一點
+  hatOf(p) { for (const b of this.marks.values()) if (b._m && b._m.p === p && !b._off) return b._m.label && (b._m.kind === 'join' || b._m.kind === 'queue') ? 74 : 46; return 0; }
   say(p, text, icon) {
     if (this.w.backOn ? p.role !== 'back' : !['service', 'patrol', 'morning', 'cleanup'].includes(this.g.phase) || (this.g.pauses.size && this.g.phase !== 'patrol')) return; const pt = this.pt, { w, h } = this.w.size; this.w.project(p.x, 1.4, p.z, pt); if (pt.x < 30 || pt.x > w - 30 || pt.y < 40 || pt.y > h - 60) return;
     const now = performance.now(), on = this.says.filter(s => s.end > now && !s.dead); if (on.some(s => s.text === text)) return; const old = on.find(s => s.p === p); if (old) old.end = 0; else if (on.length >= SAY_MAX) on[0].end = 0;
     const d = document.createElement('div'); d.className = `say${icon && ICON[icon] ? ' ic' : ''}`; d.innerHTML = `<div>${icon && ICON[icon] ? `<i>${ICON[icon]}</i>` : ''}<span></span></div>`; d.querySelector('span').textContent = text; this.el.floats.appendChild(d);
-    let up = false; for (const b of this.marks.values()) if (b._m && b._m.p === p) up = true; this.says.push({ p, d, up, text, w: d.firstChild.offsetWidth, h: d.firstChild.offsetHeight, x: pt.x, y: pt.y, t0: now, end: now + 1900 + text.length * 90 }); this.hudBox();
+    this.says.push({ p, d, up: this.hatOf(p), text, w: d.firstChild.offsetWidth, h: d.firstChild.offsetHeight, x: pt.x, y: pt.y, t0: now, end: now + 1900 + text.length * 90 }); this.hudBox();
   }
   float(text, x, y, z) { const d = document.createElement('div'); d.className = 'fl'; d.innerHTML = '<b></b>'; d.firstChild.textContent = text; this.w.project(x, y, z, this.pt); d.style.transform = `translate3d(${this.pt.x}px,${this.pt.y}px,0)`; this.el.floats.appendChild(d); setTimeout(() => d.remove(), 1500); }
   // up：視窗開著也要看得到。早上的消息如果剛好被視窗擋住，等視窗關了再開始倒數
@@ -12943,7 +12993,7 @@ class UI {
   // ---------- 併桌 ----------
   showJoin(pa) {
     const g = this.g; if (pa.state !== 'queue' || !pa.joinOk) return; g.pause('join', true); this.joinPa = pa; this.hideCard(); this.audio.play('alert'); this.w.focus(pa.members[0].x, 9.6); const free = g.rt.tables.filter(t => t.state === 'free' && !t.round).length;
-    this.dlg({ face: this.face(pa.members[0].look, 'xl'), blue: 1, tag: '候位', title: `${pa.size} 位客人在等圓桌`, text: `兩張圓桌都有人坐，方桌還空著 ${free} 張。要怎麼跟他們說？`, choices: `<button type="button" class="btn pri" data-act="join" data-v="2">併兩張方桌，坐一起好不好？<small>店員會去把桌子推在一起</small></button>${pa.joinLong || free < 3 ? '' : '<button type="button" class="btn" data-act="join" data-v="3">併三張，坐寬一點？</button>'}<button type="button" class="btn" data-act="join" data-v="0">請他們再等一下圓桌</button>` });
+    this.dlg({ face: this.face(pa.members[0].look, 'xl'), blue: 1, tag: '候位', title: `${pa.size} 位客人要坐大桌`, text: `一張方桌只坐得下四個人，圓桌現在也沒有空的。\n方桌還空著 ${free} 張，要怎麼跟他們說？`, choices: `<button type="button" class="btn pri" data-act="join" data-v="2">併兩張方桌，坐一起好不好？<small>店員會去把桌子推在一起</small></button>${pa.joinLong || free < 3 ? '' : '<button type="button" class="btn" data-act="join" data-v="3">併三張，坐寬一點？</button>'}<button type="button" class="btn" data-act="join" data-v="0">請他們再等一下圓桌</button>` });
   }
   joinPick(n) {
     const g = this.g, pa = this.joinPa; if (!pa) return; if (!n) { pa.joinNo = true; pa.joinOk = false; this.audio.play('tap'); this.joinPa = null; this.closeModal(); g.pause('join', false); return; } const r = g.joinAsk(pa, n); this.audio.play(r.ok ? 'good' : 'bad');
