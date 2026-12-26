@@ -979,6 +979,9 @@ function joinFits(j, list) {
   const [A, B] = joinOf(j), st = [...A.stools, ...B.stools].filter(s => !s.in);
   return st.every(s => list.every(t => t.stools.every(q => q.in || Math.hypot(q.x - s.x, q.z - s.z) > 0.62) && !(t.hc && t.hc.some(q => Math.hypot(q.x - s.x, q.z - s.z) < 0.45))));
 }
+// 兩組長桌能不能同時擺著，凳子不相撞。位置都是固定的，算一次就記著
+const PAIRS = new Map();
+function joinPair(a, b) { const k = JOINS.indexOf(a) * 20 + JOINS.indexOf(b); if (!PAIRS.has(k)) PAIRS.set(k, joinFits(a, joinOf(b).slice(0, 2)) && joinFits(b, joinOf(a).slice(0, 2))); return PAIRS.get(k); }
 // 兒童椅：平常收在門口內右邊，疊成兩疊、一疊四張；搬到桌邊時放在凳子和凳子之間。st 是哪一疊，前面的先拿
 const HC = Array.from({ length: 8 }, (_, i) => ({ st: i % 2, x: 5.6 + (i % 2) * 0.78, z: 10.14, rot: 0 })), HC_STEP = 0.15;
 const HC_AT = { x: 5.99, z: 9.4 };
@@ -4912,15 +4915,15 @@ const NUM$1 = { 5: '五', 6: '六' }, COME = ['我們#個人，坐得下嗎？',
 const AFTER = ['不好意思，前面#位的先坐喔！', '那桌先給前面#位的，再等一下喔！'], SURE = ['好，他們先來的。', '沒關係，我們不急。', '了解，照順序來。'];
 // 圓桌空著，人少的不坐：客人自己說一句，玩家才知道不是壞掉
 const ROUND = { 1: ['我一個人，不好意思坐圓桌啦。', '我坐小桌就好，圓桌留給人多的。'], 2: ['我們才兩個，圓桌留給人多的。', '兩個人坐圓桌太佔位子，再等一下。'], 3: ['圓桌留給人多的，我們等方桌。', '我們坐方桌就好，再等一下。'] };
-const HOLD = 25;      // 最多替排在前面的大組留幾分鐘的桌子
+const HOLD = 35;      // 最多替排在前面的大組留幾分鐘的桌子
 const Join = {
   // ---------- 帶位：先來後到 ----------
   // 排第幾：訂了位的最先，再來照到門口的時間（同一刻到的，先出現的在前）。剛走到、還沒排隊的算最後
   turn(pa) { return (pa.tq ?? 1e6) + pa.id * 1e-6 - (pa.res ? 1e7 : 0); },
-  // 這張桌子大概再幾分鐘會空下來
+  // 這張桌子大概再幾分鐘會空下來（照真的營業量出來的：吃完以後，等人從廁所回來、起身、收桌，還要十幾分鐘）
   tableLeft(t) {
     const pa = t.party; if (t.state === 'free') return t.hc.length ? 3 : 0; if (t.state === 'dirty') return t.claim ? 2 : 4; if (t.state !== 'occ' || !pa) return 99;
-    return pa.state === 'eating' ? Math.max(0, pa.eatDur - pa.eatT) + 4 : pa.eatDur + (pa.state === 'waitFood' ? 12 : 20);
+    return pa.state === 'eating' ? Math.max(0, pa.eatDur - pa.eatT) + (pa.trip || pa.outs.length ? 13 : 9) : pa.eatDur + (pa.state === 'waitFood' ? 15 : pa.state === 'toTable' ? 31 : 23);
   },
   // 五、六個人的要圓桌，或是併得起來的兩張方桌。輪到他們了，方桌卻一張一張空出來，後面的人先坐走，就永遠湊不到兩張。
   // 所以替每一組排隊的大組看好最快空得出來的位子（tb.keep 記著留給誰、tb.keepT 記著他排第幾）：比他晚到的不能坐，比他早到的照樣先坐。
@@ -4929,17 +4932,25 @@ const Join = {
     const rt = this.rt, T = rt.tables, big = rt.queue.filter(p => p && p.size > 4 && !p.joining && !(p.res && p.res.table));
     if (!big.length) { if (rt.plans) { rt.plans = null; for (const t of T) t.keep = 0; } return; }
     const sig = T.map(t => t.state[0] + (t.claim ? 1 : 0) + t.hc.length).join('') + big.map(p => p.id + (p.joinNo ? 'r' : 'b')).join(); if (rt.plans && rt.plans.sig === sig && rt.clock - rt.plans.t < 0.5) return;
-    const was = rt.plans ? rt.plans.of : {}, of = {}, left = T.map(t => this.tableLeft(t)), soon = this.joinSoon(); for (const t of T) t.keep = 0;
-    for (const pa of big.sort((a, b) => this.turn(a) - this.turn(b))) {
-      const lim = Math.min(HOLD, rt.end - rt.clock, pa.waitMax - pa.wait + 2), opt = T.filter(t => (t.round || t.join) && !t.keep).map(t => ({ k: 't' + t.id, l: [t], s: left[t.id - 1] }));
+    const was = rt.plans ? rt.plans.of : {}, of = {}, left = T.map(t => this.tableLeft(t)), soon = this.joinSoon(), room = new Map(), fits = j => { if (!room.has(j)) room.set(j, !T[j.a - 1].phys && !T[j.b - 1].phys && this.joinRoom(j, soon)); return room.get(j); };
+    big.sort((x, y) => this.turn(x) - this.turn(y)); for (const t of T) t.keep = 0;
+    // 每一組等得到的位子：圓桌、併好的長桌、併得起來的兩張方桌。s 越小越好：快空出來的，而且兩張差不多時間空的
+    const opts = big.map(pa => {
+      const lim = Math.min(HOLD, rt.end - rt.clock, pa.waitMax - pa.wait + 2), l = T.filter(t => (t.round || t.join) && left[t.id - 1] <= lim).map(t => ({ k: 't' + t.id, l: [t], s: left[t.id - 1] }));
       if (!pa.joinNo) for (const j of JOINS) {
-        const a = T[j.a - 1], b = T[j.b - 1], p = left[j.a - 1], q = left[j.b - 1], s = Math.max(p, q) + 3 + (p + q) * 0.05 + Math.abs(p - q) * 0.3;
-        if (s <= lim + 3 && !a.keep && !b.keep && !a.phys && !b.phys && this.joinRoom(j, soon)) opt.push({ k: 'j' + j.a + '+' + j.b, l: [a, b], s, j });
+        const p = left[j.a - 1], q = left[j.b - 1], k = 'j' + j.a + '+' + j.b, w = Math.max(p, q) + 3;      // w：幾分鐘以後坐得下
+        if (w <= lim + (k === was[pa.id] ? 3 : 0) && fits(j)) l.push({ k, l: [T[j.a - 1], T[j.b - 1]], s: w + (p + q) * 0.05 + Math.abs(p - q) * 0.3, j });
       }
-      for (const o of opt) if (o.k === was[pa.id]) o.s -= 3;       // 已經看好的就不要換來換去
-      const o = opt.sort((x, y) => x.s - y.s)[0]; if (!o || o.s > lim) continue;
-      of[pa.id] = o.k; if (o.j) soon.push(...joinOf(o.j).slice(0, 2)); for (const t of o.l) { t.keep = pa.id; t.keepT = this.turn(pa); if (t.state === 'dirty' && !t.claim) t.busReq = true; }
-    }
+      for (const o of l) if (o.k === was[pa.id]) o.s -= 3;       // 已經看好的就不要換來換去
+      return l.sort((x, y) => x.s - y.s);
+    });
+    // 前面的先挑；有差不多快的，就挑讓後面那組大的也坐得下的（最多多等七、八分鐘）
+    const pick = (i, got) => {
+      if (i === big.length) return { c: 0, l: [] }; let best = null;
+      for (const o of opts[i]) { if (best && o.s >= best.c) break; if (got.some(q => q && (q.l.some(t => o.l.includes(t)) || q.j && o.j && !joinPair(o.j, q.j)))) continue; const r = pick(i + 1, [...got, o]), c = o.s + r.c * 0.1; if (!best || c < best.c) best = { c, l: [o, ...r.l] }; }
+      if (!best) { const r = pick(i + 1, [...got, null]); best = { c: 105 + r.c * 0.1, l: [null, ...r.l] }; } return best;
+    };
+    pick(0, []).l.forEach((o, i) => { if (!o) return; const pa = big[i]; of[pa.id] = o.k; for (const t of o.l) { t.keep = pa.id; t.keepT = this.turn(pa); if (t.state === 'dirty' && !t.claim) t.busReq = true; } });
     rt.plans = { sig, t: rt.clock, of };
   },
   // 這張桌子他能不能坐：不是替排在他前面的人留的
