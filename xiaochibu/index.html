@@ -593,6 +593,13 @@ h3.sec + .hint { margin-bottom: 7px; }
 @container (max-height: 285px) { .rbt .rbs { display: none; } }
 @media (prefers-reduced-motion: reduce) { .rbw, .rbw :is(.rbk, .rbp, .rbr, .rb0, .rb1, .rbo, .rbd), .rbt > * { animation: none !important; } .rbw :is(.rb1, .rbo) { opacity: 1; } .rbw .rb0 { opacity: 0; } .rbw .rbr { opacity: .34; } }
 
+/* 穿黑西裝的客人：比賽進度那一行、最後那個碗、媽媽的滷肉飯做法 */
+.fbw { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 9px; margin: 9px 0 0; font-size: var(--t2); line-height: 1.5; color: #E9DCC4; }
+.fbw span { display: inline-flex; gap: 3px; } .fbw i { width: 21px; height: 21px; opacity: .5; filter: grayscale(1); } .fbw i.on { opacity: 1; filter: none; } .fbw svg { display: block; width: 100%; height: 100%; }
+.jd .me { display: block; font-size: var(--t2); line-height: 1.5; color: var(--mute); }
+.jbw { display: flex; align-items: center; gap: 12px; margin-top: 6px; } .jbw img { width: 80px; height: 80px; flex: none; } @container (max-height: 300px) { .jbw { margin-top: 2px; } .jbw img { width: 52px; height: 52px; } } .jbw p { margin: 0; font-size: var(--t2); line-height: 1.55; color: var(--mute); } .jbw b { display: block; font-size: var(--t3); color: #F3D58A; }
+.lun { padding: 9px 12px 10px; margin-bottom: 9px; border-radius: 10px; background: #F6E9C8; color: #4A3320; } .lun h4 { margin: 0 0 4px; font: 900 var(--t4)/1.3 var(--f-disp); color: #8E1D17; } .lun h4 small, .mbd .lun h4 small { margin-left: 8px; font: 700 var(--t1)/1.4 var(--f-body); color: #7E5C3A; } .lun ol { margin: 0; padding-left: 1.5em; } .lun li { font-size: var(--t2); line-height: 1.55; margin: 2px 0; }
+
 </style>
 <style>
 #fatal { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; padding: 24px; background: #FBF6E9; color: #2B2622; font: 16px/1.7 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; text-align: center; }
@@ -1270,6 +1277,7 @@ const PARTY = {
   tourist: { drink: 0.6, name: '觀光客',   sizes: [2, 2, 3],        pat: 0.9,  eat: 22, share: true, repW: 2 },
   group:   { drink: 0.85, name: '聚餐',     sizes: [5, 6, 6],        pat: 1.05, eat: 30, share: true },
   mom:     { drink: 0, name: '戴墨鏡的小姐',     sizes: [1],              pat: 1.6,  eat: 18, soup: 1, side: 0 },
+  judge:   { drink: 0, name: '穿黑西裝的客人',   sizes: [1],              pat: 1.6,  eat: 18, soup: 0, side: 0 },
 };
 
 const MIX = {
@@ -1556,7 +1564,7 @@ const marketOf = day => {
   return weatherOf(day) === '雨' ? pick([3, 8, 12]) : (day - 1) % 7 === 5 ? r < 0.6 ? pick([6, 13]) : undefined : r < 0.42 ? pick([5, 9, 11, 14]) : undefined;
 };
 const FIRST = '媽媽把鑰匙放在櫃檯上，沒有收回去。今天還是你拉鐵門。';
-const SAY$2 = {
+const SAY$3 = {
   rain: ['下雨。騎樓的機車又停得亂七八糟，門口多了一排傘。', '雨下了一整晚。隔壁五金行把雨衣掛到門口賣。', '下雨天，滷鍋的熱氣飄得特別慢。'],
   0: ['禮拜一。市場的阿土伯說，他也不想起床。', '禮拜一。公園那邊有跳舞的音樂，媽媽應該站在第一排。'],
   4: ['禮拜五。對面公司的人說，下班要來坐那張圓桌。', '禮拜五。冰櫃先塞滿，晚上會有人要啤酒。'],
@@ -1564,7 +1572,7 @@ const SAY$2 = {
   6: ['禮拜天。還沒開門，就有一家人在長椅上等了。', '禮拜天。廚房的燈比你早亮，有人提早來顧滷鍋。'],
   any: ['早餐店的老闆跟你揮手，說昨天又有人跟他問路。', '有人在門口放了一袋自己種的青菜，沒有留名字。', '隔壁雜貨店的老闆在換燈泡，叫你幫他扶一下梯子。', '里長騎車經過，按了兩下喇叭。', '郵差把信夾在鐵門上。有一張是上個月的客人寄來的明信片。', '阿公們已經把棋盤擺好了，叫你下班也來下一盤。'],
 };
-const briefOf = (day, first) => { if (day <= DAYS) return BRIEF[day - 1]; if (first) return FIRST; const wk = (day - 1) % 7, n = Math.floor((day - 1) / 7), l = weatherOf(day) === '雨' ? SAY$2.rain : SAY$2[wk]; return l ? l[n % l.length] : SAY$2.any[(n * 3 + wk) % SAY$2.any.length]; };
+const briefOf = (day, first) => { if (day <= DAYS) return BRIEF[day - 1]; if (first) return FIRST; const wk = (day - 1) % 7, n = Math.floor((day - 1) / 7), l = weatherOf(day) === '雨' ? SAY$3.rain : SAY$3[wk]; return l ? l[n % l.length] : SAY$3.any[(n * 3 + wk) % SAY$3.any.length]; };
 
 /* ===== textures.js ===== */
 // 用 canvas 畫出來的貼圖：舊灰泥牆、磨石子、花磚、琺瑯圓招牌、老廣告牌、海報、價目條、花布門簾。沒有任何圖檔。
@@ -2515,7 +2523,11 @@ Object.assign(DRAW, {
   // 佛跳牆：紹興酒甕，旁邊掀開的荷葉和紅布，看得到滿滿的料
   rc_fotiao(m, R) { const c = '#6A3A22', y = 0.112; m.cyl(0.13, 0.12, 0.012, 0, 0.006, 0, '#8A5A34', 20, { b: 0.003 }); m.loft([{ y: 0.012, rx: 0.07 }, { y: 0.03, rx: 0.1 }, { y: 0.07, rx: 0.122 }, { y: 0.104, rx: 0.116 }, { y: 0.122, rx: 0.098 }, { y: 0.128, rx: 0.106 }, { y: 0.136, rx: 0.106 }], 24, c, { cap1: false, cols: null }); m.loft([{ y: 0.136, rx: 0.106 }, { y: 0.136, rx: 0.096 }, { y: 0.1, rx: 0.092 }], 24, '#4A2616', { cap0: false, cap1: false }); m.loft([{ y: 0.058, rx: 0.1205 }, { y: 0.082, rx: 0.1235 }], 24, '#8A4E2E', { cap0: false, cap1: false }); m.box(0.062, 0.062, 0.004, 0, 0.07, 0.1225, '#C8322B', { b: 0.002, ry: 0 }); m.box(0.04, 0.007, 0.002, 0, 0.082, 0.1255, '#F2D27A', { b: 0 }); m.box(0.007, 0.034, 0.002, 0, 0.069, 0.1255, '#F2D27A', { b: 0 }); m.box(0.03, 0.006, 0.002, 0, 0.056, 0.1255, '#F2D27A', { b: 0 }); m.cyl(0.095, 0.095, 0.004, 0, y, 0, '#B07A34', 20, { b: 0 }); for (const [x, z, a] of [[-0.03, -0.03, 0.3], [0.03, -0.036, 1.4]]) m.at(x, y + 0.016, z, -0.2, a, 0, 1, () => { m.rock(0.032, 0, 0, 0, '#E6C48A', { sy: 0.36, sz: 0.76, detail: 2, j: 0.05, top: '#F0D8A8' }); for (let i = 0; i < 5; i++) m.rock(0.0075, -0.02 + i * 0.01, 0.006, 0.02, '#8A5A30', { detail: 0 }); }); for (const [x, z] of [[-0.058, 0.02], [0.058, 0.022]]) m.rock(0.02, x, y + 0.016, z, '#FBF3E2', { j: 0.05, sy: 0.92, detail: 2 }); mushroom(m, 0.0, y + 0.018, 0.012, 1.2); mushroom(m, -0.02, y + 0.012, 0.062, 1); m.box(0.036, 0.022, 0.026, 0.028, y + 0.014, 0.058, '#B86A34', { b: 0.005, ry: 0.4, edge: '#E0A468' }); m.tube([[-0.004, y + 0.014, -0.066], [0.03, y + 0.026, -0.07], [0.056, y + 0.014, -0.05]], [0.013, 0.015, 0.012], 8, '#5A5048'); for (let i = 0; i < 7; i++) { const a = R() * 6.28, d = R() * 0.07; m.rock(0.0065, Math.cos(a) * d, y + 0.03, Math.sin(a) * d, '#D9382C', { sx: 1.4, detail: 1 }); } for (let i = 0; i < 5; i++) leaf(m, 0.0, y + 0.032, 0.0, i * 1.25, 0.03, 0.009, '#5E9E48', 0.012); m.at(0.165, 0.016, 0.05, 0, 0.4, 0, 1, () => { m.cyl(0.056, 0.06, 0.018, 0, 0, 0, '#C8322B', 18, { b: 0.006 }); m.rock(0.03, 0, 0.018, 0, '#D9402E', { sy: 0.7, j: 0.12, detail: 1 }); m.tube([[-0.03, 0.012, 0.02], [0, 0.017, 0.03], [0.03, 0.012, 0.02]], 0.0035, 4, '#F2D27A'); }); },
 });
-function eatenDish(m, id, ves, R) {        // 吃完的樣子：殘汁、飯粒、骨頭、擺斜的筷子
+const rest = (m, x, z, y, ry) => { for (const s of [1, -1]) { const c = Math.cos(ry), n = Math.sin(ry), o = s * 0.007; m.tube([[x - c * 0.125 - n * o, y + s * 0.001, z + n * 0.125 - c * o], [x + c * 0.125 - n * o * 1.6, y, z - n * 0.125 - c * o * 1.6]], [0.0038, 0.0026], 6, s > 0 ? '#B5763C' : '#A5682F'); } };      // 擺在碗上的一雙筷子
+function eatenDish(m, id, ves, R, how) {        // 吃完的樣子：殘汁、飯粒、骨頭、擺斜的筷子。how：clean 一粒不剩、left 剩幾口飯
+  const deep = () => { m.loft([{ y: 0.021, rx: 0.052, c: '#F1E9D8' }, { y: 0.03, rx: 0.077, c: '#F4EEE0' }, { y: 0.0392, rx: 0.0898, c: '#F6F1E6' }], 20, W$6, { cap0: false, cap1: false, inner: true }); m.cyl(0.054, 0.054, 0.003, 0, 0.021, 0, '#EFE4CE', 20, { b: 0 }); };      // 碗底，空的時候才不會看穿
+  if (how === 'clean') { bowl(m, 0.112, 0.078, W$6, BLUE$3); deep(); m.cyl(0.03, 0.03, 0.002, 0.008, 0.0232, 0.006, '#E3C79A', 14, { b: 0 }); rest(m, 0, 0.012, 0.0815, 0.42); return; }
+  if (how === 'left') { const y = bowl(m, 0.112, 0.078, W$6, BLUE$3); deep(); rice(m, y - 0.034, 0.074, 0.03, R); for (let i = 0; i < 9; i++) { const a = R() * 6.28, d = Math.sqrt(R()) * 0.05; m.box(0.016, 0.012, 0.014, Math.cos(a) * d, y - 0.004 - d * 0.2, Math.sin(a) * d, ['#7A3E1E', '#5C2C14', '#C98A52'][i % 3], { b: 0.004, ry: R() * 3 }); } rest(m, 0, 0.012, 0.0815, 0.42); return; }
   if (ves === 'bowl') { bowl(m, 0.112, 0.078, W$6, ['yang'].includes(id) ? '#C8322B' : id === 'ma' ? '#1F6B5C' : BLUE$3); m.cyl(0.07, 0.07, 0.003, 0, 0.032, 0, { lu: '#8A5530', ma: '#B07A44', gong: '#E2D6B0', dan: '#E8D79E', yang: '#E3C384' }[id] || '#C9A878', 14, { b: 0 }); for (let i = 0; i < 6; i++) m.box(0.011, 0.005, 0.005, (R() - 0.5) * 0.09, 0.037, (R() - 0.5) * 0.09, RICE, { b: 0.001, ry: R() * 3 }); }
   else if (ves === 'pot') { m.loft([{ y: 0, rx: 0.1 }, { y: 0.014, rx: 0.118 }, { y: 0.072, rx: 0.138 }], 18, '#3E2C24', { cap1: false }); m.loft([{ y: 0.072, rx: 0.138 }, { y: 0.02, rx: 0.1 }], 18, '#5A4034', { cap0: false, cap1: false }); m.cyl(0.1, 0.1, 0.003, 0, 0.02, 0, '#4A2210', 16, { b: 0 }); for (let i = 0; i < 4; i++) m.tube([[(R() - 0.5) * 0.12, 0.028, (R() - 0.5) * 0.12], [(R() - 0.5) * 0.12, 0.03, (R() - 0.5) * 0.12]], [0.007, 0.0045], 5, '#EADBC0'); }
   else { const y = plate$1(m, 0.15, W$6, '#C8322B', id === 'yu' ? 1.4 : 1); m.rock(0.055, 0.02, y + 0.001, 0.01, { yu: '#7A3414', mapo: '#B23A1C', caipu: '#E2B24A', pai: '#A8662E' }[id] || '#CDB98A', { sy: 0.04, j: 0.3 }); if (id === 'yu') { m.tube([[-0.13, y + 0.012, 0], [0.13, y + 0.012, 0]], 0.0045, 4, '#F3E8D0'); for (let i = 0; i < 10; i++) for (const s of [1, -1]) m.tube([[-0.1 + i * 0.02, y + 0.012, 0], [-0.09 + i * 0.02, y + 0.008, s * 0.03]], 0.002, 3, '#F3E8D0'); m.rock(0.026, -0.15, y + 0.016, 0, '#A84C1A', { sy: 0.8 }); } if (id === 'pai') m.tube([[-0.04, y + 0.012, 0.02], [0.03, y + 0.014, 0.03]], [0.009, 0.007], 6, '#F1E4C8'); for (let i = 0; i < 7; i++) m.box(0.011, 0.005, 0.005, (R() - 0.5) * 0.14, y + 0.004, (R() - 0.5) * 0.14, i % 2 ? RICE : '#7FB85A', { b: 0.001, ry: R() * 3 }); }
@@ -2537,8 +2549,8 @@ const BOTTLE = {
 };
 const Food = {
   dish(id, eaten, ves) {
-    const key = id + (eaten ? '-e' : ''); let g = cache.get(key);
-    if (!g) { const hs = id.length > 6 ? [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) & 0xffffff, 7) : id.charCodeAt(0) * 31 + id.length, m = new Sculpt({ seed: id.length * 97 + id.charCodeAt(0), jit: 0.06 }), R = rng(hs); const dd = DISH[id]; if (eaten) eatenDish(m, id, ves || VES[id] || (dd && dd.ves) || 'plate', R); else if (DRAW[id]) DRAW[id](m, R); else if (dd && dd.dev) devDraw(m, dd, R); else DRAW.lu(m, R); g = m.geo(); cache.set(key, g); }
+    const key = id + (eaten ? '-e' + (eaten === true ? '' : eaten) : ''); let g = cache.get(key);
+    if (!g) { const hs = id.length > 6 ? [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) & 0xffffff, 7) : id.charCodeAt(0) * 31 + id.length, m = new Sculpt({ seed: id.length * 97 + id.charCodeAt(0), jit: 0.06 }), R = rng(hs); const dd = DISH[id]; if (eaten) eatenDish(m, id, ves || VES[id] || (dd && dd.ves) || 'plate', R, eaten); else if (DRAW[id]) DRAW[id](m, R); else if (dd && dd.dev) devDraw(m, dd, R); else DRAW.lu(m, R); g = m.geo(); cache.set(key, g); }
     return g;
   },
   bottle(id) { const key = 'b:' + id; let g = cache.get(key); if (!g) { const m = new Sculpt({ jit: 0.02 }); BOTTLE[id](m); g = m.geo(); cache.set(key, g); } return g; },
@@ -3028,7 +3040,7 @@ const MADE3 = {
 /* ===== events2.js ===== */
 // 第二批突發狀況。格式跟 events.js 一樣，多一個 mini：選了以後先玩一個小遊戲，結果的好壞（0～1）放在 c.acc。
 
-const busy = t => t.party && !t.party.pin && t.party.type !== 'mom' && !t.party.outs.length;
+const busy = t => t.party && !t.party.pin && !t.party.vip && !t.party.outs.length;
 const eating = (g, f = () => true) => g.pickTable(t => busy(t) && t.party.state === 'eating' && t.party.eatT < t.party.eatDur * 0.6 && f(t.party));
 const tctx$1 = t => t && { table: t, party: t.party, tn: t.id };
 const adult = p => p.sit && !p.look.kid;
@@ -3201,10 +3213,10 @@ const MORE3 = [
 // start 是開場時場上發生的事（有人走到櫃檯、水漫出來），done 是收尾。trigger 的事件不排進當天行程，由店裡的狀況引發。
 // 店長不離開櫃檯：要動手的事都是派人去（g.send、g.outAndBack），沒有人有空時結果會不一樣。
 
-const eatingTable = g => g.pickTable(t => t.party && !t.party.pin && (t.party.state === 'eating' || t.party.state === 'waitFood') && t.party.type !== 'mom');
+const eatingTable = g => g.pickTable(t => t.party && !t.party.pin && (t.party.state === 'eating' || t.party.state === 'waitFood') && !t.party.vip);
 const wcPick = (g, l) => { const a = l.filter(k => !g.rt.wc.fx[k].shut); return a.length > 0 && a.length + (l.length < 3 ? 1 : 0) > 1 ? { k: g.pick(a) } : null; };
 const PEE$1 = k => 'def'.includes(k), WC_NAME$1 = { a: '第一間廁所', b: '第二間廁所', c: '第三間廁所', d: '左邊的小便斗', e: '中間的小便斗', f: '右邊的小便斗' };
-const eatingOnly = g => g.pickTable(t => t.party && !t.party.pin && t.party.state === 'eating' && t.party.type !== 'mom');
+const eatingOnly = g => g.pickTable(t => t.party && !t.party.pin && t.party.state === 'eating' && !t.party.vip);
 const tctx = t => t && { table: t, party: t.party, tn: t.id };
 const grown = pa => pa.members.find(p => p.sit && !p.look.kid) || pa.members[0];
 const nm = st => st ? st.def.name : null;
@@ -3400,7 +3412,7 @@ const EVENTS = [
   },
   {
     id: 'drunk', tag: '奧客', title: '兩桌吵起來了', where: 'table', timeout: 8, days: [4, 15], per: 'dinner', w: 1.2,
-    can: g => { const ts = g.rt.tables.filter(t => t.party && !t.party.pin && t.party.state === 'eating' && t.party.type !== 'mom'); return ts.length >= 2 ? tctx(ts[0]) : null; },
+    can: g => { const ts = g.rt.tables.filter(t => t.party && !t.party.pin && t.party.state === 'eating' && !t.party.vip); return ts.length >= 2 ? tctx(ts[0]) : null; },
     text: c => `兩桌喝了酒的客人，為了「三杯雞是誰先叫的」吵了起來。\n\n其中一位已經站起來，開始捲袖子。`,
     late: (g, c) => { g.fx({ satAll: -8, rep: -5 }); return '兩桌客人越吵越大聲，酒瓶倒了一地。其他客人匆匆吃完就走。'; },
     choices: [
@@ -3512,7 +3524,7 @@ const EVENTS = [
   },
   {
     id: 'allergy', tag: '詢問', title: '「這裡面有花生嗎？」', where: 'counter', timeout: 10, days: [1, 15], w: 1.1,
-    can: g => tctx(g.pickTable(t => t.party && !t.party.pin && !t.party.outs.length && t.party.state === 'waitFood' && t.party.type !== 'mom')), start: toDesk, done: fromDesk,
+    can: g => tctx(g.pickTable(t => t.party && !t.party.pin && !t.party.outs.length && t.party.state === 'waitFood' && !t.party.vip)), start: toDesk, done: fromDesk,
     text: c => `${c.tn} 桌的客人走過來，臉色很認真。\n\n「不好意思，我對花生過敏，很嚴重的那種。你們的滷汁跟醬料裡面有花生嗎？」\n\n你發現你不知道答案。`,
     late: (g, c) => { g.fx({ sat: [c.party, -12] }); return '客人等不到答案，不敢吃，整碗飯推到一邊。'; },
     choices: [
@@ -3534,7 +3546,7 @@ const EVENTS = [
   },
   {
     id: 'bday', tag: '人情', title: '今天有人生日', where: 'table', timeout: 14, days: [2, 15], w: 1,
-    can: g => tctx(g.pickTable(t => t.party && !t.party.pin && t.party.state === 'eating' && t.party.size >= 3 && t.party.type !== 'mom')),
+    can: g => tctx(g.pickTable(t => t.party && !t.party.pin && t.party.state === 'eating' && t.party.size >= 3 && !t.party.vip)),
     text: c => `${c.tn} 桌的客人偷偷對你招手，用嘴型說：\n\n「今天她生日，可以唱歌嗎？」`,
     late: (g, c) => '那桌的客人自己小聲唱完了。',
     choices: [
@@ -3545,7 +3557,7 @@ const EVENTS = [
   },
   {
     id: 'ring', tag: '人情', title: '一個小小的盒子', where: 'counter', timeout: 14, once: true, days: [3, 15], per: 'dinner', w: 1.4,
-    can: g => tctx(g.pickTable(t => t.party && !t.party.pin && !t.party.outs.length && t.party.size === 2 && !t.party.members.some(p => p.look.kid || p.look.elder) && (t.party.state === 'eating' || t.party.state === 'waitFood') && t.party.type !== 'mom')), start: toDesk, done: fromDesk,
+    can: g => tctx(g.pickTable(t => t.party && !t.party.pin && !t.party.outs.length && t.party.size === 2 && !t.party.members.some(p => p.look.kid || p.look.elder) && (t.party.state === 'eating' || t.party.state === 'waitFood') && !t.party.vip)), start: toDesk, done: fromDesk,
     text: c => `${c.tn} 桌的客人假裝來拿牙籤，把一個絨布小盒子推到你面前，手在抖。\n\n「我們第一次約會就是在這裡。等一下……可以幫我一個忙嗎？」`,
     late: (g, c) => '他等了一下，把盒子收回口袋：「……我再找時機。」',
     choices: [
@@ -3719,7 +3731,7 @@ const Life = {
 
   // ---------- 打卡牆 ----------
   // 吃完的客人有些會去門口拍照。拍完上傳，口碑和人潮都會多一點
-  wantPhoto(pa) { const rt = this.rt; if (rt.photo.cur || rt.closing || pa.type === 'mom' || pa.sat.b < -10) return false; return this.chance((SNAP[pa.type] || 0.1) * (this.s.promo === 'photo' ? 1.7 : 1) * (this.weather === '雨' ? 0.4 : 1)); },
+  wantPhoto(pa) { const rt = this.rt; if (rt.photo.cur || rt.closing || pa.vip || pa.sat.b < -10) return false; return this.chance((SNAP[pa.type] || 0.1) * (this.s.promo === 'photo' ? 1.7 : 1) * (this.weather === '雨' ? 0.4 : 1)); },
   startPhoto(pa) { const c = this.rt.photo.cur = { pa, mem: pa.members.slice(), here: 0, st: 0, t: 0 }, big = c.mem.filter(p => !p.look.kid); c.cam = c.mem.length >= 3 ? big[big.length - 1] : null; return c; },
   toPhoto(c, p) {
     p.leaving = true; const show = c.mem.filter(q => q !== c.cam), pt = p === c.cam ? P$1.photoCam : P$1.photo[show.indexOf(p) % P$1.photo.length];
@@ -4007,7 +4019,7 @@ const ALL$1 = () => [...STARTERS, ...CANDIDATES, ...WALKIN, HONG, XI];
 const Manage = {
   // 存檔補欄位。舊存檔（七天版）也從這裡接上
   upgrade(s) {
-    if (!s.sup && s.day > DAYS) s.flags.endSeen = 1; this.inspUpgrade(s); this.supUpgrade(s); s.out ||= {}; delete s.honor; delete s.honorLog; if (s.flags.newIdeaName === '模範員工照片牆') s.flags.newIdeaName = '老電影海報牆';   // 模範員工那塊板子換成老電影海報了
+    if (!s.sup && s.day > DAYS) s.flags.endSeen = 1; this.inspUpgrade(s); this.judgeUpgrade(s); this.supUpgrade(s); s.out ||= {}; delete s.honor; delete s.honorLog; if (s.flags.newIdeaName === '模範員工照片牆') s.flags.newIdeaName = '老電影海報牆';   // 模範員工那塊板子換成老電影海報了
     s.dev ||= []; s.clues ||= { 蘭嫂滷蛋豆腐: { k: 'ms', log: [{ src: 'o', who: '媽媽', day: 1 }] } }; s.shift ||= {}; s.ideas ||= {}; s.box ||= []; s.gear ||= {}; s.info ||= {}; s.cool ||= {}; s.leaves ||= []; s.nextLeave ??= s.day <= 1 ? 2 + (this.rand() < 0.4 ? 1 : 0) : s.day + 1; s.ideaSeen ||= []; s.thefts ||= { n: 0, got: 0, lost: 0 }; s.recipes ||= []; s.hits ||= 0; if (!s.deck) { const last = CARDS$1.slice(-3).map(c => c.id), a = CARDS$1.slice(0, -3).map(c => c.id); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(this.rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } s.deck = [...a, ...last]; }
     this.achUpgrade(s); for (const x of s.staff) { x.honest ??= HONEST[x.id] ?? 0.8; x.run ??= 0; } setDevDishes(s.dev); if (!s.flags.crew8) { s.flags.crew8 = 1; const inn = []; for (const id of ['zhu', 'wei']) if (!s.staff.some(x => x.id === id) && !(s.gone || []).includes(id) && s.staff.length < MAX_STAFF && s.staff.filter(x => !isCook$2(x.role)).length < 5) { const d = this.candidate(id); s.staff.push({ ...d, mood: 88, honest: HONEST[id], run: 0, traits: [...d.traits], look: { ...d.look } }); inn.push(d.name); } this.helpers = inn; } return s;
   },
@@ -4187,7 +4199,7 @@ const Manage = {
 // 開店前的估算：今天會來多少人、要排幾個人、要叫多少貨。純邏輯，不碰畫面。方法會掛到 Game 上（見 sim.js 最後）。
 // 數字是用自動玩很多局量出來的：中午約四成、晚上約六成；外場四到七人、廚房三到四人時，等待最短也不浪費薪水。
 
-const clamp$o = (v, a, b) => Math.max(a, Math.min(b, v)), isCook$1 = r => KITCHEN_ROLES.includes(r), PER$1 = ['lunch', 'dinner'];
+const clamp$o = (v, a, b) => Math.max(a, Math.min(b, v)), isCook$1 = r => KITCHEN_ROLES.includes(r), PER$2 = ['lunch', 'dinner'];
 // 每位客人平均點幾道：主食、湯、小菜、合菜
 const SHARE = { main: 0.92, soup: 0.24, side: 0.24, share: 0.24 };
 // 桌子就那幾張：超過 a 位以後慢慢接不完，最多 b 位
@@ -4245,7 +4257,7 @@ const Plan = {
   autoShift() {
     const s = this.s, all = s.staff.filter(x => !this.leaveOf(x)), off = {}, tired = x => (x.run || 0) * 12 + (100 - x.mood) - abilOf(x) * 4, res = {};
     for (const x of s.staff) s.shift[x.id] = [0, 0];
-    PER$1.forEach((p, i) => {
+    PER$2.forEach((p, i) => {
       const order = f => all.filter(x => isCook$1(x.role) === f).sort((a, b) => tired(a) - (off[a.id] || 0) - tired(b) + (off[b.id] || 0)), on = x => { s.shift[x.id][i] = 1; }, is = x => s.shift[x.id][i];
       // 廚房：炒、煮、備料各一個人，不夠再加
       const K = order(true); for (const r of KITCHEN_ROLES) { const x = K.find(q => q.role === r); if (x) on(x); }
@@ -4327,7 +4339,7 @@ const Loo = {
     w.next -= h; if (w.next <= 0 && !rt.closing) { w.next = 62 + this.rand() * 55; w.rush = 3 + Math.floor(this.rand() * 3.4); }
     w.cool -= h; w.longT -= h; if (w.valve && !rt.staff.some(q => q.job && q.job.valve)) w.valve = false;
     if (w.cool <= 0 && w.users.length < P$1.wcLine.length) {
-      w.cool = 1.5; const free = q => !q.wcDone && !q.pin && !q.trip && !q.outs.length && q.type !== 'mom' && (q.state === 'eating' || q.state === 'waitFood') && q.members.some(p => p.sit && !p.look.tot), pa = rt.parties.find(q => q.wcAt <= 0 && free(q)) || (w.rush > 0 ? this.pick(rt.parties.filter(free)) : null);
+      w.cool = 1.5; const free = q => !q.wcDone && !q.pin && !q.trip && !q.outs.length && !q.vip && (q.state === 'eating' || q.state === 'waitFood') && q.members.some(p => p.sit && !p.look.tot), pa = rt.parties.find(q => q.wcAt <= 0 && free(q)) || (w.rush > 0 ? this.pick(rt.parties.filter(free)) : null);
       if (pa) { pa.wcDone = true; this.toWc(pa, this.pick(pa.members.filter(p => p.sit && !p.look.tot))); w.cool = w.rush > 0 ? 0.4 + this.rand() * 0.6 : 2.6 + this.rand() * 3; if (w.rush > 0) w.rush--; }
     }
     for (const u of [...w.users]) this.wcStep(u, h);
@@ -4528,7 +4540,7 @@ const OUT$1 = {
 const Fun = {
   // 等菜的時候想不想起來走走。每桌最多兩次，不會擋到點菜和上菜
   funTick(pa, h) {
-    if (pa.funN >= 2 || pa.type === 'mom' || this.rt.closing) return; pa.funT = (pa.funT ?? 2.5 + this.rand() * 5) - h; if (pa.funT > 0) return; pa.funT = 5 + this.rand() * 5;
+    if (pa.funN >= 2 || pa.vip || this.rt.closing) return; pa.funT = (pa.funT ?? 2.5 + this.rand() * 5) - h; if (pa.funT > 0) return; pa.funT = 5 + this.rand() * 5;
     if (pa.pin || pa.trip || pa.outs.length || pa.want || pa.wantSide || pa.wait > pa.waitMax * 0.6 || this.rt.dark > 0 || this.rt.insp || !this.chance(pa.funN ? 0.22 : 0.5)) return;
     const per = this.rt.per, l = [];
     for (const id in FUN) { const F = FUN[id]; if (!this.has(id) || (F.per && F.per !== per) || (F.day && this.s.day < F.day) || (id === 'fan' && this.broken('fan')) || pa.funD === id) continue; const at = F.at.find(a => !this.rt.parties.some(q => q.trip && q.trip.at === a) && !this.rt.people.some(q => !q.path && !q.hidden && Math.hypot(q.x - a.x, q.z - a.z) < 0.5)), ps = pa.members.filter(q => q.sit && F.who(q)); if (at && ps.length) l.push({ id, F, at, p: this.pick(ps), w: F.w(pa) }); }
@@ -4550,7 +4562,7 @@ const Fun = {
   },
   // 吃飽出來，門口還有好玩的。lead 去玩，其他人先走一步慢慢等
   outStop(pa, p, ex) {
-    if (this.rt.closing || this.weather === '雨' || pa.outDone || pa.type === 'mom') return null; const l = []; const right = ex.x > 5;
+    if (this.rt.closing || this.weather === '雨' || pa.outDone || pa.vip) return null; const l = []; const right = ex.x > 5;
     for (const id in OUT$1) { const O = OUT$1[id]; if ((O.need && !this.has(O.need)) || (O.gift && !this.gift(id)) || (O.side && !right) || !O.who(p) || this.rt.stops[id] || (id === 'ice' && !this.iceOn()) || (O.dry && this.rt.clock > 1200)) continue; l.push({ id, O, w: O.w(pa) }); }
     if (!l.length || !this.chance(p.look.kid ? 0.6 : 0.26)) return null; const { id, O } = this.weighted(l, x => x.w); pa.outDone = true; this.rt.stops[id] = p; return { id, O };
   },
@@ -4858,7 +4870,7 @@ const Yard = {
 // 育嬰室：帶著寶寶的媽媽會去裡面餵母奶。布簾拉上以後外面看不到，過一會兒自己出來。方法會掛到 Game 上。
 // 每一餐至少會有一位；沒有來吃飯的媽媽路過，也會進來問能不能借（events3.js 的 nurseask）。
 
-const N$2 = P$1.nurse, SAY$1 = {
+const N$2 = P$1.nurse, SAY$2 = {
   go: ['寶寶餓了，我去一下育嬰室', '有育嬰室耶，太好了', '我先去餵一下，很快回來', '乖，我們去餵ㄋㄟㄋㄟ'], end: ['喝飽睡著了', '裡面好安靜，椅子好舒服', '終於不用在廁所餵了…', '布簾拉起來，好安心'], dad: ['去吧，菜我幫妳留著', '妳慢慢來', '湯我幫妳蓋著'], full: ['有人在用，等一下好了'],
   thx: ['謝謝老闆，救了我一命', '下次帶全家來吃飯', '寶寶笑了，他也謝謝你'],
 };
@@ -4881,13 +4893,13 @@ const Nurse = {
     const rt = this.rt, n = rt.nurse, u = n.u; n.cool -= h;
     for (const pa of rt.parties) if (pa.nurseAt > 0 && (pa.state === 'waitFood' || pa.state === 'eating')) {
       pa.nurseAt -= h; if (pa.nurseAt > 0) continue; const p = pa.members.find(q => q.look.sling);
-      if (!p || n.u || rt.lost || n.cool > 0 || rt.closing || pa.pin || pa.trip || pa.outs.length || !p.sit || (pa.state === 'eating' && pa.eatT > pa.eatDur * 0.75)) { pa.nurseAt = 2; if (n.u && p && p.sit && !pa.nurseFull) { pa.nurseFull = true; this.say(p, this.pick(SAY$1.full), 'sweat'); } if (pa.state === 'eating' && pa.eatT > pa.eatDur * 0.75) pa.nurseAt = 0; continue; }
-      pa.nurseAt = 0; this.leaveSeat(pa, p); this.say(p, this.pick(SAY$1.go), 'heart'); const o = pa.members.find(q => q !== p && q.sit && !q.look.kid); if (o && this.chance(0.6)) this.say(o, this.pick(SAY$1.dad), 'happy'); this.nurseGo(p, pa);
+      if (!p || n.u || rt.lost || n.cool > 0 || rt.closing || pa.pin || pa.trip || pa.outs.length || !p.sit || (pa.state === 'eating' && pa.eatT > pa.eatDur * 0.75)) { pa.nurseAt = 2; if (n.u && p && p.sit && !pa.nurseFull) { pa.nurseFull = true; this.say(p, this.pick(SAY$2.full), 'sweat'); } if (pa.state === 'eating' && pa.eatT > pa.eatDur * 0.75) pa.nurseAt = 0; continue; }
+      pa.nurseAt = 0; this.leaveSeat(pa, p); this.say(p, this.pick(SAY$2.go), 'heart'); const o = pa.members.find(q => q !== p && q.sit && !q.look.kid); if (o && this.chance(0.6)) this.say(o, this.pick(SAY$2.dad), 'happy'); this.nurseGo(p, pa);
     }
     if (!u) return; const { p, pa } = u; if (p.gone || (pa && (p.leaving || !pa.table || pa.table.party !== pa))) return this.nurseDrop();
     if (u.st === 2) { u.t += h; if (u.t > 0.9) p.hidden = true; if (pa && pa.state === 'waitFood') pa.wait = Math.max(0, pa.wait - h * 0.25); if (u.t > 12 || (rt.closing && u.t > 3)) { u.st = 1; u.t = 0; } }
     else if (u.st === 1) {
-      u.t += h; if (u.t < 0.7) { if (u.t > 0.25) p.hidden = false; return; } this.nurseDrop(); p.x = N$2.in.x; p.z = N$2.in.z; this.say(p, this.pick(SAY$1.end), 'heart'); this.day.nurses = (this.day.nurses || 0) + 1;
+      u.t += h; if (u.t < 0.7) { if (u.t > 0.25) p.hidden = false; return; } this.nurseDrop(); p.x = N$2.in.x; p.z = N$2.in.z; this.say(p, this.pick(SAY$2.end), 'heart'); this.day.nurses = (this.day.nurses || 0) + 1;
       if (pa) { pa.sat.b += 5; if (this.chance(0.2)) this.addReview('nurse', 1.1); this.go(p, N$2.door.x, N$2.door.z, () => this.backToSeat(pa, p)); } else this.nurseBye(p);
     }
   },
@@ -4903,7 +4915,7 @@ const Nurse = {
   nurseLeave(p) { p.hidden = false; p.sit = false; this.go(p, P$1.spawnR.x, P$1.spawnR.z, () => this.remove(p)); },
   // 出來以後：大多會外帶一份謝謝老闆
   nurseBye(p) {
-    this.say(p, this.pick(SAY$1.thx), 'heart'); if (!this.rt.closing && this.chance(p.water ? 0.9 : 0.6) && this.togoIn(p)) return; this.nurseLeave(p);
+    this.say(p, this.pick(SAY$2.thx), 'heart'); if (!this.rt.closing && this.chance(p.water ? 0.9 : 0.6) && this.togoIn(p)) return; this.nurseLeave(p);
   },
   nurseDrop() { const n = this.rt.nurse, u = n.u; if (!u) return; n.u = null; n.cool = 3; u.p.hidden = false; u.p.sit = false; u.p.anim = 'idle'; if (!u.pa && this.phase !== 'service') this.remove(u.p); },
 };
@@ -5706,7 +5718,7 @@ const PI$b = Math.PI, away$1 = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), neat 
 // 走路時手上拿的東西；站定以後換成那個動作自己的道具（people.js 的 PROPS）
 const RAG = ['cloth', 'spraybottle'], TOOL = { sweep: ['broomv', null], wipe: RAG, loo: RAG, cool: RAG };
 const CHORE = { sweep: '在掃地', wipe: '在擦桌子', loo: '在檢查洗手間', cool: '在擦飲料櫃' };
-const SAY = {
+const SAY$1 = {
   sweep: ['角落也要掃到', '掃一掃，等一下就要忙了', '誰掉的筷子套…', '地板乾淨，坐起來才舒服'],
   wipe: ['擦到會反光才算數', '筷子補滿，湯匙也補滿', '醬油罐轉正', '這桌好了，換下一桌'],
   loo: ['衛生紙還夠用', '洗手台擦乾，才不會滑', '鏡子也擦一下'],
@@ -5800,7 +5812,7 @@ const Chores = {
     S.push(...out); while (S.length > 18) S.shift(); return out.map((q, i) => { const b = out[i + 1], o = out[i - 1], f = b ? Math.atan2(b.x - q.x, b.z - q.z) : o ? Math.atan2(q.x - o.x, q.z - o.z) : this.rand() * 6; return { x: q.x, z: q.z, rot: face(q, f), anim: 'sweep', t: 2.2 + this.rand() * 0.9 }; });
   },
   choreCool() { const [a, b] = P$1.fridge; return [{ x: a.x, z: a.z, rot: -PI$b / 2, anim: 'wipeup', t: 3 }, { x: b.x, z: b.z, rot: -PI$b / 2, anim: 'wipeup', t: 2.6 }]; },
-  choreSay(st) { const k = st.chore.k, o = OWN[st.def.id]; return o && o[k] && this.chance(0.4) ? o[k] : this.pick(SAY[k]); },
+  choreSay(st) { const k = st.chore.k, o = OWN[st.def.id]; return o && o[k] && this.chance(0.4) ? o[k] : this.pick(SAY$1[k]); },
 };
 
 /* ===== ach.js ===== */
@@ -5932,10 +5944,10 @@ const Ideas2 = {
   waitCalm() { return (this.has('fishtank') ? 1.08 : 1) * (this.has('honor') ? 1.06 : 1) * (this.has('jukebox') ? 1.05 : 1) * (this.gift('train') ? 1.06 : 1); },
   // 坐下來以後，偶爾有人注意到店裡變了，新的東西最常被講
   seeNew(pa) {
-    const s = this.s, own = { ...s.ideas, ...s.gifts }, see = k => SEE[k] || (GIFT[k] && GIFT[k].see), l = Object.keys(own).filter(k => see(k) && k !== 'karaoke' && k !== 'camera'); if (!l.length || !this.chance(0.24)) return; const fresh = l.filter(k => s.day - own[k] <= 1), id = fresh.length && this.chance(0.7) ? this.pick(fresh) : this.pick(l), q = this.pick(pa.members.filter(m => !m.look.kid || ['claw', 'kids', 'cathouse', 'fishtank', 'bigcat', 'train', 'puppet', 'nezha'].includes(id)).concat(pa.members[0])); this.say(q, this.pick(see(id)), 'happy');
+    if (pa.vip) return; const s = this.s, own = { ...s.ideas, ...s.gifts }, see = k => SEE[k] || (GIFT[k] && GIFT[k].see), l = Object.keys(own).filter(k => see(k) && k !== 'karaoke' && k !== 'camera'); if (!l.length || !this.chance(0.24)) return; const fresh = l.filter(k => s.day - own[k] <= 1), id = fresh.length && this.chance(0.7) ? this.pick(fresh) : this.pick(l), q = this.pick(pa.members.filter(m => !m.look.kid || ['claw', 'kids', 'cathouse', 'fishtank', 'bigcat', 'train', 'puppet', 'nezha'].includes(id)).concat(pa.members[0])); this.say(q, this.pick(see(id)), 'happy');
   },
   // 有些客人會自己去拿一碟小菜
-  sideWant(pa) { pa.wantSide = this.has('selfbar') && this.chance(pa.size > 3 ? 0.6 : 0.42) ? (pa.size > 3 ? 2 : 1) : 0; if (pa.wantSide && !pa.want) pa.wantT = 3 + this.rand() * 6; },
+  sideWant(pa) { pa.wantSide = !pa.vip && this.has('selfbar') && this.chance(pa.size > 3 ? 0.6 : 0.42) ? (pa.size > 3 ? 2 : 1) : 0; if (pa.wantSide && !pa.want) pa.wantT = 3 + this.rand() * 6; },
   // 每天早上
   ideaMorning() {
     const s = this.s; if (this.has('uniform')) this.praise(1.2); if (this.has('tiles')) this.praise(1.2);
@@ -5948,7 +5960,7 @@ const Ideas2 = {
 /* ===== cover.js ===== */
 // 店長要離開櫃檯的時候（陪稽查員走一圈、去門口跟晞說話）：先請一位外場站櫃檯，結帳、接電話都由他來。純邏輯，會掛到 Game 上。
 
-const GO = ['櫃檯我來！', '你去忙，這裡我顧', '電話我也會接'], BACK = ['換你囉！', '都顧好了，沒算錯錢', '櫃檯還你～'];
+const GO = ['櫃檯我來！', '你去忙，這裡我顧', '電話我也會接'], BACK$1 = ['換你囉！', '都顧好了，沒算錯錢', '櫃檯還你～'];
 const DOING = { order: '正在點餐', deliver: '正在上菜', bus: '正在收桌', wc: '在掃洗手間', check: '在點貨', chair: '在搬兒童椅', setup: '在排訂位的桌子', unchair: '在收兒童椅', comfort: '在招呼客人', errand: '在跑腿' };
 
 const Cover = {
@@ -5975,7 +5987,7 @@ const Cover = {
     const rt = this.rt, j = a.job, p = a.p, C = P$1.cashier, ph = rt.phone, m = rt.mgr.p;
     if (j.st === 0) { this.go(p, C.x, C.z); j.st = 1; j.actT = 0; } if (j.st === 1) { if (p.path) return; j.st = 2; p.anim = 'idle'; } p.rot = C.rot;
     if (j.call) { if (rt.phone !== j.call) { j.call = null; p.anim = 'idle'; } else { if (!j.rang && (j.t -= h) <= 0) { j.rang = true; this.pause('call', true); this.emit('call', ph.call); } return; } }
-    if (!this.mgrAway() && Math.hypot(m.x - C.x, m.z - C.z) < 2.4) { this.say(p, this.pick(BACK), 'happy'); this.calm(a.def, 3); return this.coverOff(); }
+    if (!this.mgrAway() && Math.hypot(m.x - C.x, m.z - C.z) < 2.4) { this.say(p, this.pick(BACK$1), 'happy'); this.calm(a.def, 3); return this.coverOff(); }
     if (ph && !ph.held && (ph.t > 1.2 || ph.asked)) { rt.cashClaim = null; ph.claim = ph.held = a; j.call = ph; j.rang = false; j.t = 0.5; p.anim = 'phone'; this.emit('ring', false); this.say(p, 'phone', 'phone'); return; }
     if (this.cashTick(h, this.broken('till') ? 0.75 : 1.6)) { rt.cashClaim = a; p.anim = 'cash'; j.actT = 0; return; }
     rt.cashClaim = null; j.actT -= h; if (j.actT <= 0) { j.actT = 3 + this.rand() * 4; p.anim = this.pick(['counter', 'counter', 'wipe', 'wait']); }
@@ -5987,7 +5999,7 @@ const Cover = {
   slowTick(h) {
     const rt = this.rt; for (const ev of rt.events) if (ev.def.id === 'slowfood' && ev.state === 'pending' && !this.slowStill(ev.ctx.party)) this.finishEvent(ev);      // 菜剛好上了，就不用去了
     rt.slowT = (rt.slowT ?? 6) - h; if (rt.slowT > 0 || (rt.slowN || 0) >= 4 || rt.insp || rt.events.some(e => e.state !== 'done')) return;
-    const pa = rt.parties.filter(q => this.slowStill(q) && !q.slowEv && !q.pin && !q.comfortClaim && q.ticket && q.type !== 'mom' && this.slowRatio(q) > 0.68).sort((a, b) => this.slowRatio(b) - this.slowRatio(a))[0]; if (!pa) { rt.slowT = 1; return; }
+    const pa = rt.parties.filter(q => this.slowStill(q) && !q.slowEv && !q.pin && !q.comfortClaim && q.ticket && !q.vip && this.slowRatio(q) > 0.68).sort((a, b) => this.slowRatio(b) - this.slowRatio(a))[0]; if (!pa) { rt.slowT = 1; return; }
     pa.slowEv = 1; rt.slowT = 20; rt.slowN = (rt.slowN || 0) + 1; const wait = pa.ticket.items.filter(i => i.state !== 'served' && i.state !== 'cancel'), names = [...new Set(wait.map(i => i.dish.name))], kid = pa.members.find(p => p.look.kid), n = Object.values(this.s.drinks).reduce((a, b) => a + b, 0), set = [...SLOW.any, ...(SLOW[pa.type] || []), ...(SLOW[pa.type] || []), ...(kid ? SLOW.kid : [])];
     const line = this.pick(set), who = kid && SLOW.kid.includes(line) ? kid : pa.members.find(p => p.sit && !p.look.kid) || pa.members[0];
     this.pushEvent(EVENTS.find(e => e.id === 'slowfood'), { party: pa, table: pa.table, tn: pa.table.id, min: Math.max(1, Math.round(rt.clock - pa.ticket.t0)), got: pa.ticket.items.some(i => i.state === 'served'), left: names.slice(0, 2).join('和') + (names.length > 2 ? '那幾樣' : ''), line, face: who.look, off: Math.round(this.billOf(pa, true) * 0.1), dry: n < 1, n: Math.min(n, pa.size) }, pa.table);
@@ -6271,9 +6283,9 @@ const Backroom = {
 
 /* ===== after.js ===== */
 // 十五天以後：繼續營業。突發狀況照樣輪替，只是沒有媽媽的獎金和訊息了。
-// 還有市政府的「在地美食友誼賽」：有人來店裡邀請，做到三件事就一起去領獎，回來門口掛一條橫幅。純邏輯，會掛到 Game 上。
+// 還有市政府的「在地美食友誼賽」：有人來店裡邀請，先達到參賽標準（三個章），再讓評審點頭（judge.js），就一起去領獎，回來門口掛一條橫幅。純邏輯，會掛到 Game 上。
 
-const FEST_MONEY = 150000, FEST_INSP = 3;
+const FEST_MONEY = 250000, FEST_INSP = 3;
 const good$1 = r => r === 'pass' || r === 'top';
 
 // 動畫放映室：這份存檔看過哪幾段。結局是哪一種記在 flags.film；以前的存檔沒有記，兩種都當作看過。flags.films 是前幾局看過、帶過來的
@@ -6295,7 +6307,7 @@ const After = {
   },
 
   // ---------- 在地美食友誼賽 ----------
-  // st：0 還沒答應｜1 報名了，在集章｜2 三個章都有了，等著領獎｜3 得獎了
+  // st：0 還沒答應｜1 報名了，在集章、評審還在吃｜2 三個章都有、評審也點頭了，等著領獎｜3 得獎了
   festOf() { return this.s.fest || null; },
   festAsk() { const s = this.s, f = s.fest; return !!s.after && (!f || f.st === 0 && s.day >= f.day); },
   festReady() { const f = this.s && this.s.fest; return !!f && f.st === 2; },
@@ -6310,15 +6322,16 @@ const After = {
     return [
       { id: 'star', name: '餐廳五顆星', v: rep / 100, tx: rep >= 100 ? '口碑 100，已經有了' : `口碑 ${rep}，還差 ${100 - rep}`, now: rep >= 100 },
       { id: 'money', name: `總金額 ${FEST_MONEY / 10000} 萬元`, v: s.money / FEST_MONEY, tx: `現在 ${Math.round(s.money).toLocaleString('en-US')} 元${s.money >= FEST_MONEY ? '，已經夠了' : ''}`, now: s.money >= FEST_MONEY },
-      { id: 'insp', name: '稽查三次優以上', v: run / FEST_INSP, tx: run >= FEST_INSP ? `${run} 次，已經有了` : run ? `有 ${run} 次了` : '還沒有拿到', now: run >= FEST_INSP },
+      { id: 'insp', name: '稽查過關三次', v: run / FEST_INSP, tx: `優以上才算，${run ? `有 ${run} 次了` : '還沒有拿到'}`, now: run >= FEST_INSP },
     ].map(r => ({ ...r, ok: !!ok[r.id], day: ok[r.id], v: Math.max(0, Math.min(1, ok[r.id] ? 1 : r.v)) }));
   },
-  festJoin() { const s = this.s; s.fest = { st: 1, day: s.day, ok: {} }; this.day.log.push('報名了市政府的在地美食友誼賽'); },
+  festJoin() { const s = this.s; s.fest = { st: 1, day: s.day, ok: {}, j: this.judgePlan(s.day) }; this.day.log.push('報名了市政府的在地美食友誼賽'); },
   festLater() { this.s.fest = { st: 0, day: this.s.day + 1 }; },
-  // 做到一件就蓋一個章，蓋了就不會收回去
+  // 做到一件就蓋一個章，蓋了就不會收回去。三個章是參賽標準，還要評審吃光三碗滷肉飯，才算得獎
   festTick() {
     const s = this.s, f = s.fest; if (!f || f.st !== 1) return;
-    for (const r of this.festRows()) if (r.now && !r.ok) { f.ok[r.id] = s.day; const n = Object.keys(f.ok).length; this.day.log.push(`友誼賽：${r.name}，蓋章了`); this.sfx(n >= 3 ? 'fanfare' : 'good'); if (n >= 3) f.st = 2; this.emit('fest', r, n); }
+    for (const r of this.festRows()) if (r.now && !r.ok) { f.ok[r.id] = s.day; const n = Object.keys(f.ok).length; this.day.log.push(`友誼賽：${r.name}，蓋章了`); this.sfx('good'); this.emit('fest', r, n); }
+    if (Object.keys(f.ok).length >= 3 && this.judgeOk()) { f.st = 2; this.day.log.push('友誼賽：評審點頭了'); this.sfx('fanfare'); this.emit('festOk'); }
   },
   // 領完獎回來：門口掛上橫幅，開始新的一天
   festWin() { const s = this.s; if (!this.festReady()) return false; s.fest.st = 3; s.fest.won = s.day; this.startMorning(); return true; },
@@ -6327,13 +6340,120 @@ const After = {
 EVENTS.push({
   id: 'fest', tag: '市政府', title: '在地美食友誼賽', where: 'counter', timeout: 18, scripted: true, visitor: 'clerk', anim: 'cv', tool: ['resume', null], days: [DAYS + 1, 9999], w: 0,
   can: g => g.festAsk() ? {} : null,
-  text: () => '「店長嗎？我是市政府派來的。」他把識別證翻到正面，從公事包裡抽出一張報名表。\n\n「今年的在地美食友誼賽，你們里長寫了三張推薦表，三張都寫滿福小吃部。要上台的話，有三個條件，做到一項蓋一個章。」',
+  text: () => '「店長嗎？我是市政府派來的。」他把識別證翻到正面，從公事包裡抽出一張報名表。\n\n「今年的在地美食友誼賽，你們里長寫了三張推薦表，三張都寫滿福小吃部。這三項是參賽標準，做到一項蓋一個章。」\n\n他往門口看了一眼，壓低聲音：「得不得獎，要看評審。評審會自己走進來吃飯，不會說他是誰。」',
   late: g => { g.festLater(); return '沒有人招呼他。他看了看牆上的菜單，把報名表收回公事包：「沒關係，我明天再來。」'; },
   choices: [
-    { label: '好，我們報名！', hint: '集滿三個章就能去領獎', run: g => { g.festJoin(); g.fx({ mood: ['all', 4] }); return '你在報名表寫下「滿福小吃部」，寫得有點歪。廚房那邊有人探頭出來偷看，然後傳來一聲「耶！」\n\n「三個章都蓋好，我們就在頒獎台上見。」他也點了一碗滷肉飯，外帶。'; } },
+    { label: '好，我們報名！', hint: '達到標準，評審也點頭，就能領獎', run: g => { g.festJoin(); g.fx({ mood: ['all', 4] }); return '你在報名表寫下「滿福小吃部」，寫得有點歪。廚房那邊有人探頭出來偷看，然後傳來一聲「耶！」\n\n「希望可以在頒獎台上看到你們。」他也點了一碗滷肉飯，外帶。'; } },
     { label: '今天有點忙，明天再談好嗎？', hint: '他明天會再來', run: g => { g.festLater(); return '「不急不急，生意要緊。」他把報名表對摺，放進胸前的口袋。「那我明天再過來。」'; } },
   ],
 });
+
+/* ===== judge.js ===== */
+// 神秘評審：領獎動畫裡的那位頒獎人。報名以後的第 1、2、5 天（第 16 天報名，就是第 17、18、21 天）自己走進來，照順序排隊、坐下，只點一碗滷肉飯。
+// 吃到一半會問你兩件事：店裡遇到狀況怎麼處理、滷肉飯怎麼做。都答對，他會把飯吃光；最後一碗會多問一句。
+// 他不說自己是誰，也不說你答得對不對，看他的碗就知道。答錯了，過兩天再來一碗；沒吃到飯、沒人理他，隔天再來。
+// 吃光三碗，他心裡就有答案了（見 after.js 的 festTick）。滷肉飯的題目，答案都寫在手機「食譜」媽媽的那一頁（LU_NOTE）。純邏輯，會掛到 Game 上。
+
+const BOWLS = 3, VISIT = [1, 2, 5], AGAIN = 2, PER$1 = ['lunch', 'dinner', 'lunch'];
+// 媽媽貼在冰箱上的那一張。下面每一題做法都要在這裡找得到
+const LU_NOTE = ['五花肉要帶皮，切成小條，每一條都有皮、有肥、有瘦。', '下鍋先慢慢煸，油逼出來才不會膩。', '紅蔥頭切片炸成油蔥酥。剛變金黃就撈，放著還會再深。', '冰糖炒到融化，顏色才會亮。醬油沿著鍋邊淋下去。', '滾了就轉小火，滷一個多小時，不要急。', '沒賣完的滷汁，撈掉渣，煮滾一次，放涼就進冰箱。', '飯要熱的，連肉帶汁一起淋。'];
+
+// a 的第一個是正確答案，端出來以前會打散。ok、no 是他聽完的反應
+const ASK = {
+  hair: { q: '「湯裡有一根頭髮，客人把你叫過去。你第一句會說什麼？」', a: ['對不起，馬上幫您換一碗，這碗不收錢', '我先看看，會不會是您自己的頭髮', '湯都煮滾了，有頭髮也不會怎樣'], ok: '他點點頭。「先道歉，再處理。順序不能反過來。」', no: '「嗯……」他把湯匙放下，「客人氣的不是那根頭髮，是你有沒有當一回事。」' },
+  cheap: { q: '「對面新開一家，滷肉飯一碗賣三十。你們賣四十，怎麼辦？」', a: ['不跟著降，把味道和服務顧好', '馬上降到三十，先把人拉回來', '價錢不動，飯盛少一點'], ok: '「價錢誰都能降。」他說得很慢，「味道就不是了。」', no: '「價錢誰都能降。」他搖搖頭，「降到最後，你拿什麼去買好的肉？」' },
+  sick: { q: '「中午最忙的時候，外場有人發燒想回家。你怎麼做？」', a: ['讓他回去休息，我自己下去補位', '請他戴口罩，撐到兩點再走', '可以走，今天的薪水不算'], ok: '「你會自己下去端。」他看了一眼你的圍裙，「很好。」', no: '「人都不舒服了。」他把筷子停在半空中，「以後誰還敢跟你說實話？」' },
+  dark: { q: '「晚上客滿，整間店突然停電。第一件事做什麼？」', a: ['請大家坐著別動，叫廚房先關火', '趕快幫大家結帳，免得有人跑掉', '叫廚房快一點，趁鍋子還熱炒完'], ok: '「看不到的時候，火最危險。」他點點頭，「你有想到廚房。」', no: '「看不到的時候，火最危險。」他看著廚房那邊，「錢跟菜都可以等。」' },
+  nut: { q: '「客人說他對花生過敏。醬料裡有沒有，你不確定。怎麼回他？」', a: ['請他等一下，我去問師傅再跟他說', '應該沒有，請他放心吃', '先吃一小口看看，沒事再吃'], ok: '「不知道就去問。」他說，「很多人不肯說這一句。」', no: '「這種事不能用猜的。」他很認真地看著你，「猜錯一次，就來不及了。」' },
+  cry: { q: '「外場被客人罵哭了，客人還在大聲。你怎麼做？」', a: ['請他先到後面休息，我來跟客人談', '叫他再道歉一次，客人比較快消氣', '先不要過去，等客人罵完就好'], ok: '他朝外場那邊看了一眼。「大家都在看，老闆站在哪一邊。」', no: '「大家都在看，老闆站在哪一邊。」他沒有看你，看著外場那邊。' },
+  slow: { q: '「連續三天都沒什麼客人。你會先做什麼？」', a: ['去看評論，找出問題在哪裡', '全部打對折，先把人拉進來', '換便宜一點的肉，先省下來'], ok: '「先知道哪裡痛，才知道要吃什麼藥。」他笑了一下。', no: '「還不知道哪裡痛，就先吃藥了？」他笑了一下，沒有再說下去。' },
+  meat: { q: '「肉叫太多，放到今天味道有點怪。一大盒，怎麼辦？」', a: ['丟掉，明天少叫一點', '多放一點醬油，滷久一點就聞不到', '不要賣，留給員工當晚餐'], ok: '「會心痛就對了。」他說，「痛過一次，就會記得少叫。」', no: '「省一盒肉，賠一間店。」他說得很輕，可是你聽得很清楚。' },
+  book: { q: '「兩組人都說訂了六點的圓桌，圓桌只剩一張。你怎麼辦？」', a: ['先道歉，問能不能併兩張方桌坐', '誰先坐下來就是誰的', '跟後面那組說，本子上沒有他們'], ok: '「先道歉，再給他一個位子。」他點點頭，「這樣他下次還會來。」', no: '「本子是你們寫的。」他說，「寫錯了，不能叫客人自己想辦法。」' },
+  queue: { q: '「門口有四組人在排隊，老客人走進來說他趕時間。怎麼辦？」', a: ['請他照順序排，真的趕就先幫他外帶', '老客人嘛，先帶他進去坐', '假裝在忙，讓他自己想辦法'], ok: '「先來後到。」他說，「真的老客人，會懂的。」', no: '「外面那四組，」他看了看門口，「本來也可能變成老客人。」' },
+  star: { q: '「有人在網路上給你們一顆星，說等太久。你怎麼回？」', a: ['謝謝他說出來，寫清楚會怎麼改', '回他：誰叫你挑最忙的時候來', '請員工一人給五顆星，把它蓋過去'], ok: '「看評論的人，看的是老闆怎麼回。」他好像看過很多。', no: '「看評論的人，看的不是那一顆星。」他說，「是看老闆怎麼回。」' },
+};
+// 滷肉飯：第一碗問肉，第二碗問香味，第三碗問火候
+const COOK$1 = [
+  {
+    part: { q: '「這個肉，你們用哪個部位？」', a: ['帶皮的五花肉，肥瘦相間', '全瘦的後腿肉，比較健康', '里肌切薄片，比較快熟'], ok: '他夾起一小塊，對著燈看了看。「皮還在。難怪會黏嘴。」', no: '「可是……」他夾起一小塊，對著燈看了看，「這塊有皮、有肥、有瘦，明明就是五花。」' },
+    fry: { q: '「肉切好下鍋，第一步做什麼？」', a: ['慢慢煸，把油逼出來', '直接倒醬油，蓋上鍋蓋', '加一大鍋冷水，煮到滾'], ok: '「油逼出來了，所以不膩。」他又扒了一口。', no: '「那樣會膩。」他想了一下，「可是這碗不膩。奇怪。」' },
+    cut: { q: '「你們的肉，切成什麼樣子？」', a: ['切成小條，每一條都有皮有肥有瘦', '切成大方塊，一碗放一塊', '剁成泥，吃起來才軟'], ok: '「每一口都吃得到皮。」他說，「這個最花時間。」', no: '他低頭看了看碗裡一條一條的肉，又抬頭看了看你。「……喔。」' },
+  },
+  {
+    onion: { q: '「這個香味，是放了什麼？」', a: ['紅蔥頭切片，炸成油蔥酥', '蒜頭拍碎，起鍋前撒下去', '加了一匙沙茶'], ok: '他閉著眼睛聞了一下。「油蔥的味道，騙不了人。」', no: '他閉著眼睛又聞了一下。「是嗎？我怎麼聞到紅蔥頭。」' },
+    gold: { q: '「紅蔥頭要炸到什麼時候撈起來？」', a: ['剛變金黃就撈，放著還會再深', '炸到深咖啡色，香味才夠', '一冒泡就撈，炸久會沒味道'], ok: '「慢一步就苦了。」他說得好像自己炸過很多次。', no: '「是喔。」他嚼了嚼，「可是你們的油蔥，是金黃色的。」' },
+    soy: { q: '「醬油什麼時候下？」', a: ['肉炒香以後，沿著鍋邊淋下去', '滷好了，再淋在飯上面', '一開始就跟冷水一起倒'], ok: '「鍋邊那一下，整條街都聞得到。」他笑了。', no: '「那就少了一個味道。」他看了看廚房，「鍋邊的那個味道。」' },
+    sugar: { q: '「滷汁這麼亮，顏色是怎麼來的？」', a: ['冰糖先炒到融化，再下醬油', '多倒半瓶醬油就有了', '最後勾一點太白粉水'], ok: '「冰糖。」他點點頭，「甜味是後面才慢慢出來的。」', no: '「可是我有吃到冰糖。」他用筷子又沾了一點滷汁，「不會錯的。」' },
+  },
+  {
+    fire: { q: '「滷的時候，火要開多大？」', a: ['滾了就轉小火，慢慢滷一個多小時', '大火一直滾，二十分鐘就好', '滾一下就關火，泡到晚上'], ok: '「急不得。」他說，「跟開店一樣。」', no: '「那樣滷不出這個味道。」他看著碗，「這一鍋，有人顧了一個多小時。」' },
+    keep: { q: '「今天沒賣完的滷汁，怎麼留到明天？」', a: ['撈掉渣，煮滾一次，放涼進冰箱', '蓋上鍋蓋，放在爐子上就好', '加水沖淡，明天再補醬油'], ok: '「很麻煩。」他點點頭，「可是不能省。」', no: '「那樣放到明天，就不能吃了。」他看了你一眼，「有些麻煩不能省。」' },
+    pour: { q: '「最後那一匙，要怎麼淋？」', a: ['飯要熱的，連肉帶汁一起淋', '飯先放涼，淋下去才不會糊', '只放肉，滷汁另外裝一碗'], ok: '他把碗轉了半圈。「有流到最底下那粒飯。」', no: '「可是我這碗是熱的。」他把碗轉了半圈，「汁也都在底下。」' },
+  },
+];
+const LAST = { q: '他把碗端起來，看了很久。\n\n「這個味道，是誰教你的？」', a: ['我媽。這鍋滷汁也是她留下來的', '我自己慢慢試出來的', '這個不能說'], ok: '「我就說嘛。」他笑得眼睛瞇成一條線，「我念書的時候，就坐在這裡吃。」', no: '「是喔。」他又扒了一口，「可是跟阿滿姊煮的，一模一樣。」' };
+
+const OPEN = ['他吃了幾口，把筷子放下，抬頭看你。「老闆，方便問你兩件事嗎？」', '他吃到一半停下來，像是想起什麼。「上次忘了問。」', '他今天吃得特別慢。「問完這幾件事，就不吵你了。」'], BACK = '「上次沒有吃完，不好意思。」他把筷子放下，「再問你兩件事。」';
+const CLEAN = ['他把碗端起來，連最後一粒飯都扒乾淨，才放下筷子。\n\n「我會再來。」', '又是一個空碗，乾淨得像洗過一樣。\n\n「還差一碗。」他站起來，把西裝的扣子扣好。', '第三個空碗。他從西裝口袋拿出一本小冊子，寫了幾個字，又收回去。\n\n「我吃飽了。」他想了一下，「真的吃飽了。」'], LEFT = '他把筷子放好，站了起來。\n\n「我改天再來。」';
+// 他話很少。沒寫到的就照一般客人說的
+const SAY = { menu: ['（從頭看到尾）', '四十年了啊……'], order: ['滷肉飯，一碗。'], hungry: ['（聞了一下）', '不急。'], late: ['（看了看手錶）'], queue: ['人真多。', '（看著招牌）'], served: ['來了。'], eat: ['（慢慢嚼）', '嗯。', '……油蔥。'], full: ['人真多。'], angry: ['我改天再來。'], love: ['謝謝招待。'], ok: ['謝謝招待。'], meh: ['……謝謝。'] };
+const WON = { ...SAY, order: ['滷肉飯，三碗。'], eat: ['今天不打分數', '（慢慢嚼）', '還是這個味道'], menu: ['不用看了，老樣子'] };
+const GOSSIP = [['穿西裝來吃滷肉飯欸', '他坐得好直喔', '他一直在看菜單'], ['他又來了', '又是滷肉飯，一碗', '要不要拿圍兜給他？'], ['老位子嗎？', '他今天又穿西裝', '我先幫他盛一碗']], HELLO = ['評審先生，老樣子嗎？', '三碗對不對？我記得'];
+const SHORT = { arriving: '門口站滿了人，穿黑西裝的客人看了看，走了', queue: '穿黑西裝的客人等不到位子，走了', wantOrder: '穿黑西裝的客人等不到人點餐，走了', waitFood: '穿黑西裝的客人沒等到滷肉飯，走了', none: '穿黑西裝的客人只想吃滷肉飯，今天沒有，他走了' };
+// 比賽進度那張卡片下面的一行。他沒來過以前，不說穿
+const NOTE = ['評審會自己走進來吃飯，不會說他是誰。', '穿黑西裝的客人，把滷肉飯吃得一粒不剩。', '穿黑西裝的客人又來了，又是一個空碗。', '穿黑西裝的客人吃光三碗了。剩下的，就看你們了。'], MISS = { food: '穿黑西裝的客人沒吃到滷肉飯就走了，他還會再來。', late: '穿黑西裝的客人有話想問你，沒有等到人。他還會再來。', left: '穿黑西裝的客人剩了幾口飯，他說改天再來。' };
+
+const Judge = {
+  // d 還沒來的日子、b 吃光幾碗、n 問過幾次、q 問過的題目、last 上次進來是哪一天、bad 上次沒吃完、miss 上次沒吃到或沒等到人
+  judgePlan(day) { return { d: VISIT.map(k => day + k), b: 0, n: 0, q: [], last: 0, bad: 0 }; },
+  // 舊存檔：報名過了、還沒有評審的，從明天開始算。已經等著領獎、已經得獎的都不變
+  judgeUpgrade(s) { const f = s.fest; if (f && f.st === 1 && !f.j) f.j = this.judgePlan(s.day); },
+  judgeOf() { const f = this.s.fest; return f && f.j || null; },
+  judgeOk() { const j = this.judgeOf(); return !j || j.b >= BOWLS; },
+  judgeDue(per) { const s = this.s, f = s.fest, j = this.judgeOf(); return !!j && f.st === 1 && j.b < BOWLS && j.last !== s.day && j.d.length > 0 && j.d[0] <= s.day && per === PER$1[j.n % PER$1.length]; },
+  // 得獎以後，他還是會回來吃飯。不問了，一次點三碗
+  judgeFan(per) { const s = this.s, w = this.festWonOn(); return !!w && per === 'dinner' && (s.day - w) % 3 === 1; },
+  judgeReset(per) { const rt = this.rt, due = this.judgeDue(per); rt.judge = null; rt.judgeAt = due || this.judgeFan(per) ? rt.clock + 9 + this.rand() * 8 : 0; },      // 挑剛開店、人還不多的時候來
+  judgeTick() {
+    const rt = this.rt; if (rt.judgeAt && rt.clock >= rt.judgeAt) { rt.judgeAt = 0; const pa = rt.judge = this.spawnParty('judge', {}), j = this.judgeOf(); pa.ask = this.s.fest.st === 1; if (pa.ask) j.last = this.s.day; pa.members[0].lines = pa.ask ? SAY : WON; }
+    const pa = rt.judge; if (!pa) return; if (pa.jst !== pa.state) { pa.jst = pa.state; if (pa.state === 'reading') this.judgeTalk(pa); if (pa.state === 'eating' && pa.ask) pa.pin = true; if (pa.state === 'toPay' || pa.state === 'leaving') rt.judge = null; }
+    if (pa.state !== 'eating' || !pa.ask || pa.jd || rt.bday || rt.mouse) return; const over = pa.eatT - pa.eatDur; if (over < pa.eatDur * -0.55 || over < 8 && (rt.insp || rt.events.some(e => e.state !== 'done'))) return;
+    const j = this.judgeOf(), list = [this.judgeDraw(ASK), this.judgeDraw(COOK$1[j.b])]; if (j.b === BOWLS - 1) list.push(['last', LAST]); pa.jd = { k: 0, ans: [], list, open: j.bad ? BACK : OPEN[j.b], say: '', cook: false, over: false, clean: false }; this.judgeAsk(pa);
+  },
+  // 門口排滿了：先站到旁邊看招牌，過一下再試一次，試了六次還是滿的才走
+  judgeWait(pa) {
+    pa.tries = (pa.tries || 0) + 1; if (pa.tries > 6) return false; const p = pa.members[0]; if (pa.tries === 1) { this.say(p, 'queue'); this.go(p, P$1.doorOut.x + 1.15, P$1.doorOut.z + 0.55, () => { p.rot = Math.PI; }); }
+    this.timer(4, () => { if (pa.state === 'arriving' && this.rt.parties.includes(pa)) this.tryEnter(pa); }); return true;
+  },
+  // 店員在旁邊小聲說
+  judgeNear(pa) { const far = x => Math.hypot(x.p.x - pa.table.x, x.p.z - pa.table.z); return this.rt.staff.filter(x => !x.absent && !x.p.hidden && !KITCHEN_ROLES.includes(x.def.role)).sort((a, b) => far(a) - far(b))[0]; },
+  judgeTalk(pa) { const st = this.judgeNear(pa); if (st) this.say(st.p, this.pick(pa.ask ? GOSSIP[Math.min(2, this.judgeOf().n)] : HELLO)); },
+  // 還沒問過的先問，全部問過了就從頭輪
+  judgeDraw(set) { const j = this.judgeOf(), ks = Object.keys(set); let l = ks.filter(k => !j.q.includes(k)); if (!l.length) { j.q = j.q.filter(k => !ks.includes(k)); l = ks; } const k = this.pick(l); return [k, set[k]]; },
+  judgeAsk(pa, now) {
+    const D = pa.jd, opt = [0, 1, 2]; for (let i = 2; i > 0; i--) { const n = Math.floor(this.rand() * (i + 1)); [opt[i], opt[n]] = [opt[n], opt[i]]; } const ctx = { party: pa, table: pa.table, tn: pa.table.id, J: D, id: D.list[D.k][0], Q: D.list[D.k][1], opt };
+    if (!now) return this.pushEvent(DEF, ctx, pa.table); const ev = { id: this.uid++, def: DEF, ctx, x: pa.table.x, z: pa.table.z, t: 0, state: 'pending' }; pa.pin = true; this.rt.events.push(ev); this.cmdEvent(ev);
+  },
+  judgePick(c, i) {
+    const D = c.J, j = this.judgeOf(), ok = c.opt[i] === 0; D.ans.push(ok); D.me = c.Q.a[c.opt[i]]; D.say = ok ? c.Q.ok : c.Q.no; if (!ok && D.k === 1) D.cook = true; if (c.id !== 'last' && !j.q.includes(c.id)) j.q.push(c.id);
+    if (++D.k < D.list.length) return D.say; D.over = true; const pa = c.party, no = j.b, st = D.cook && this.judgeNear(pa); D.clean = D.ans.every(Boolean); D.tip = st ? st.def.name : ''; j.n++; j.d.shift(); j.miss = 0; j.bad = D.clean ? 0 : 1; pa.sat.b += D.clean ? 12 : -4;
+    for (const d of pa.table.dishes) d.eaten = D.clean ? 'clean' : 'left'; pa.eatT = Math.max(pa.eatT, pa.eatDur - 3); const p = pa.members[0]; p.anim = 'talk'; p.face = D.clean ? 'happy' : null; D.no = no;
+    if (D.clean) j.b++; else j.d = [...j.d, Math.max(this.s.day, ...j.d) + AGAIN]; this.day.log.push(`穿黑西裝的客人${D.clean ? '把滷肉飯吃得一粒不剩' : '走的時候，碗裡還剩幾口飯'}`); return D.clean ? CLEAN[no] : LEFT;
+  },
+  judgeNext() { const pa = this.rt && this.rt.judge; if (pa && pa.jd && !pa.jd.over && pa.table) this.judgeAsk(pa, true); },
+  // 沒人過去：吃完就走，明天再來
+  judgeLate(c) { c.J.over = true; this.judgeOf().miss = 'late'; this.day.log.push('穿黑西裝的客人想找你說話，沒有等到人'); return '穿黑西裝的客人等不到你，他說改天再來'; },
+  // 沒有吃到飯就走了：不算來過，明天再來
+  judgeGone(pa, why) { if (!pa.ask || pa.paid || pa.jd) return; pa.ask = false; this.judgeOf().miss = 'food'; const t = SHORT[why] || SHORT.wantOrder; this.toast(t, 'bad'); this.day.log.push(t); },
+  judgeNote() { const j = this.judgeOf(); if (!j || this.s.fest.st !== 1) return null; return { b: j.b, show: j.n > 0 || !!j.miss, tx: j.b < BOWLS && (MISS[j.miss] || j.bad && MISS.left) || NOTE[Math.min(j.b, BOWLS)] }; },
+  judgeOrder(pa) { const l = []; for (let i = 0; i < (pa.ask ? 1 : BOWLS) && this.canSell(DISH.lu); i++) { this.take(DISH.lu.use); l.push(this.mkItem(DISH.lu)); } return l; },
+};
+
+const DEF = {
+  id: 'judge', tag: '客人', title: '穿黑西裝的客人有事想問你', where: 'table', timeout: 34, scripted: true, days: [DAYS + 1, 9999], w: 0, can: () => null, text: c => c.Q.q, late: (g, c) => g.judgeLate(c),
+  choices: [0, 1, 2].map(i => ({ label: c => c.Q.a[c.opt[i]], run: (g, c) => g.judgePick(c, i), then: g => g.judgeNext() })),
+};
+EVENTS.push(DEF);
 
 /* ===== code.js ===== */
 // 存檔碼：把一份存檔壓縮成一串國字，貼在記事本，之後（或換一支手機）再貼回來接著顧。
@@ -6494,6 +6614,7 @@ const VISITORS = {
   dasher2:    { skin: 0, hair: 'cap', capC: '#C8322B', hc: '#1E1613', top: '#9FB7A0', bot: '#2B2B30', build: 0.1 },
   shady:      { skin: 1, hair: 'cap', capC: '#2B2624', hc: '#1E1613', top: '#4A4640', bot: '#2E3440', kit: 'polo', stubble: true, build: 0.4, shades: true },
   spy:        { skin: 0, f: true, hair: 'long', hc: '#5A3A2A', top: '#8FB4D9', bot: '#3F4A5A', shades: true, build: 0.1, seed: 415 },
+  judge:      { skin: 1, f: false, hair: 'side', hc: '#77716C', top: '#2C2C33', bot: '#25252C', lapel: '#44444F', kit: 'suit', tieC: '#A02A30', cuff: '#FBF8F0', sleeve: 1, shoe: '#1E1A1A', lace: '#1E1A1A', build: 0.4, glasses: false, seed: 7301, F: { smile: 1.7, browA: -0.05 } },
   guide:      { skin: 1, hair: 'cap', capC: '#F2C94C', hc: '#2A1C16', top: '#F28C28', bot: '#3A3A44', flagPole: true, kit: 'polo', lanyard: true, F: { open: true } },
 };
 
@@ -6523,7 +6644,7 @@ class Game {
   toast(text, kind = 'info', at = null) { this.emit('toast', text, kind, at); }
   sfx(name) { this.emit('sfx', name); }
   // 頭上冒一句話，配一個小圖。key 是 LINES 裡的分類，也可以直接給句子
-  say(p, key, icon) { if (!p || p.gone || p.hidden) return; const l = LINES[key]; p.emo = l ? key : null; p.emoI = icon || null; p.emoN = (p.emoN || 0) + 1; this.emit('say', p, l ? this.pick(l) : key, icon || null); }
+  say(p, key, icon) { if (!p || p.gone || p.hidden) return; const l = p.lines && p.lines[key] || LINES[key]; p.emo = l ? key : null; p.emoI = icon || null; p.emoN = (p.emoN || 0) + 1; this.emit('say', p, l ? this.pick(l) : key, icon || null); }
 
   // ---------- 存檔 ----------
   save() { this.s.at = Date.now(); this.lastSave = JSON.stringify(this.s); try { this.storage && this.storage.setItem(SAVE_KEY, this.lastSave); } catch (e) { /* 存不了就算了 */ } }
@@ -6655,7 +6776,7 @@ class Game {
     rt.res = s.res.filter(r => r.day === s.day && r.per === per && !r.done)
       .map(r => ({ ...r, src: r, at: r.time + Math.round(-4 + this.rand() * 12), noshow: !r.sure && this.chance(0.1), table: null, arrived: false }));
     this.togoReset(); this.togoPlanIt(rt.clock, rt.end - rt.clock); this.planCalls(per); this.planEvents(per); this.yardPlan(per, rt.clock, rt.end - rt.clock);
-    if (s.day === DAYS && per === 'dinner' && !s.after) rt.momAt = 1165;
+    if (s.day === DAYS && per === 'dinner' && !s.after) rt.momAt = 1165; this.judgeReset(per);
     for (const st of rt.staff) { st.job = null; st.item = null; st.slack = null; st.p.bird = false; st.jolt = 0; st.cover = false; st.p.stun = false; st.rest = 0; st.resting = false; st.blown = false; }
     this.choreOpen(); this.shiftIn(per);
   }
@@ -6751,7 +6872,7 @@ class Game {
     this.mgrTick(h);
     this.movePeople(h);
     this.visitorTick(h);
-    this.lifeTick(h); this.xiTick(h); this.troubleTick(h); this.inspTick(h); this.timerTick(h); this.clueTick(h); this.truckTick(h); this.chairTick(h); this.slowTick(h); this.togoTick(h); this.bdayTick(h); this.achTick(h); this.festTick();
+    this.lifeTick(h); this.xiTick(h); this.troubleTick(h); this.inspTick(h); this.timerTick(h); this.clueTick(h); this.truckTick(h); this.chairTick(h); this.slowTick(h); this.togoTick(h); this.bdayTick(h); this.achTick(h); this.judgeTick(); this.festTick();
     this.s.hyg = clamp$i(this.s.hyg - h * 0.011 * (1 + 0.4 * rt.tables.filter(t => t.state === 'dirty').length) * this.hygFactor(), 0, 100);
     if (rt.clock >= rt.end && !rt.closing) {
       rt.closing = true;
@@ -6808,7 +6929,7 @@ class Game {
     else if (type === 'elder') Object.assign(K, { elder: true, hair: f ? pk(['perm', 'perm', 'bun']) : pk(['bald', 'bald', 'side', 'cap']), hc: pk(['#A8A29A', '#D2CDC4', '#8C857C']), capC: '#6A7A5A', top: f ? pk(['#B0689E', '#D96C8A', '#6E9C80', '#C4844A']) : pk(['#F1EDE2', '#9FB0C2', '#8C9A78']), bot: pk(['#5A5A60', '#4A4038', '#3F4A5A']), floral: f && r() < 0.7, slipper: r() < 0.6, kit: f ? 'tee' : 'polo', build: 0.2 + r() * 0.7 });
     else if (type === 'student') Object.assign(K, { top: '#FBFAF5', bot: pk(['#27496D', '#27496D', '#8C7A5A']), bag: pk(['#C8322B', '#1F6B5C', '#38332E', '#E2A72E']), kit: 'shirt', shorts: r() < 0.6, shoe: '#F1EBDD', build: r() * 0.4 });
     else if (type === 'tourist') Object.assign(K, { top: pk(['#EE7F78', '#6FBFD2', '#F0CB58', '#8FD0A4', '#F09A50']), bot: pk(['#E4DAC4', '#5C7FA8', '#4A4640']), hair: r() < 0.55 ? 'hat' : K.hair, capC: pk(['#E6CF98', '#F2EEE2']), camera: r() < 0.65, shorts: r() < 0.6, floral: !f && r() < 0.5, print: f && r() < 0.5 ? '#C8322B' : null, kit: 'tee' });
-    else if (type === 'mom') Object.assign(K, { ...VISITORS.spy });
+    else if (type === 'mom' || type === 'judge') Object.assign(K, VISITORS[type === 'mom' ? 'spy' : 'judge']);
     else Object.assign(K, { top: pk(['#DE8E86', '#86B4DA', '#ECCB86', '#A2CC98', '#C6A2D2', '#F1EDE2', '#E0885A', '#6A8CB8']), bot: pk(['#3B3F4A', '#5C5346', '#27496D', '#6A5A7A', '#444']), stripe: r() < 0.3 ? '#F7F2E4' : null, kit: pk(['tee', 'polo', 'shirt']) });
     if (PARTY[type].kid && i >= 2 && (i > 2 || n >= 4)) Object.assign(K, { kid: true, elder: false, kit: 'tee', tie: null, shorts: true, stripe: r() < 0.5 ? '#FBFAF5' : null, print: r() < 0.5 ? '#F2C230' : null, top: pk(['#F2C230', '#EE7F78', '#6FBFD2', '#8FD0A4']), bot: pk(['#C8322B', '#27496D', '#1F6B5C']), hair: f ? pk(['pony', 'bob']) : pk(['crew', 'spiky', 'short']), hc: '#2A1C16', shoe: '#F1EBDD' });
     return K;
@@ -6816,7 +6937,7 @@ class Game {
   spawnParty(type, opts) {
     const rt = this.rt, T = PARTY[type], size = opts.size || this.pick(T.sizes);
     const side = this.chance(0.5) || this.truckBusy() ? P$1.spawnL : P$1.spawnR, dir = side.x < 0 ? -1 : 1;
-    const pa = { id: this.uid++, type, size, members: [], state: 'arriving', table: null, qi: -1, wait: 0, waitMax: 1, pat: T.pat * (0.9 + this.rand() * 0.25), sat: { q: 0, o: 0, f: 0, b: 0 }, res: opts.res || null, ticket: null, eatT: 0, wait2: 0, eatDur: T.eat * (0.85 + 0.3 * this.rand()) + size, seated: 0, pin: false, disc: 0, charm: 0, gone: 0, payT: 0, claim: null, drinks: [], want: null, trip: null, outs: [], wcAt: this.chance(type === 'mom' ? 0 : 0.26 + size * 0.05) ? 4 + this.rand() * 15 : 99, wcDone: false, kidAt: 0, paid: false, sayT: 3 + this.rand() * 6 };
+    const vip = type === 'mom' || type === 'judge', pa = { id: this.uid++, type, vip, size, members: [], state: 'arriving', table: null, qi: -1, wait: 0, waitMax: 1, pat: T.pat * (0.9 + this.rand() * 0.25), sat: { q: 0, o: 0, f: 0, b: 0 }, res: opts.res || null, ticket: null, eatT: 0, wait2: 0, eatDur: T.eat * (0.85 + 0.3 * this.rand()) + size, seated: 0, pin: false, disc: 0, charm: 0, gone: 0, payT: 0, claim: null, drinks: [], want: null, trip: null, outs: [], wcAt: this.chance(vip ? 0 : 0.26 + size * 0.05) ? 4 + this.rand() * 15 : 99, wcDone: false, kidAt: 0, paid: false, sayT: 3 + this.rand() * 6 };
     pa.tots = Math.min(size - 1, opts.res ? opts.res.tots || 0 : type === 'family' && size >= 4 && this.chance(0.42) ? 1 : 0);
     for (let i = 0; i < size; i++) {
       const lk = i >= size - pa.tots ? this.totLook(i) : this.makeLook(type, i, size); this.babyLook(pa, lk); const p = this.person('cust', lk, side.x + dir * i * 0.55, side.z + (this.rand() - 0.5) * 0.5);
@@ -6852,7 +6973,7 @@ class Game {
     const tb = this.findTable(pa);
     if (tb) return this.seatParty(pa, tb);
     const qi = rt.queue.indexOf(null);
-    if (qi < 0) { this.day.lost++; this.addReview('queue', 0.25); if (pa.type === 'mom') this.s.flags.momSat = 35; if (this.chance(0.6)) this.say(pa.members[0], 'full', 'sweat'); return this.leave(pa); }
+    if (qi < 0 && pa.ask && this.judgeWait(pa)) return; if (qi < 0) { this.day.lost++; this.addReview('queue', 0.25); if (pa.type === 'mom') this.s.flags.momSat = 35; if (this.chance(0.6)) this.say(pa.members[0], 'full', 'sweat'); return this.leave(pa); }
     rt.queue[qi] = pa; pa.qi = qi; pa.state = 'queue'; pa.wait = 0; pa.waitMax = (pa.res ? 15 : 34) * pa.pat * this.waitCalm(); pa.tq = rt.clock;
     if (pa.res) { pa.sat.b -= 8; this.toast(`${pa.res.name}訂了位，可是現在沒有桌子`, 'bad'); }
     const q = P$1.queue[qi];
@@ -6949,10 +7070,10 @@ class Game {
   }
   closeTicket(tk) { const a = this.rt.tickets, i = a.indexOf(tk); if (i >= 0) a.splice(i, 1); tk.done = true; }
   leave(pa) {
-    const rt = this.rt;
+    const rt = this.rt; this.judgeGone(pa, pa.state);
     if (pa.qi >= 0) { rt.queue[pa.qi] = null; pa.qi = -1; } this.joinDrop(pa); this.unkeep(pa);
     const tb = pa.table;
-    this.offChair(pa); if (tb && tb.party === pa) { tb.party = null; tb.setup = false; tb.state = tb.dishes.length || tb.drinks.length ? 'dirty' : 'free'; tb.claim = null; tb.busReq = false; tb.dirtyT = 0; for (const d of tb.dishes) d.eaten = true; for (const d of tb.drinks) d.empty = true; }
+    this.offChair(pa); if (tb && tb.party === pa) { tb.party = null; tb.setup = false; tb.state = tb.dishes.length || tb.drinks.length ? 'dirty' : 'free'; tb.claim = null; tb.busReq = false; tb.dirtyT = 0; for (const d of tb.dishes) d.eaten ||= true; for (const d of tb.drinks) d.empty = true; }
     const pq = rt.payQueue.indexOf(pa); if (pq >= 0) rt.payQueue.splice(pq, 1);
     pa.state = 'leaving'; pa.pin = false; pa.trip = null; pa.want = null; pa.outs = [];
     const w = rt.wc, shot = pa.paid && rt.photo.cur && rt.photo.cur.pa === pa ? rt.photo.cur : null; for (const u of [...w.users]) if (u.pa === pa) this.wcDrop(u); if (rt.nurse.u && rt.nurse.u.pa === pa) this.nurseDrop();
@@ -6967,7 +7088,7 @@ class Game {
   goPay(pa) {
     const rt = this.rt, tb = pa.table; this.offChair(pa); this.freeUp(pa);
     tb.party = null; tb.state = 'dirty'; tb.claim = null; tb.busReq = false; tb.dirtyT = 0; pa.want = null;
-    for (const d of tb.dishes) d.eaten = true; for (const d of tb.drinks) d.empty = true;
+    for (const d of tb.dishes) d.eaten ||= true; for (const d of tb.drinks) d.empty = true;
     pa.state = 'toPay'; pa.wait = 0; pa.payT = 0; const shot = this.wantPhoto(pa) ? this.startPhoto(pa) : null;
     rt.payQueue.push(pa);
     const ex = this.chance(0.5) ? P$1.spawnL : P$1.spawnR;
@@ -7052,7 +7173,7 @@ class Game {
   useStock(use) { const u = {}; for (const k in use) u[k] = Math.min(use[k], this.stockOf(k)); this.take(u); }
   mkItem(d, free) { return { id: this.uid++, dish: d, state: 'queued', q: 70, cook: 0, chef: null, slot: -1, free: !!free, claim: null }; }
   makeOrder(pa) {
-    const T = PARTY[pa.type], n = pa.size, out = [];
+    if (pa.type === 'judge') return this.judgeOrder(pa); const T = PARTY[pa.type], n = pa.size, out = [];
     let miss = 0;
     const add = (cat, pref) => {
       if (out.length >= 9) return;
@@ -7089,7 +7210,7 @@ class Game {
     const rt = this.rt, items = this.makeOrder(pa);
     pa.sat.o = clamp$i(pa.wait / pa.waitMax, 0, 1);
     if (!items.length) {
-      this.toast(`${pa.table.id} 桌想吃的都賣完了，客人走了`, 'bad', pa.table);
+      if (pa.ask) this.judgeGone(pa, 'none'); else this.toast(`${pa.table.id} 桌想吃的都賣完了，客人走了`, 'bad', pa.table);
       this.addReview('sold', 1.2); this.day.walkouts++; this.gripe(0.7); this.say(pa.members[0], '想吃的都賣完了', 'angry');
       return this.leave(pa);
     }
@@ -7738,7 +7859,7 @@ class Game {
   }
   clockText() { const c = Math.floor(this.rt.clock); return `${String(Math.floor(c / 60)).padStart(2, '0')}:${String(c % 60).padStart(2, '0')}`; }
 }
-Object.assign(Game.prototype, Life, Manage, Plan, Rep, Night, Goals, Loo, Walkin, Yard, Nurse, Join, Trouble, Supper, Clues, MomChat, Ideas2, Insp, Fun, Outside, Xi, Phone, Ach, Cover, Bday, Supplies, Cleanup, Backroom, After, Due, Chores);
+Object.assign(Game.prototype, Life, Manage, Plan, Rep, Night, Goals, Loo, Walkin, Yard, Nurse, Join, Trouble, Supper, Clues, MomChat, Ideas2, Insp, Fun, Outside, Xi, Phone, Ach, Cover, Bday, Supplies, Cleanup, Backroom, After, Judge, Due, Chores);
 Game.prototype.LOOKS = VISITORS;
 P$1.photo0 = P$1.photo[0];
 
@@ -8660,7 +8781,7 @@ const Tables3D = {
   syncDishes(rt, stock) {
     for (const tb of rt.tables) {
       const rec = this.tableDish.get(tb.id); for (const o of rec.cups || []) { const u = o.userData, q = this.folk && tb.party && tb.party.members.find(m => m.seatI === u.seat && m.cup === u.id), f = q && this.folk.map.get(q.id), on = f && f.prop.fR; o.visible = !(on && on.k === 'fR:b:' + u.id); }      // 拿在手上的那一瓶，桌上就不要再擺一瓶
-      let sig = tb.join ? 'j' : ''; for (const d of tb.dishes) sig += d.dish.id + (d.eaten ? 'e' : '') + ','; for (const d of tb.drinks || []) sig += '+' + d.id + d.seat; if (sig === rec.sig) continue;
+      let sig = tb.join ? 'j' : ''; for (const d of tb.dishes) sig += d.dish.id + (d.eaten ? 'e' + d.eaten : '') + ','; for (const d of tb.drinks || []) sig += '+' + d.id + d.seat; if (sig === rec.sig) continue;
       rec.sig = sig; rec.grp.clear(); const k = tb.round ? 1.28 : 1.08;
       const put = [], n = tb.spots.length, N = tb.seats.length; rec.cups = [];
       tb.dishes.forEach((d, i) => { const sp = tb.spots[i % n], up = Math.floor(i / n), geo = Food.dish(d.dish.id, d.eaten), o = new THREE.Mesh(geo, this.matV), q = { o, x: sp.x, z: sp.z, s: shapeOf(d.dish.id, geo, k), mid: tb.round && Math.hypot(sp.x - tb.x, sp.z - tb.z) < 0.46 }; q.ry = q.s.long === undefined ? i * 1.3 : Math.atan2(sp.x - tb.x, sp.z - tb.z) + (q.s.long ? H$d : 0); o.castShadow = o.receiveShadow = true; q.y = TOP$4 + 0.004 + (q.mid ? 0.04 : 0) + up * 0.05; o.rotation.y = q.ry; o.scale.setScalar(k); rec.grp.add(o); if (up) o.position.set(q.x, q.y, q.z); else put.push(q); });
@@ -10894,15 +11015,15 @@ function clothW(legR, dress, tuck) {
   };
 }
 
-// 西裝：白襯衫、領帶、翻領、兩顆扣子、口袋蓋、左胸一朵紅花。at 是身體表面上的一點（角度、高度、離身體多遠）
+// 西裝：白襯衫、領帶、翻領、兩顆扣子、口袋蓋；上台頒獎的時候左胸多一朵紅花（corsage）。at 是身體表面上的一點（角度、高度、離身體多遠）
 function suit(m, L, at, front) {
-  const top = L.top, dk = shade(top, 0.62), lp = shade(top, 1.2), wh = '#FBF8F0', V = [[0.778, 0.012, 0.03], [0.8, 0.07, 0.13], [0.85, 0.165, 0.25], [0.9, 0.26, 0.37], [0.918, 0.292, 0.4], [0.922, 0.3, 0.26], [0.955, 0.36, 0.25], [0.99, 0.41, 0.2]];
+  const top = L.top, dk = shade(top, 0.62), lp = L.lapel || shade(top, 1.2), wh = '#FBF8F0', V = [[0.778, 0.012, 0.03], [0.8, 0.07, 0.13], [0.85, 0.165, 0.25], [0.9, 0.26, 0.37], [0.918, 0.292, 0.4], [0.922, 0.3, 0.26], [0.955, 0.36, 0.25], [0.99, 0.41, 0.2]];
   m.skinRows(V.map(([y, h]) => Array.from({ length: 9 }, (_, i) => at((i / 8 - 0.5) * 2 * (h + 0.05), y, 0.0055))), wh, { open: true });
   for (const s of [1, -1]) m.skinRows(V.map(([y, h, w]) => { const r = [at(s * h, y, 0.004), at(s * (h + 0.012), y, 0.0165), at(s * (h + w * 0.55), y, 0.0175), at(s * (h + w), y, 0.0135), at(s * (h + w + 0.012), y, 0.001)]; return s > 0 ? r : r.reverse(); }), lp, { open: true });
   const tc = L.tieC || '#A02A30'; m.on(front(0.945, 0, 0.013), p => m.box(0.03, 0.028, 0.02, p[0], p[1], p[2], shade(tc, 0.85), { b: 0.007 })); m.tube([front(0.938, 0, 0.012), front(0.89, 0, 0.0105), front(0.84, 0, 0.008), front(0.785, 0, 0.002)], [0.0105, 0.0155, 0.0185, 0.012], 4, tc, { flat: 0.35, rot: 0.785 });
   m.tube([0.782, 0.72, 0.66, 0.6, 0.545, 0.505].map((y, i) => front(y, 0.004 + i * 0.002, i > 3 ? 0.017 : 0.006)), 0.0042, 4, dk, { flat: 0.6 }); for (const y of [0.735, 0.655]) m.on(front(y, -0.006, 0.0085), p => m.rock(0.0095, p[0], p[1], p[2], '#15131A', { detail: 1, j: 0, sz: 0.6 }));
   for (const s of [1, -1]) m.skinRows([0.606, 0.612, 0.632].map((y, j) => { const r = []; for (let i = 0; i <= 5; i++) r.push(at(s * (0.5 + (s > 0 ? i : 5 - i) / 5 * 0.5), y, j ? 0.0125 : 0.004)); return r; }), shade(top, 0.8), { open: true });
-  const c = at(0.5, 0.885, 0.02); m.on(c, p => { for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; m.rock(0.013, p[0] + Math.cos(a) * 0.0165, p[1] + Math.sin(a) * 0.0175, p[2] - Math.cos(a) * 0.008, i % 2 ? '#D8322E' : '#EE4A3C', { detail: 1, j: 0.05, sz: 0.7 }); } m.rock(0.012, p[0] + 0.004, p[1], p[2] + 0.007, '#F4C545', { detail: 1, j: 0.04 }); for (const s of [1, -1]) m.tube([[p[0], p[1] - 0.012, p[2]], [p[0] + s * 0.007, p[1] - 0.045, p[2] + 0.003], [p[0] + s * 0.011, p[1] - 0.078, p[2] - 0.002]], [0.007, 0.0085, 0.0075], 4, s > 0 ? '#D8322E' : '#C22824', { flat: 0.3 }); });
+  if (L.corsage) m.on(at(0.5, 0.885, 0.02), p => { for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; m.rock(0.013, p[0] + Math.cos(a) * 0.0165, p[1] + Math.sin(a) * 0.0175, p[2] - Math.cos(a) * 0.008, i % 2 ? '#D8322E' : '#EE4A3C', { detail: 1, j: 0.05, sz: 0.7 }); } m.rock(0.012, p[0] + 0.004, p[1], p[2] + 0.007, '#F4C545', { detail: 1, j: 0.04 }); for (const s of [1, -1]) m.tube([[p[0], p[1] - 0.012, p[2]], [p[0] + s * 0.007, p[1] - 0.045, p[2] + 0.003], [p[0] + s * 0.011, p[1] - 0.078, p[2] - 0.002]], [0.007, 0.0085, 0.0075], 4, s > 0 ? '#D8322E' : '#C22824', { flat: 0.3 }); });
 }
 
 // ---------- 整個人 ----------
@@ -11441,7 +11562,7 @@ class People {
     if (url == null) { try { const o = this.model(look); o.B.head.rotation.set(0.02, -0.08, 0.03); o.B.aL.rotation.z = 0.1; o.B.aR.rotation.z = -0.1; o.mesh.rotation.y = 0.42; o.mesh.updateMatrixWorld(true); url = this.shoot(o.mesh, [0.1, 1.33, 3], [0, look.kid ? 1.27 : 1.225, 0], look.kid ? 18.5 : look.teen ? 15.5 : 13.6, big); o.mesh.skeleton.dispose(); this.free(o.key); } catch (e) { console.warn(e); url = ''; } this.shots.set(key, url); }
     return url;
   }
-  dishShot(id) { return this.thing('d' + id, () => this.world.food.dish(id, false), [0, 1.5, 1.75], [0, 0.045, 0], 9.6); }
+  dishShot(id, eaten = false) { return this.thing('d' + id + (eaten || ''), () => this.world.food.dish(id, eaten), [0, 1.5, 1.75], [0, 0.045, 0], 9.6); }
   bottleShot(id) { return this.thing('b' + id, () => this.world.food.bottle(id), [0.3, 0.55, 2.2], [0, 0.1, 0], 6.4); }
   thing(key, geo, eye, tgt, fov) { let u = this.shots.get(key); if (u == null) { try { u = this.shoot(new THREE.Mesh(geo(), this.world.matV), eye, tgt, fov); } catch (e) { console.warn(e); u = ''; } this.shots.set(key, u); } return u; }
 }
@@ -11895,7 +12016,7 @@ const GUIDE = [
   { id: 'night', i: 'thief', t: '打烊以後', l: [['broom', '先分配大家掃地、拖地、洗廁所、刷廚房。同一區的人愈多，每個人愈輕鬆。地上的垃圾，你點一下也可以自己掃。'], ['', '不想動，可以花 1,200 元叫清潔公司，大家先下班。'], ['look', '點放大鏡檢查設備，早點發現，修起來比較便宜。'], ['wrench', '自己修不用錢：接水管、接電線、鎖螺絲，照著畫面做就好。'], ['thief', '遇到小偷先用說的，也可以煮飯給他吃。說不動再拉住他，打電話叫警察。']] },
   { id: 'back', i: 'curt', t: '員工休息室', l: [['curt', '圓桌後面有一道紅花布簾，點一下就能進去看。午休的時候，大家都在裡面。'], ['', '他們會自己吃飯、聊天、躺一下，看看就好，不用管。'], ['', '角落的飲水機有冰、溫、熱三種，大家會自己去倒。你點一下，也能喝一杯。'], ['', '右邊靠牆是橘色沙發和零食櫃，誰都可以用。晞來了以後，常常坐在燈旁邊看書。'], ['talk', '點一個人，他會跟你說句話。']] },
   { id: 'mom', i: 'love', t: '媽媽交代的小事', l: [['', '肉跟青菜放兩天就不能用，不要一次叫太多。'], ['', '師傅不喜歡一直被催，一天催一兩次就好。'], ['', '里長伯來吃飯算八折就好，不要被他拗到免錢。'], ['', '圓桌只有兩張，接訂位的時候自己算好。'], ['', '回來那天，我會看賺錢、口碑、衛生、人情，還有大家過得好不好。']] },
-  { id: 'after', i: 'medal', t: '十五天以後', l: [['', '看完結局可以按「繼續營業」，狀況會繼續輪流來，只是沒有媽媽的獎金和訊息。每天的開銷一樣要付得出來。衛生局第 20 天會再來最後一次。'], ['scroll', '市政府的人會來找你，參加在地美食友誼賽。報名以後，進度寫在早上的「今日」那一頁。'], ['star', '要蓋滿三個章：五顆星、總金額 15 萬元、四次稽查裡有三次「優」以上。'], ['', '稽查四次都來過了還湊不到三次優，可以在比賽進度那邊申請複查。'], ['medal', '章蓋滿了，就等著上台領獎。']] },
+  { id: 'after', i: 'medal', t: '十五天以後', l: [['', '看完結局可以按「繼續營業」，狀況會繼續輪流來，只是沒有媽媽的獎金和訊息。每天的開銷一樣要付得出來。衛生局第 20 天會再來最後一次。'], ['scroll', '市政府的人會來找你，參加在地美食友誼賽。報名以後，進度寫在早上的「今日」那一頁。'], ['star', '參賽標準有三項，做到一項蓋一個章：五顆星、總金額 25 萬元、衛生稽查三次「優」以上。'], ['', '稽查四次都來過了還湊不到三次優，可以在比賽進度那邊申請複查。'], ['medal', '達到標準，還要評審點頭才能得獎。評審會自己走進來吃飯，不會說他是誰。'], ['bowl', '聽說評審只點滷肉飯。媽媽的做法，寫在手機的「食譜」裡。']] },
 ];
 // 店裡第一次發生某件事的時候，說明書會亮一個小點，翻開就停在那一章
 const CHAP = { sloppy: 'staff', tired: 'care', slack: 'staff', wait: 'calm', event: 'guest', bus: 'guest', kid: 'kid', wc: 'wc', fridge: 'guest', cv: 'cv', truck: 'truck', chair: 'chair', join: 'chair', mob: 'mob' };
@@ -11935,12 +12056,12 @@ const PhoneUI = {
 
   // ---------- 食譜 ----------
   mobFood() {
-    const g = this.g, s = g.s, k = this.mseg || 'menu', known = Object.values(RECIPES).filter(r => g.clueKnown(r) && !g.clueCooked(r)), seg = `<div class="seg">${[['menu', '菜單'], ['tips', `秘方線索 ${known.length}`], ['mom', `媽媽的 ${s.recipes.length}`]].map(([v, n]) => `<button type="button" class="${v === k ? 'on' : ''}" data-act="mob-seg" data-v="${v}">${n}</button>`).join('')}</div>`;
+    const g = this.g, s = g.s, k = this.mseg || 'menu', known = Object.values(RECIPES).filter(r => g.clueKnown(r) && !g.clueCooked(r)), seg = `<div class="seg">${[['menu', '菜單'], ['tips', `秘方線索 ${known.length}`], ['mom', `媽媽的 ${s.recipes.length + 1}`]].map(([v, n]) => `<button type="button" class="${v === k ? 'on' : ''}" data-act="mob-seg" data-v="${v}">${n}</button>`).join('')}</div>`;
     if (k === 'tips') {
       const net = s.netDay === s.day, c = this.mclue && this.mclue.day === s.day ? this.mclue.c : null;
       return seg + (c ? `<div class="ps"><p class="by"><i>${ICON.post}</i><b>${c.who}</b>美食社團</p><p>${c.text}</p>${c.flop ? '<small>今天沒有人分享做菜，明天再來滑。</small>' : `<small>記下來了：${c.r.name}</small>`}</div>` : `<button type="button" class="btn wide" data-act="mob-net"${net ? ' disabled' : ''}>${net ? '今天滑過美食社團了' : '滑一下美食社團<small>一天一次，看有沒有人分享做法</small>'}</button>`) + (known.length ? known.sort((a, b) => g.clueKnown(b).length - g.clueKnown(a).length).map(r => `<div class="rcl1"><h4>${r.name}<small>${g.clueFull(r) ? '湊齊了，明天早上去試做' : `還差 ${4 - g.clueKnown(r).length} 樣`}</small></h4>${this.slots(r, g.clueKnown(r), c && c.r === r ? c.neu || [] : [])}<small>${s.clues[r.name].log.map(l => CLUE_SRC[l.src]).join('、')}</small></div>`).join('') : '<p class="hint">還沒有線索。幫客人解決問題，他們常常會想起一道菜。</p>');
     }
-    if (k === 'mom') return seg + (s.recipes.length ? s.recipes.map(x => ({ c: CARD[x.id], ok: g.learned(x.id) })).map(({ c, ok }) => `<div class="fd"><img alt="" src="${this.previewShot({ ...c.q, rec: c.id })}"><div><h4>${c.name}<b class="num">約 ${c.price} 元</b></h4><p class="hint">${c.line}</p><p class="uses">${use(c.use)}</p><small class="${ok ? 'gn' : ''}">${ok ? '學會了，在賣' : '早上在「研發」照著做就會了'}</small></div></div>`).join('') : '') + (s.recipes.length < CARDS$1.length ? `<p class="hint">還有 ${CARDS$1.length - s.recipes.length} 張藏在店裡。今天做到 ${fmt$4(g.target())} 元，打烊後會翻到一張。</p>` : '');
+    if (k === 'mom') return seg + `<div class="lun"><h4>滷肉飯<small>媽媽貼在冰箱上的</small></h4><ol>${LU_NOTE.map(t => `<li>${t}</li>`).join('')}</ol></div>` + (s.recipes.length ? s.recipes.map(x => ({ c: CARD[x.id], ok: g.learned(x.id) })).map(({ c, ok }) => `<div class="fd"><img alt="" src="${this.previewShot({ ...c.q, rec: c.id })}"><div><h4>${c.name}<b class="num">約 ${c.price} 元</b></h4><p class="hint">${c.line}</p><p class="uses">${use(c.use)}</p><small class="${ok ? 'gn' : ''}">${ok ? '學會了，在賣' : '早上在「研發」照著做就會了'}</small></div></div>`).join('') : '') + (s.recipes.length < CARDS$1.length ? `<p class="hint">還有 ${CARDS$1.length - s.recipes.length} 張藏在店裡。今天做到 ${fmt$4(g.target())} 元，打烊後會翻到一張。</p>` : '');
     const left = d => Math.min(...Object.keys(d.use).map(u => Math.floor(g.stockOf(u) / d.use[u]))), row = d => { const off = !!s.off[d.id], n = left(d); return `<div class="fd${off || !n ? ' no' : ''}"><img alt="" src="${this.people.dishShot(d.id)}"><div><h4>${d.name}<b class="num">${d.price} 元</b></h4><p class="uses">${use(d.use)}</p><small class="${off ? '' : n < 6 ? 'lo' : ''}">${AT[POST_OF[d.id] || d.kind] || '廚房'}出菜${off ? '．今天沒賣' : n ? `．還能做 ${n} 份` : '．料用完了'}</small></div></div>`; };
     return seg + DISHES.filter(d => g.unlocked(d)).sort((a, b) => !!s.off[a.id] - !!s.off[b.id]).map(row).join('');
   },
@@ -12049,7 +12170,7 @@ const More = {
     const g = this.g;
     g.on('cover', q => this.coverShow(q)); g.on('togo', (p, v) => this.float(`+${fmt$2(v)}`, p.x, 1.9, p.z));
     { const b = this.bkb = document.createElement('div'); b.id = 'bkb'; b.hidden = true; b.innerHTML = '<div><b>員工休息室</b><small></small></div><button type="button" class="btn pri" data-act="bkout">回店裡</button>'; b.addEventListener('click', this.onAct); this.el.app.appendChild(b); }
-    g.on('fest', (r, n) => { this.toast(`友誼賽蓋章 ${n}／3：${r.name}`, 'good', null, 4200); });
+    g.on('fest', (r, n) => { this.toast(`友誼賽蓋章 ${n}／3：${r.name}`, 'good', null, 4200); }); g.on('festOk', () => { this.toast('市政府打電話來，請大家打烊後到市民廣場一趟', 'good', null, 6000); });
     g.on('cleaned', () => { const q = g.cleanGain(), a = [q.hyg > 0.5 ? `店面 +${Math.round(q.hyg)}` : '', q.wc > 0 ? `洗手間 +${Math.round(Math.min(q.wc, 100 - g.rt.cl.wc0))}` : ''].filter(Boolean); if (a.length) this.toast(`打掃完了，乾淨度：${a.join('、')}`, 'good', null, 4200); this.cleanInfo(); });
   },
   // 這個檔案管的按鈕。處理了就回傳 true
@@ -12114,7 +12235,7 @@ const More = {
       choices: l.map((c, i) => btn$1('cover', `${this.face(c.st.def.look, 'xs')}<span>${c.st.def.name}${i ? '' : '<em>推薦</em>'}<small><span class="nw">${c.what}．</span><span class="nw">親切 ${Math.round(c.st.def.charm)}</span></small></span>`, c.st.def.id, i ? '' : 'pri')).join('') + btn$1('cover', '先空著，我很快回來', '') });
   },
 
-  // ---------- 在地美食友誼賽：三個條件，做到一項蓋一個章 ----------
+  // ---------- 在地美食友誼賽：三個章是參賽標準，評審吃光三碗滷肉飯才算得獎 ----------
   festList() {
     const g = this.g, IC = { star: ICON.star, money: ICON.bill, insp: ICON.sparkle }, q = g.s.inspect, nx = q.days[q.n], soon = nx ? `，<span class="nw">${nx > g.s.day || g.phase === 'night' ? `第 ${Math.max(nx, g.s.day)} 天會來` : '今天會來'}</span>` : g.inspMore() ? '<button type="button" class="btn sm" data-act="inspgo">申請複查</button>' : '';
     return `<ul class="fsl">${g.festRows().map(r => `<li class="${r.ok ? 'ok' : ''}">${r.ok ? '<em>達成</em>' : `<i>${IC[r.id]}</i>`}<div><b>${r.name}</b><u style="--v:${r.v.toFixed(3)}"><s></s></u><small>${r.ok ? `第 ${r.day} 天做到了` : r.tx + (r.id === 'insp' && !r.now ? soon : '')}</small></div></li>`).join('')}</ul>`;
@@ -12122,7 +12243,22 @@ const More = {
   festCard(night) {
     const g = this.g, f = g.festOf(); if (!f || !f.st) return ''; const n = Object.keys(f.ok).length;
     if (f.st === 3) return night || f.won !== g.s.day ? '' : `<div class="card fest won"><h3><i>${ICON.medal}</i>榮獲在地美食好所在</h3><p class="hint">橫幅掛在門口了，路過的人都會停下來看。之後每天的客人會多一點。</p></div>`;
-    return `<div class="card fest"><h3><i>${ICON.medal}</i>在地美食友誼賽<small>${n >= 3 ? '三個章都蓋好了，一起去市民廣場領獎！' : `蓋了 ${n} 個章，集滿三個就能上台領獎`}</small></h3>${this.festList()}</div>`;
+    return `<div class="card fest"><h3><i>${ICON.medal}</i>在地美食友誼賽<small>${f.st === 2 ? '市政府打電話來了，一起去市民廣場！' : n >= 3 ? '參賽標準都達到了' : `參賽標準，蓋了 ${n} 個章`}</small></h3>${this.festList()}${this.festBowls()}</div>`;
+  },
+  // 穿黑西裝的客人吃光幾碗了。他還沒來過，就只說評審會自己來
+  festBowls() {
+    const q = this.g.judgeNote(); if (!q) return ''; return `<p class="fbw">${q.show ? `<span>${[0, 1, 2].map(i => `<i class="${i < q.b ? 'on' : ''}">${ICON.bowl}</i>`).join('')}</span>` : ''}${q.tx}</p>`;
+  },
+  // ---------- 穿黑西裝的客人 ----------
+  // 上面是你剛剛說的、他聽完的反應，下面接著問下一件事。不說答對還是答錯，最後看他的碗。換下一題的 0.35 秒內不收，免得連點兩下誤答
+  judgeNote2(J) { return `<span class="me">你說：${J.me}</span>${J.say}`; },
+  judgeShow(ev) {
+    const c = ev.ctx, J = c.J; if (J.k) this.audio.play('page'); else { this.audio.play('order'); this.w.focus(ev.x, ev.z + 0.8); }
+    this.dlg({ cls: 'ip jd', face: this.evFace(ev), tag: '客人', title: '穿黑西裝的客人', note: J.k ? this.judgeNote2(J) : J.open, text: c.Q.q, choices: [0, 1, 2].map(i => btn$1('choice', c.Q.a[c.opt[i]], i)).join('') }); this.popT = performance.now();
+  },
+  judgeSaid(i) {
+    const g = this.g, ev = this.ev, J = ev.ctx.J, r = g.resolveEvent(ev, i); if (!J.over) return g.closeEvent();
+    this.audio.play(J.clean ? 'good' : 'page'); this.dlg({ cls: 'ip jd end', face: this.evFace(ev), tag: '客人', title: '穿黑西裝的客人', note: this.judgeNote2(J), text: r.text, extra: `<div class="jbw"><img alt="${J.clean ? '空空的碗' : '剩幾口飯的碗'}" src="${this.people.dishShot('lu', J.clean ? 'clean' : 'left')}"><p>${J.clean ? `<b>第${'一二三'[J.no]}碗，一粒不剩</b>` : `<b>碗裡還剩幾口飯</b>${J.tip ? `${J.tip}小聲跟你說：「滷肉飯的做法，老闆娘寫在手機的『食譜』裡面。」` : ''}`}</p></div>`, choices: btn$1('ev-ok', '謝謝光臨，慢走', '', 'pri') }); this.popT = performance.now();
   },
   // 領完獎回到店裡，第一次拉開鐵門：先看一眼門口的橫幅
   festHome() { this.prizeNew = true; },
@@ -13018,7 +13154,7 @@ class UI {
     const g = this.g, d = g.day, s = g.s, last = d.day >= DAYS && !s.after, fest = g.festReady(), rows = [['營業收入', d.revenue]]; if (d.drinkRev) rows.push(['　其中飲料', d.drinkRev, 1]); if (d.side) rows.push(['　其中自取小菜', d.side * 30, 1]); if (d.togoRev) rows.push([`　其中外帶 ${d.togo} 份`, d.togoRev, 1]); if (d.claw) rows.push(['夾娃娃機的零錢', d.claw]); rows.push(['叫貨、備品、飲料', -d.buy], ['員工薪水', -(d.wages - (d.bonus || 0))], ['房租水電瓦斯', -d.fixed]); if (d.bonus) rows.splice(rows.length - 1, 0, ['下班發的獎金', -d.bonus]); if (d.promo) rows.push(['活動花費', -d.promo]); const pkc = (d.perkCost || 0) + (d.perkPay || 0); if (pkc) rows.push([`員工福利${d.perkPay ? '（含績效獎金）' : ''}`, -pkc]); if (d.clean) rows.push(['清潔公司', -d.clean]); if (d.bounty) rows.push(['抓到小偷的獎金', d.bounty]); if (d.comm) rows.push(['社區活動補助', d.comm]); if (d.love) rows.push(['媽媽愛的獎金', d.love]); const misc = d.misc + pkc - (d.bounty || 0) - (d.comm || 0) - (d.love || 0) - (d.claw || 0); if (misc) rows.push(['其他（招待、賠償、意外）', misc]);
     const pat = d.patrol, tr = g.leaveTruth(), nite = [], cr = d.cleanR; if (cr) nite.push(cr.firm ? '清潔公司把店裡從頭洗到尾' : cr.n ? `${cr.n} 個人留下來打掃${cr.self > 3 ? '，你也下去掃了' : ''}，店面乾淨了 ${cr.hyg}${cr.wc > 0 ? `、洗手間 ${cr.wc}` : ''}` : '今天沒有打掃'); if (pat) nite.push(pat.seen >= pat.n ? `${pat.n} 樣設備都檢查過了${pat.fixed ? `，修好 ${pat.fixed} 樣` : ''}` : `設備只看了 ${pat.seen}／${pat.n} 樣`); if (pat && pat.left.length) nite.push(`還沒修好：${pat.left.join('、')}`); if (d.stolen) nite.push(`被偷了 ${fmt(d.stolen)} 元`); if (d.spoiled) nite.push(`廚房冰箱不冷，${d.spoiled} 份肉和菜壞掉了`);
     const waste = Object.keys(d.waste).map(k => `${ING[k].name} ${d.waste[k]} 份`).join('、'), card = last || s.after ? '' : this.opts.postcard(d.day);
-    this.openSheet({ title: `第 ${d.day} 天的帳`, sub: `<span class="cdh">鐵門拉下來了。</span>${this.opts.codeNote ? this.opts.codeNote() : ''}`, sum: `手頭現金 <b class="num">${fmt(s.money)}</b><br>${last ? '門口有計程車停下來的聲音。' : fest ? '三個章都蓋好了，市民廣場的燈亮著。' : s.after ? `繼續營業的第 ${d.day - s.after + 1} 天。` : `還要顧 ${DAYS - d.day} 天。`}`, btn: this.big('next', last ? '媽回來了' : fest ? '大家一起去領獎' : '去睡覺'), body: `${this.goalNight(d)}${s.after ? this.festCard(1) : ''}${last || s.after ? '' : `<div class="chat"><h3>${this.face(MOM_LOOK)}媽媽傳來的照片和訊息</h3><div class="cwrap">${card ? `<img class="post" alt="媽媽在旅途中拍的照片" src="${card}">` : ''}<div class="ms">${d.mom.map(t => `<p class="msg">${t}</p>`).join('')}${d.love ? `<div class="msg love"><i>${ICON.redbag}</i><p><b>媽媽愛的獎金　<span class="num">${fmt(d.love)}</span> 元</b>${d.loveSay || '收好，不要亂花。'}</p></div>` : ''}${(d.reply || []).length || d.askOk ? `<div class="rep"><small>回她一句</small>${(d.reply || []).map(k => `<button type="button" data-act="mom" data-v="${k}">${g.momText(k)}</button>`).join('')}${d.askOk ? `<button type="button" class="ask" data-act="mom" data-v="ask">${g.momText('ask')}</button>` : ''}</div>` : ''}</div></div></div>`}
+    this.openSheet({ title: `第 ${d.day} 天的帳`, sub: `<span class="cdh">鐵門拉下來了。</span>${this.opts.codeNote ? this.opts.codeNote() : ''}`, sum: `手頭現金 <b class="num">${fmt(s.money)}</b><br>${last ? '門口有計程車停下來的聲音。' : fest ? '市政府打電話來，市民廣場的燈亮著。' : s.after ? `繼續營業第 ${d.day - s.after + 1} 天` : `還要顧 ${DAYS - d.day} 天。`}`, btn: this.big('next', last ? '媽回來了' : fest ? '大家一起去領獎' : '去睡覺'), body: `${this.goalNight(d)}${s.after ? this.festCard(1) : ''}${last || s.after ? '' : `<div class="chat"><h3>${this.face(MOM_LOOK)}媽媽傳來的照片和訊息</h3><div class="cwrap">${card ? `<img class="post" alt="媽媽在旅途中拍的照片" src="${card}">` : ''}<div class="ms">${d.mom.map(t => `<p class="msg">${t}</p>`).join('')}${d.love ? `<div class="msg love"><i>${ICON.redbag}</i><p><b>媽媽愛的獎金　<span class="num">${fmt(d.love)}</span> 元</b>${d.loveSay || '收好，不要亂花。'}</p></div>` : ''}${(d.reply || []).length || d.askOk ? `<div class="rep"><small>回她一句</small>${(d.reply || []).map(k => `<button type="button" data-act="mom" data-v="${k}">${g.momText(k)}</button>`).join('')}${d.askOk ? `<button type="button" class="ask" data-act="mom" data-v="ask">${g.momText('ask')}</button>` : ''}</div>` : ''}</div></div></div>`}
       <div class="kpis"><div class="kpi"><b class="num">${d.custs}</b><small>位客人</small></div><div class="kpi"><b class="num">${d.walkouts}</b><small>組等到走掉</small></div><div class="kpi"><b class="num">${d.avgSat}</b><small>滿意度</small></div><div class="kpi"><b class="num">${g.stars().toFixed(1)}</b><small>顆星，口碑 ${s.rep}</small></div></div>
       <div class="cols"><div class="card"><table class="ledger">${rows.map(r => `<tr class="${r[2] ? 'sub' : r[1] < 0 ? 'neg' : ''}"><td>${r[0]}</td><td>${r[2] ? fmt(r[1]) : sign(r[1])}</td></tr>`).join('')}<tr class="tot${d.net < 0 ? ' neg' : ''}"><td>今天${d.net >= 0 ? '賺' : '賠'}</td><td>${sign(d.net)}</td></tr></table></div><div>${this.achNight(d)}${this.repCard(d)}${tr.length ? `<div class="card"><h3>請假的真相</h3>${tr.map(t => `<p class="rev${t.good ? '' : ' bad'}">${t.text}</p>`).join('')}</div>` : ''}${nite.length ? `<div class="card"><h3>打烊後</h3><ul class="plain">${nite.map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}${d.photos || d.slacks || d.bumps ? `<p class="hint">${[d.photos ? `${d.photos} 組客人在打卡牆拍了照` : '', d.slacks ? `店員偷懶了 ${d.slacks + d.nudges} 次，${d.nudges ? `被你抓到 ${d.nudges} 次` : '你一次都沒抓到'}` : '', d.bumps ? `小朋友撞到人 ${d.bumps} 次` : ''].filter(Boolean).join('。')}。</p>` : ''}${d.reviewText.length ? `<div class="card"><h3>客人怎麼說</h3>${d.reviewText.map(r => `<p class="rev${r.good ? '' : ' bad'}">${r.text}</p>`).join('')}</div>` : ''}${waste ? `<p class="hint">今晚丟掉的：${waste}（約 ${fmt(d.wasteCost)} 元）</p>` : ''}${s.flags.quitToday ? `<p class="warn">${s.flags.quitToday}收工的時候說，明天不來了。</p>` : ''}</div></div>` });
   }
@@ -13054,7 +13190,7 @@ class UI {
     this.idle = 0; console.warn('沒有視窗卻停著', P.join()); for (const k of P) g.pause(k, false);
   }
   dlg(o) { this.gz = null; this.mobOff(); this.tuck(); this.el.modal.innerHTML = `<div class="evc${o.cls ? ' ' + o.cls : ''}" role="dialog" aria-modal="true">${o.face || ''}<div class="tx"><h2><span class="tag${o.blue ? ' b' : ''}">${o.tag}</span>${o.title}</h2>${o.note ? `<p class="hint">${o.note}</p>` : ''}<p class="txt">${o.text.replace(/\n+/g, '\n')}</p>${o.extra || ''}</div><div class="choices">${o.choices}</div></div>`; this.el.modal.hidden = false; }
-  showEvent(ev) { this.ev = ev; this.hideCard(); this.audio.play('alert'); if (ev.def.id === 'apply') { this.tip('cv'); return this.applyDraw(ev); } if (ev.x != null) this.w.focus(ev.x, ev.z + 0.8); const g = this.g, d = ev.def; this.dlg({ face: this.evFace(ev), tag: d.tag, title: d.title, text: d.text(ev.ctx), extra: d.id === 'fest' ? this.festList() : '', choices: d.choices.map((c, i) => `<button type="button" class="btn" data-act="choice" data-v="${i}"${g.choiceOff(ev, i) ? ' disabled' : ''}>${g.choiceLabel(ev, i)}${c.hint ? `<small>${g.choiceHint(ev, i)}</small>` : ''}</button>`).join('') }); }
+  showEvent(ev) { this.ev = ev; this.hideCard(); this.audio.play('alert'); if (ev.def.id === 'apply') { this.tip('cv'); return this.applyDraw(ev); } if (ev.def.id === 'judge') return this.judgeShow(ev); if (ev.x != null) this.w.focus(ev.x, ev.z + 0.8); const g = this.g, d = ev.def; this.dlg({ face: this.evFace(ev), tag: d.tag, title: d.title, text: d.text(ev.ctx), extra: d.id === 'fest' ? this.festList() : '', choices: d.choices.map((c, i) => `<button type="button" class="btn" data-act="choice" data-v="${i}"${g.choiceOff(ev, i) ? ' disabled' : ''}>${g.choiceLabel(ev, i)}${c.hint ? `<small>${g.choiceHint(ev, i)}</small>` : ''}</button>`).join('') }); }
   resolve(i) {
     const c = this.ev.def.choices[i], cx = this.ev.ctx || (this.ev.ctx = {});
     if (c.mini && cx.acc == null) return this.miniRun(c.mini, { tag: this.ev.def.tag, title: this.ev.def.title, skip: ['放棄，我不會', 0.2] }, (acc, ok) => { cx.acc = ok ? Math.max(0.55, acc) : Math.min(0.4, acc); this.resolve(i); });
@@ -13075,7 +13211,7 @@ class UI {
     if (m) { if (!m.done) this.chase(m, dt); return this.quest({ icon: 'mouse', text: m.done ? m.done === 'yes' ? '抓到了！' : '牠跑掉了……' : m.look > 0 ? '先看清楚，老鼠在黃圈裡' : m.stop > 0 ? '牠停下來了，快點牠！' : '點老鼠，用菜籃蓋住牠', r: m.t / m.max, n: m.look > 0 ? `${Math.ceil(m.look)}` : `${Math.max(0, Math.ceil(m.t))} 秒` }); }
     if (k && k.on && !k.back) return this.quest({ icon: 'kid', text: '小朋友躲起來了，拖著畫面找，看到就點他', r: 1 - k.t / LOST_MIN, n: '' }); this.quest(null);
   }
-  resolved(i) { const g = this.g, ev = this.ev, label = g.choiceLabel(ev, i), r = g.resolveEvent(ev, i), bad = r.fx.filter(f => f.v < 0).length > r.fx.filter(f => f.v > 0).length; this.audio.play(bad ? 'bad' : 'good'); this.dlg({ face: this.evFace(ev), tag: ev.def.tag, title: ev.def.title, note: `你選了：${label}`, text: r.text, extra: `<div class="fx">${r.fx.map(f => `<span class="${f.v < 0 ? 'neg' : ''}">${f.k} ${f.k === '現金' ? sign(f.v) : f.v > 0 ? '↑' : '↓'}</span>`).join('')}</div>`, choices: '<button type="button" class="btn pri" data-act="ev-ok">知道了</button>' }); }
+  resolved(i) { if (this.ev.def.id === 'judge') return this.judgeSaid(i); const g = this.g, ev = this.ev, label = g.choiceLabel(ev, i), r = g.resolveEvent(ev, i), bad = r.fx.filter(f => f.v < 0).length > r.fx.filter(f => f.v > 0).length; this.audio.play(bad ? 'bad' : 'good'); this.dlg({ face: this.evFace(ev), tag: ev.def.tag, title: ev.def.title, note: `你選了：${label}`, text: r.text, extra: `<div class="fx">${r.fx.map(f => `<span class="${f.v < 0 ? 'neg' : ''}">${f.k} ${f.k === '現金' ? sign(f.v) : f.v > 0 ? '↑' : '↓'}</span>`).join('')}</div>`, choices: '<button type="button" class="btn pri" data-act="ev-ok">知道了</button>' }); }
   // ---------- 併桌 ----------
   showJoin(pa) {
     const g = this.g; if (pa.state !== 'queue' || !pa.joinOk) return; g.pause('join', true); this.joinPa = pa; this.hideCard(); this.audio.play('alert'); this.w.focus(pa.members[0].x, 9.6); const free = g.rt.tables.filter(t => t.state === 'free' && !t.round).length;
@@ -14278,7 +14414,7 @@ class Robin extends THREE.Group {
 // 領獎：在地美食友誼賽的頒獎晚會。別家老闆手上都有獎盃了，只有他兩手空空。最後那個最大的，是滿福小吃部的。
 
 const P = (x, y, z) => [PX + x, y, z], girl = d => !!d.look.f || ['pony', 'bun', 'bob', 'perm', 'long', 'flow'].includes(d.look.hair);
-const MAYOR = { skin: 1, hair: 'side', hc: '#77716C', top: '#2B3552', bot: '#262F49', kit: 'suit', tieC: '#A02A30', cuff: '#FBF8F0', sleeve: 1, shoe: '#1E1A1A', lace: '#1E1A1A', build: 0.4, glasses: false, seed: 7301, F: { smile: 1.7, browA: -0.05 } };
+const MAYOR = { ...VISITORS.judge, corsage: true };      // 頒獎的就是店裡那位穿黑西裝的客人
 const BOSS = { skin: 2, hair: 'crew', hc: '#2A2320', hat: 'band', mustache: true, towel: true, top: '#EDE6D6', bot: '#3A3F4A', apron: '#2F4E7A', bib: false, build: 0.75, glasses: false, seed: 7311 };
 const AUNT = { skin: 1, f: true, hair: 'perm', hc: '#5A3A28', top: '#F0B04A', bot: '#4A4A5A', apron: '#D9574A', build: 0.5, glasses: false, seed: 7312 };
 const CHEF = { skin: 0, hair: 'side', hc: '#3A2A20', hat: 'chef', kit: 'chef', top: '#F6F2E8', bot: '#2B2624', build: 0.15, glasses: false, seed: 7313 };
