@@ -47,7 +47,7 @@
 :where(#app > *) { font-size: var(--t3); }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
-body { background: #14100D; color: var(--tx); font: var(--t3)/1.5 var(--f-body); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+body { background: #14100D; color: var(--tx); font: var(--t3)/1.5 var(--f-body); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: pan-x pan-y; }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
 button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #4A90D9; outline-offset: 2px; }
 .num { font-variant-numeric: tabular-nums; } [hidden] { display: none !important; } h2, h3, p { margin: 0; }
@@ -58,7 +58,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #4A90D9; out
 #stage { position: absolute; inset: 0; background: #E7D3A6; touch-action: none; }
 #stage canvas { width: 100%; height: 100%; display: block; }
 #stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 110% at 50% 46%, transparent 58%, rgba(52, 24, 6, .34) 100%); }
-#marks, #floats { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#marks, #floats { position: absolute; inset: 0; pointer-events: none; overflow: hidden; touch-action: none; }
 
 /* ---------- 頭上的圖示 ---------- */
 .mk { position: absolute; left: 0; top: 0; width: 60px; height: 60px; margin: -60px 0 0 -30px; pointer-events: auto; --r: 1; will-change: transform; transform-origin: 50% 100%; }
@@ -102,7 +102,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #4A90D9; out
 #crew { position: absolute; left: calc(var(--sl) + 10px); top: calc(var(--st) + 8px); display: flex; gap: 8px; z-index: 6; max-width: 34cqw; flex-wrap: wrap; }
 .cw { width: 38px; height: 38px; border-radius: 50%; position: relative; padding: 3px; --v: 100; --c: var(--gold); background: conic-gradient(var(--c) calc(var(--v) * 3.6deg), rgba(42, 28, 22, .55) 0); box-shadow: 0 2px 5px rgba(0, 0, 0, .35); } .cw.lo { --c: var(--red); } .cw:not(.lo):not(.mid) { --c: #3FA08C; }
 .cw img { display: block; width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #B79A6C, #6E5439); } .cw i { position: absolute; right: -6px; bottom: -5px; width: 20px; height: 20px; } .cw i svg { display: block; width: 100%; height: 100%; }
-#toasts { position: absolute; left: 22cqw; right: 22cqw; top: calc(var(--st) + 8px); display: flex; flex-direction: column; align-items: center; gap: 5px; pointer-events: none; z-index: 6; } #toasts.top { z-index: 12; }
+#toasts { position: absolute; left: 22cqw; right: 22cqw; top: calc(var(--st) + 8px); display: flex; flex-direction: column; align-items: center; gap: 5px; pointer-events: none; touch-action: none; z-index: 6; } #toasts.top { z-index: 12; }
 .toast { pointer-events: auto; max-width: 372px; background: rgba(13, 11, 10, .72); color: var(--tx); border: 1px solid var(--line); border-radius: 16px; padding: 4px 14px; font: 500 var(--t2)/1.5 var(--f-body); text-align: center; backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); animation: tin .22s ease-out; }
 .toast.good { color: var(--green-t); } .toast.bad { color: var(--red-t); } .toast.alert { background: rgba(120, 24, 18, .84); color: #FFEDE2; font-weight: 700; } .toast.tip { color: var(--tx); font: 700 var(--t3)/1.4 var(--f-hand); border-radius: 6px; padding: 4px 12px; text-align: left; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); } .toast.tip::before { content: "媽："; color: var(--gold-t); } .toast.out { opacity: 0; transition: .25s; }
 @keyframes tin { from { transform: translateY(-8px); } }
@@ -11885,7 +11885,7 @@ const Mini = {
   // 要劃、要抓的小遊戲：手指一碰到就算，不等放開。只有切菜會跟著手指走，挑菜兩隻手一起點也可以
   mgTouch(m, G) {
     const box = this.mgEl().querySelector('.mgp'), ar = box.querySelector('.parea') || box; let id = null; const go = (k, e) => { if (this.mg === m && !m.end && G[k]) G[k](m, inBox(e, ar.getBoundingClientRect()), this); };
-    box.addEventListener('pointerdown', e => { if ((e.pointerType === 'mouse' && e.button) || (G.move && id !== null)) return; if (G.move) { id = e.pointerId; try { box.setPointerCapture(id); } catch (x) { /* 忽略 */ } } if (e.cancelable) e.preventDefault(); go('down', e); });
+    box.addEventListener('pointerdown', e => { if ((e.pointerType === 'mouse' && e.button) || (G.move && id !== null && !e.isPrimary)) return; if (G.move) { id = e.pointerId; try { box.setPointerCapture(id); } catch (x) { /* 忽略 */ } } if (e.cancelable) e.preventDefault(); go('down', e); });
     if (G.move) box.addEventListener('pointermove', e => { if (e.pointerId !== id) return; const l = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const q of l.length ? l : [e]) go('move', q); });
     for (const k of ['pointerup', 'pointercancel']) box.addEventListener(k, e => { if (e.pointerId !== id) return; id = null; go('up', e); });
   },
@@ -12107,7 +12107,7 @@ const PhoneUI = {
 // 成就的畫面：達成的時候跳出來的提示、清單、六段的送禮進度、早上有人送東西來。會掛到 UI 上。
 
 // 收下以後要讓它動一下：哪個計時器、幾秒
-const WAKE = { bigcat: ['catT', 3.4], plaque: ['plaqT', 3.3], train: ['trainT', 4], puppet: ['pupT', 4.6], nezha: ['nezT', 5], mural: ['murT', 4.7] };
+const WAKE$1 = { bigcat: ['catT', 3.4], plaque: ['plaqT', 3.3], train: ['trainT', 4], puppet: ['pupT', 4.6], nezha: ['nezT', 5], mural: ['murT', 4.7] };
 const fmt$3 = n => Math.round(n).toLocaleString('en-US');
 const AchUI = {
   bindAch() { const g = this.g; this.achQ = []; g.on('ach', (a, n) => { this.achQ.push([a, n]); }); },
@@ -12142,8 +12142,8 @@ const AchUI = {
   },
   actAch(a) {
     if (a !== 'gift-ok') return false; const g = this.g, q = this.gq; if (!q) return true; this.gq = null; this.closeModal(); const went = () => { const m = g.giftsDue()[0]; if (g.phase === 'morning') g.morningNext(); else if (g.phase === 'night') m ? this.giftShow(m) : g.nextDay(); }; if (!g.giftTake(q.id)) { went(); return true; }
-    this.audio.play(q.sfx); this.toast(q.done, 'good', null, 3600); this.w[WAKE[q.id][0]] = WAKE[q.id][1]; const day = g.day, ph = g.phase;
-    setTimeout(() => { if (g.day === day && g.phase === ph && this.el.modal.hidden) went(); }, WAKE[q.id][1] > 3.5 ? 4800 : 3700); return true;
+    this.audio.play(q.sfx); this.toast(q.done, 'good', null, 3600); this.w[WAKE$1[q.id][0]] = WAKE$1[q.id][1]; const day = g.day, ph = g.phase;
+    setTimeout(() => { if (g.day === day && g.phase === ph && this.el.modal.hidden) went(); }, WAKE$1[q.id][1] > 3.5 ? 4800 : 3700); return true;
   },
   // 最後一天打烊、看完帳：還沒送到的現在送。回傳 true 表示有人在門口
   giftNight() { const g = this.g, q = g.s.day > DAYS && !g.s.after && g.giftsDue()[0]; if (!q) return false; this.closeSheet(); this.giftShow(q); return true; },
@@ -12152,7 +12152,7 @@ const AchUI = {
     const g = this.g, w = this.w; if (g.gift('bigcat')) test(0.52, 0.85, 10.5, 0.62, () => { w.catT = 3; this.audio.play('coin'); this.hideCard(); this.toast(['招財貓揮得更用力了', '你摸了摸牠的肚子，被扭蛋的小朋友看到了', '「來客、來客。」你好像聽到牠在唸'][Math.floor(Math.random() * 3)], 'info', null, 2200); }, 1.15);
     if (g.gift('plaque')) test(13.98, 2.3, 0.2, 0.62, () => { w.plaqT = 2.2; this.audio.play('ding'); this.hideCard(); this.toast('里長伯的金匾，擦得亮晶晶', 'info', null, 2200); }, 1.1);
     if (g.gift('train') && w.trainAt) test(w.trainAt.x, w.trainAt.y, w.trainAt.z, 0.7, () => { w.trainT = 5; this.audio.play('toot'); this.hideCard(); }, 1.1);
-    const any = l => l[Math.floor(Math.random() * l.length)], hey = (k, s, l) => () => { w[WAKE[k][0]] = WAKE[k][1]; this.audio.play(s); this.hideCard(); this.toast(any(l), 'info', null, 2400); };
+    const any = l => l[Math.floor(Math.random() * l.length)], hey = (k, s, l) => () => { w[WAKE$1[k][0]] = WAKE$1[k][1]; this.audio.play(s); this.hideCard(); this.toast(any(l), 'info', null, 2400); };
     if (g.gift('puppet')) test(8, 1.32, 2.5, 0.5, hey('puppet', 'opera', ['「看招！」「慢著，菜要涼了！」', '少俠轉了一圈亮出寶劍，老怪嚇得一直抖', '老怪說今天先不打，菜的味道太香了']), 1.05);
     if (g.gift('nezha')) test(2.28, 0.95, 11.6, 0.56, hey('nezha', 'techno', ['三太子跳起來了！路過的人也跟著點頭', '動次動次，喇叭上的燈都在閃', '你忍不住也跟著抖了兩下']), 1.05);
     if (g.gift('mural')) test(10.3, 4.7, -0.4, 1.25, hey('mural', 'ding', ['看板上的你，笑得比本人還有自信', '數一數，店裡的人一個也沒有少', '旁邊那桶油漆，老師傅忘了帶走']), 1.05);
@@ -14914,6 +14914,71 @@ function homeSetup({ box, films, copy, codes, tap, done }) {
   return main => { btn.hidden = !main; };
 }
 
+/* ===== fingers.js ===== */
+// 手指和滑鼠：一指拖曳、兩指同時縮放和平移，沒有拖動就是點擊。
+// 圖示蓋在畫面上，手指常常一根落在圖示、一根落在地板，所以兩邊的觸控一起算。
+//
+// 記著的手指一定要跟真的手指對得上。瀏覽器不一定會說「手指放開了」（切到別的 App、跳出系統畫面、按著的東西不見了），漏掉一次，
+// 之後一根手指就一直被當成兩根：一滑就縮放、圖示點不到，重新整理才會好（玩家在脆上回報過）。所以：
+//   一、每次有手指按下來，都拿瀏覽器自己數的（touches）來對，多出來的就是假的，拿掉。
+//   二、擱著不動的不算數：手掌、另一隻手的拇指靠在螢幕邊上，照樣是一指拖曳。它真的動起來才算第二根。
+//   三、有些瀏覽器在手指碰螢幕的時候，會同時假裝有一支滑鼠跟著動。手指才剛動過，滑鼠和滾輪就不收。
+//   四、螢幕上還有別的手指的時候，手機瀏覽器不會送出點擊，所以自己補一下，圖示和按鈕才按得到。
+const SLOP = 8, REST = 400, WAKE = 24, FAST = ['hit', 'tug', 'dial'], far = (a, x, y) => Math.hypot(a.x - x, a.y - y);
+function fingers({ app, stage, world, at, pick, guard }) {
+  const P = new Map(), now = () => performance.now(), live = () => [...P.values()].filter(p => !p.rest), grab = (el, id) => { try { el.setPointerCapture(id); } catch (x) { /* 忽略 */ } };
+  let moved = 0, vx = 0, vy = 0, tMove = 0, tHand = -9999, pc = null, multi = false;
+  const centre = () => { const [p, q] = live(); return q ? { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, d: Math.max(24, far(p, q.x, q.y)) } : null; };
+  // 兩根以上在動就是縮放：全部交給畫面收，手指滑出圖示也不會斷
+  const count = () => { pc = centre(); if (pc) { multi = true; for (const [id, p] of P) if (!p.rest) grab(stage, id); } };
+  const clear = () => { if (!P.size) return; P.clear(); pc = null; vx = vy = 0; world.release(); };
+  const down = e => {
+    if (e.pointerType === 'mouse' && (e.button !== 0 || now() - tHand < 900)) return; const mk = e.target.closest('.mk, .toast'); if (!mk && !stage.contains(e.target)) return;
+    const t = now(), q = at(e); for (const p of P.values()) if (!p.rest && (e.isPrimary || t - p.t > REST)) { p.rest = true; p.still = { x: p.x, y: p.y }; }
+    if (!live().length) { moved = 0; multi = false; } P.set(e.pointerId, { x: q.x, y: q.y, from: q, still: q, t, seen: t, kind: e.pointerType, mk: !!mk }); if (!mk) grab(stage, e.pointerId); vx = vy = 0; count();
+  };
+  const move = e => {
+    const p = P.get(e.pointerId); if (!p) return; if (p.kind === 'mouse' && !e.buttons) return up(e);      // 滑鼠是在視窗外面放開的
+    const q = at(e), dx = q.x - p.x, dy = q.y - p.y, ox = p.x, oy = p.y, n = now(); p.x = q.x; p.y = q.y; p.seen = n;
+    if (p.rest) { if (far(p.still, q.x, q.y) < WAKE) return; p.rest = false; p.still = q; p.t = n; moved = 99; return count(); }
+    if (far(p.still, q.x, q.y) > SLOP) { p.still = q; p.t = n; } moved = Math.max(moved, far(p.from, q.x, q.y));
+    if (pc) { const c = centre(); world.gesture(pc.x, pc.y, c.x, c.y, c.d / pc.d); pc = c; return; }
+    if (moved <= SLOP) return; if (p.mk) { p.mk = false; grab(stage, e.pointerId); }
+    world.gesture(ox, oy, q.x, q.y); const dt = Math.max(4, n - tMove), k = Math.min(1, dt / 40); tMove = n; vx += (dx / dt * 1000 - vx) * k; vy += (dy / dt * 1000 - vy) * k;
+  };
+  const up = e => {
+    const p = P.get(e.pointerId); if (!p) return; P.delete(e.pointerId); if (p.rest) return; pc = centre(); if (multi || now() - tMove > 70) vx = vy = 0; if (!live().length) world.release();
+    if (e.type === 'pointerup' && moved <= SLOP && !multi && !p.mk) pick(p.x, p.y);
+  };
+  for (const k of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) addEventListener(k, e => { if (e.pointerType === 'touch') tHand = now(); }, { capture: true, passive: true });
+  app.addEventListener('pointerdown', down); app.addEventListener('pointermove', move); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, up);
+  // 瀏覽器數的比較少，多出來的就是假的：最久沒動靜的先拿掉
+  const real = e => {
+    const l = [...P].filter(([, p]) => p.kind === 'touch').sort((a, b) => a[1].seen - b[1].seen), n = l.length - e.touches.length; if (n <= 0) return;
+    for (const [id] of l.slice(0, n)) P.delete(id); pc = centre(); if (!pc && e.type === 'touchstart') { multi = false; moved = 0; }
+  };
+  for (const k of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) addEventListener(k, real, { capture: true, passive: true });
+  for (const k of ['blur', 'pagehide', 'orientationchange']) addEventListener(k, clear); document.addEventListener('visibilitychange', () => { if (document.hidden) clear(); });
+  // 補點擊：等一下下，瀏覽器自己有送就用它的。補過以後它又慢慢送來同一下，就不要了
+  const T = new Map(), due = new Set(); let fake = null;
+  app.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') T.set(e.pointerId, { x: e.clientX, y: e.clientY, t: now(), b: e.target.closest('button, .mk, .toast') }); }, true);
+  addEventListener('touchstart', e => { if (e.touches.length > 1) for (const k of T.values()) k.more = true; }, { passive: true });
+  addEventListener('pointercancel', e => T.delete(e.pointerId), true);
+  addEventListener('pointerup', e => {
+    const k = T.get(e.pointerId); T.delete(e.pointerId); if (!k || !k.more || !k.b || k.b.disabled || FAST.includes(k.b.dataset.act) || now() - k.t > 600 || far(k, e.clientX, e.clientY) > 12) return;
+    due.add(k); setTimeout(() => { if (!due.delete(k) || !k.b.isConnected || guard(k.b)) return; k.t = now(); fake = k; k.b.click(); }, 60);
+  }, true);
+  app.addEventListener('click', e => {
+    if (!e.isTrusted) return; for (const k of due) if (k.b.contains(e.target)) due.delete(k);
+    if (fake && now() - fake.t < 450 && far(fake, e.clientX, e.clientY) < 14) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+  return {
+    fresh: () => now() - tHand < 900, dragged: () => moved > SLOP, held: () => live().length > 0, holding: () => live().length > 0 && moved > SLOP, stop() { vx = vy = 0; },
+    // 放手以後鏡頭再滑一小段
+    coast(dt) { if (live().length || Math.hypot(vx, vy) <= 18) return; world.panBy(vx * dt, vy * dt); const k = Math.exp(-dt * 6.5); vx *= k; vy *= k; },
+  };
+}
+
 /* ===== main.js ===== */
 // 進入點：載入場景、接上模擬與介面、主迴圈、鏡頭操作、橫屏、開場動畫與標題畫面。
 
@@ -15014,35 +15079,15 @@ async function boot(hot) {
   // 手指剛碰到螢幕還不算數，iPhone 要等放開或點擊才准出聲。每一種都聽，開場動畫點那一下就把聲音打開，標題的開燈和鐵門才聽得到
   for (const t of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(t, () => audio.unlock(), { capture: true, passive: true });
 
-  // 鏡頭：一指拖曳、兩指同時縮放和平移、滾輪與觸控板縮放；沒有拖動就是點擊。
-  // 圖示蓋在畫面上，手指常常一根落在圖示、一根落在地板，所以兩邊的觸控一起算。
-  const stage = $('#stage'), P = new Map(), at = e => ROT ? { x: e.clientY, y: window.innerWidth - e.clientX } : { x: e.clientX, y: e.clientY };
-  let moved = 0, vx = 0, vy = 0, tMove = 0, pc = null, multi = false;
-  const centre = () => { const a = [...P.values()]; if (a.length < 2) return null; const [p, q] = a; return { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, d: Math.max(24, Math.hypot(p.x - q.x, p.y - q.y)) }; };
-  const grab = (el, id) => { try { el.setPointerCapture(id); } catch (x) { /* 忽略 */ } };
-  const down = e => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return; const mk = e.target.closest('.mk, .toast'); if (!mk && !stage.contains(e.target)) return;
-    if (!P.size) { moved = 0; multi = false; } const q = at(e); q.mk = !!mk; P.set(e.pointerId, q); if (!mk) grab(stage, e.pointerId); vx = vy = 0; pc = centre(); if (P.size > 1) { multi = true; for (const id of P.keys()) grab(stage, id); }
-  };
-  const move = e => {
-    const p = P.get(e.pointerId); if (!p) return; const q = at(e), dx = q.x - p.x, dy = q.y - p.y, ox = p.x, oy = p.y; p.x = q.x; p.y = q.y; moved += Math.abs(dx) + Math.abs(dy);
-    if (P.size === 1) {
-      if (moved <= 7) return; if (p.mk) { p.mk = false; grab(stage, e.pointerId); }
-      world.gesture(ox, oy, q.x, q.y); const now = performance.now(), dt = Math.max(4, now - tMove); tMove = now; const k = Math.min(1, dt / 40); vx += (dx / dt * 1000 - vx) * k; vy += (dy / dt * 1000 - vy) * k;
-    } else { const c = centre(); if (pc && c) world.gesture(pc.x, pc.y, c.x, c.y, c.d / pc.d); pc = c; }
-  };
-  const up = e => {
-    const p = P.get(e.pointerId); if (!p) return; P.delete(e.pointerId); pc = centre(); if (multi || performance.now() - tMove > 70) vx = vy = 0; if (!P.size) world.release();
-    if (e.type === 'pointerup' && moved <= 7 && !multi && !p.mk) ui.pick(p.x, p.y);
-  };
-  opts.dragged = () => moved > 7 || multi; opts.holding = () => P.size > 0 && (moved > 7 || multi);
-  app.addEventListener('pointerdown', down); app.addEventListener('pointermove', move); app.addEventListener('pointerup', up); app.addEventListener('pointercancel', up);
+  // 鏡頭：一指拖曳、兩指縮放、點擊都在 fingers.js；滾輪與觸控板在下面
+  const stage = $('#stage'), at = e => ROT ? { x: e.clientY, y: window.innerWidth - e.clientX } : { x: e.clientX, y: e.clientY }, hand = fingers({ app, stage, world, at, pick: (x, y) => ui.pick(x, y), guard: b => performance.now() - ui.popT < 350 && !!b.closest('#modal, #sheet') });
+  opts.dragged = hand.dragged; opts.holding = hand.holding;
   // 直拿、畫面轉九十度的時候，捲動也自己來：面板跟著手指走，放手以後慢慢停。滑過之後放開不算點擊
   let sc = null, coast = 0;
   const pane = el => { for (; el && el !== app; el = el.parentElement) { const s = getComputedStyle(el); if (/auto|scroll/.test(s.overflowY) && el.scrollHeight > el.clientHeight + 1) return { el, y: true }; if (/auto|scroll/.test(s.overflowX) && el.scrollWidth > el.clientWidth + 1) return { el, y: false }; } return null; };
-  app.addEventListener('pointerdown', e => { cancelAnimationFrame(coast); sc = null; if (!ROT || e.pointerType === 'mouse' || !e.isPrimary) return; const q = pane(e.target); if (!q) return; const a = at(e); sc = { ...q, id: e.pointerId, p: q.y ? a.y : a.x, s: q.y ? q.el.scrollTop : q.el.scrollLeft, v: 0, t: performance.now(), go: false, p0: q.y ? a.y : a.x }; });
+  app.addEventListener('pointerdown', e => { if (sc && sc.go && !e.isPrimary && performance.now() - sc.t < 400) return; cancelAnimationFrame(coast); sc = null; if (!ROT || e.pointerType === 'mouse') return; const q = pane(e.target); if (!q) return; const a = at(e); sc = { ...q, id: e.pointerId, p: q.y ? a.y : a.x, s: q.y ? q.el.scrollTop : q.el.scrollLeft, v: 0, t: performance.now(), go: false, p0: q.y ? a.y : a.x }; });
   app.addEventListener('pointermove', e => {
-    if (!sc || e.pointerId !== sc.id) return; const a = at(e), p = sc.y ? a.y : a.x, now = performance.now(), d = sc.p - p; if (!sc.go) { if (Math.abs(p - sc.p0) < 6) return; sc.go = true; sc.p = p; sc.t = now; grab(sc.el, sc.id); return; }
+    if (!sc || e.pointerId !== sc.id) return; const a = at(e), p = sc.y ? a.y : a.x, now = performance.now(), d = sc.p - p; if (!sc.go) { if (Math.abs(p - sc.p0) < 6) return; sc.go = true; sc.p = p; sc.t = now; try { sc.el.setPointerCapture(sc.id); } catch (x) { /* 忽略 */ } return; }
     const dt = Math.max(1, now - sc.t); sc.v = sc.v * 0.6 + d / dt * 0.4; sc.t = now; sc.p = p; if (sc.y) sc.el.scrollTop += d; else sc.el.scrollLeft += d;
   });
   const drop = e => {
@@ -15052,7 +15097,7 @@ async function boot(hot) {
   app.addEventListener('pointerup', drop); app.addEventListener('pointercancel', drop); app.addEventListener('touchmove', e => { if (ROT && e.cancelable) e.preventDefault(); }, { passive: false });
   app.addEventListener('click', e => { if (opts.slid && performance.now() - opts.slid < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
   // 滾輪一格大約放大 15%，觸控板照滑動的量走；都以游標的位置為中心
-  const wheel = e => { if (!e.target.closest('#stage, .mk')) return; e.preventDefault(); const d = Math.max(-240, Math.min(240, e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? 240 : 1))), q = at(e); vx = vy = 0; world.zoomTo(Math.exp(-d * (e.ctrlKey ? 0.009 : 0.0014)), q.x, q.y); };
+  const wheel = e => { if (!e.target.closest('#stage, .mk')) return; e.preventDefault(); if (hand.fresh()) return; const d = Math.max(-240, Math.min(240, e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? 240 : 1))), q = at(e); hand.stop(); world.zoomTo(Math.exp(-d * (e.ctrlKey ? 0.009 : 0.0014)), q.x, q.y); };
   app.addEventListener('wheel', wheel, { passive: false }); for (const n of ['gesturestart', 'gesturechange']) app.addEventListener(n, e => e.preventDefault());
   addEventListener('resize', layout); addEventListener('orientationchange', () => setTimeout(layout, 250));
   const keys = {}; addEventListener('keydown', e => { keys[e.key] = 1; if (e.key === 'Escape' && ui.mobOn) { ui.closeMob(); return; } if (e.key === ' ' && !e.target.closest('button') && ui.gz) { e.preventDefault(); if (!e.repeat) ui.act('hit'); return; } if (e.key === ' ' && ui.tugOn) { e.preventDefault(); if (!e.repeat) game.tug(); return; } if (game.phase !== 'service') return; if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); ui.act('pause'); } if (e.key === '+' || e.key === '=') world.zoomTo(1.18); if (e.key === '-') world.zoomTo(1 / 1.18); if (e.key === '2' || e.key === '1') { game.speed = +e.key; ui.updateCtl(); } }); addEventListener('keyup', e => { keys[e.key] = 0; });
@@ -15065,9 +15110,9 @@ async function boot(hot) {
     requestAnimationFrame(loop); if (!running || !lost.hidden) { last = now; return; }
     // 面板開著的時候畫面是背景，隔一格畫一次就好，省電
     if (!$('#sheet').hidden && (skip ^= 1)) return; const dt = Math.min(0.06, (now - last) / 1000); last = now;
-    if (!P.size && Math.hypot(vx, vy) > 18) { world.panBy(vx * dt, vy * dt); const k = Math.exp(-dt * 6.5); vx *= k; vy *= k; }
+    hand.coast(dt);
     const kx = (keys.ArrowLeft || keys.a ? 1 : 0) - (keys.ArrowRight || keys.d ? 1 : 0), ky = (keys.ArrowUp || keys.w ? 1 : 0) - (keys.ArrowDown || keys.s ? 1 : 0); if ((kx || ky) && ['service', 'patrol', 'cleanup'].includes(game.phase)) world.panBy(kx * dt * 620, ky * dt * 620);
-    audio.quiet = !film.on && ['closing', 'cleanup', 'patrol', 'night'].includes(game.phase); frame(dt); world.watch(dt, P.size > 0); try { amb.tick(dt, !film.on && !MUTE[game.phase] && !ui.ck, !$('#sheet').hidden || !$('#modal').hidden); } catch (e) { if (!amb.bad) console.warn('環境聲', amb.bad = e); } world.render(); ui.frame(dt);
+    audio.quiet = !film.on && ['closing', 'cleanup', 'patrol', 'night'].includes(game.phase); frame(dt); world.watch(dt, hand.held()); try { amb.tick(dt, !film.on && !MUTE[game.phase] && !ui.ck, !$('#sheet').hidden || !$('#modal').hidden); } catch (e) { if (!amb.bad) console.warn('環境聲', amb.bad = e); } world.render(); ui.frame(dt);
     if (now - lastTick > 250) { lastTick = now; ui.tick(); }
   };
   game.prepTitle(); showTitle(); world.sync(game, 0.016); people.update(0.016, 0, null); for (let i = 0; i < 3; i++) world.render();
