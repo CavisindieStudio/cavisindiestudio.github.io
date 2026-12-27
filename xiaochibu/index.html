@@ -15513,12 +15513,11 @@ const BEAT$1 = {
   run: { K: 'X.....x.X.x.....', S: '....X..o.o..X..o', H: 'x.o.x.o.x.o.x...', O: '..............x.' },
   fast: { K: 'X...x..xX...x..x', S: '..X...X...X...X.', H: '.oxo.oxo.oxo.oxo', O: 'x...x...x...x...' },
   thin: { K: 'X.....x.x.......', S: '....o.......o...', H: 'x.o.x.o.x.o.x.o.' },
-  four: { K: 'X...x...x...x...', S: '', H: 'x.x.x.x.x.x.x.x.' },
   toms: { K: 'X.......x.......', U: 'X..x..x.X..x..x.', T: '..x.x...x.x..xxo' },
 };
 // 滿福進行曲的前三句：0 是拉長、-1 是停
 const A1 = [76, 79, 81, 79, 76, -1, 79, -1], A2$1 = [81, 0, 79, 76, 74, 0, 72, -1], A3 = [74, 76, 79, 81, 79, 0, 76, -1];
-const AM = [69, 72, 76, 72], FF = [69, 72, 77, 72], GG = [71, 74, 79, 74], CC = [72, 76, 79, 76], EE = [71, 76, 80, 76];
+const AM = [69, 72, 76, 72], FF = [69, 72, 81, 72], GG = [71, 74, 79, 74], CC = [72, 76, 79, 76], EE = [71, 76, 80, 76];
 
 class Score {
   constructor(a) { this.a = a; this.c = a.ctx; this.q = this.g = this.kit = null; this.out = a.ctx.createGain(); this.out.gain.value = LEVEL; this.out.connect(a.mg); this.load(); }
@@ -15570,7 +15569,7 @@ function part(q) {
   (q.r || []).forEach(([p, d, ns, v = 1]) => put(p, (s, t, e) => s.brass(ns, t, v * lv(p), d * e - 0.02)));
   (q.m || []).forEach(([p0, a, v = 1]) => a.forEach((n, j) => { if (n <= 0) return; let d = 1; while (a[j + d] === 0) d++; const p = p0 + j, ch = CHORD[root(p)]; let u = n - 3; while (!ch.includes(u % 12)) u--; put(p, (s, t, e) => s.brass([n, u, n - 12], t, v * lv(p), d * e * 0.92)); }));
   // 快弦：[第幾個十六分音符, 幾下, [輪流的音], 多大聲]
-  (q.v || []).forEach(([i0, k, ns, v = 1]) => { for (let j = 0; j < k; j++) put((i0 + j) / 2, (s, t) => s.tone('v', ns[j % ns.length], t, v * (j % 4 ? 0.72 : 1) * lv((i0 + j) / 2), 0.2)); });
+  (q.v || []).forEach(([i0, k, ns, v = 1]) => { for (let j = 0; j < k; j++) { const n = ns[j % ns.length], d = j < k - 1 && Math.abs(ns[(j + 1) % ns.length] - n) > 2 ? 0.2 : 0.07; put((i0 + j) / 2, (s, t) => s.tone('v', n, t, v * (j % 4 ? 0.72 : 1) * lv((i0 + j) / 2), d)); } });      // 一階一階爬的、最後一下都收短，才不會跟下一個音糊在一起
   // 尼龍弦、撥弦、單簧管：[第幾個, 音（一排就是刷下去）, 多長, 多大聲]
   for (const f of ['n', 'p', 'c']) (q[f + 'n'] || []).forEach(([p, n, d = 9, v = 1]) => put(p, (s, t, e) => [n].flat().forEach((m, j, l) => s.tone(f, m, t + j * 0.013, v / Math.sqrt(l.length), d * e, { r: 0.12 })))); (q.x || []).forEach(([p, f]) => put(p, f));
   q.l = l.sort((a, b) => a[0] - b[0]); return q;
@@ -15603,11 +15602,11 @@ const CUE = {
   // 颳大風：從頭就是最滿的
   gale: { s: 3.6, n: 20, d: 'run fast', f: 'SSTTUU', c: [0, 8, 16], B: [0], g: 'A a a a C a D a | A a a a C a D a | F f G g', r: [[0, 2, [57, 64, 69]], [4, 1, [60, 67, 72]], [6, 1.6, [62, 69, 74]], [8, 2, [57, 64, 69]], [12, 1, [60, 67, 72]], [14, 1.6, [64, 69, 76]], [16, 1.7, [60, 65, 69, 77]], [18, 1.8, [62, 67, 71, 79]]], v: [[0, 32, AM], [32, 4, FF], [36, 4, GG]] },
   // 機車一台一台倒：底下一直跑，倒一台補一下重的
-  domino: { s: 2.6, n: 15, k: 0.95, d: 'four', f: 'SSSS', c: [0], g: 'A a a a a a a a | c c c c d d d', v: [[0, 16, AM], [16, 8, CC], [24, 6, [69, 74, 77, 74]]] },
+  domino: { s: 2.6, n: 15, k: 0.95, d: 'run', f: 'SSSS', c: [0], g: 'A a a a a a a a | c c c c d d d', v: [[0, 16, AM], [16, 8, CC], [24, 6, [69, 74, 77, 74]]] },
   // 招牌飛過來
   signs: { s: 2.37, n: 14, d: 'fast', f: 'STSTUU', c: [0, 8], g: 'F f f F f f F f | G g g G g g', r: [[0, 1.4, [60, 65, 69, 77]], [8, 1.4, [62, 67, 71, 79]], [11, 2.6, [62, 67, 74, 79]]], v: [[0, 16, FF], [16, 12, GG]] },
-  // 電錶冒火花：越來越急，急到停電
-  meter: { s: 1.43, n: 9, up: [0.7, 1.05], f: 'SSSSSSSSSSSSSSSSSS', c: [0], g: 'e e e e e e e e e', r: [[0, 8.8, [52, 59, 64, 68, 71]]], v: [[0, 4, [64, 68, 71, 76]], [4, 4, [68, 71, 76, 80]], [8, 4, [71, 76, 80, 83]], [12, 6, [76, 80, 83, 80]]] },
+  // 電錶冒火花：和弦一階一階往上衝，衝到停電
+  meter: { s: 1.43, n: 9, up: [0.85, 1.1], d: 'fast', f: 'SSSSSSSS', c: [0], g: 'A a C c D d E e e', r: [[0, 1.6, [57, 64, 69]], [2, 1.6, [60, 67, 72]], [4, 1.6, [62, 69, 74]], [6, 2.9, [64, 68, 71, 76]]], v: [[0, 4, AM], [4, 4, CC], [8, 4, [69, 74, 77, 74]], [12, 6, EE]] },
   // 停電：像唱盤被拔了插頭，整團往下掉
   dead: { s: 0.87, n: 2, once: 1, x: [[0, (s, t) => { s.play('K', 0, t, 1); for (const [k, u, v] of [['g41', -1, 1], ['g46', -6, 1], ['r67', 1, 0.9], ['r57', 2, 0.9], ['b39', -11, 1]]) s.play(k, u, t, v, 9, { stop: 0.62 }); }]] },
   // 門快撐不住、水灌進來：中鼓一路敲，樂器一樣一樣加進來
