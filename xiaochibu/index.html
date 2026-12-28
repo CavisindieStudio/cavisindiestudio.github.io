@@ -447,9 +447,13 @@ h3.sec + .hint { margin-bottom: 7px; }
 @container (max-width: 635px) and (min-height: 300px) { #title .in { gap: 6px; } #title .byln { display: block; margin-top: -5px; } #title .foot:not(.byln) span:first-child { display: none; } #title .foot:not(.byln) { margin-left: -1em; } }
 @container (max-height: 262px) { #title .foot:not(.byln) span:first-child { display: none; } #title .foot:not(.byln) { margin-left: -1em; } }
 #save-note span { display: inline-block; }
+/* 放映室有六部片的時候（遇過颱風），矮的畫面一欄放不下：排成兩欄，片名在上、小字在下。寬度跟原本的清單一樣，才不會壓到門口的春聯 */
+@container (max-height: 540px) { #title #reel .six { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } #title #reel .six .btn { flex-wrap: wrap; justify-content: flex-start; align-content: center; gap: 1px 5px; min-height: 45px; padding: 3px 9px; line-height: 1.3; text-align: left; } #title #reel .six small { flex: 0 0 100%; margin: 0; line-height: 1.3; } #title #reel .six .lksay { flex-wrap: nowrap; white-space: normal; } #title #reel .six .lksay i { display: none; } #title #reel .six .lksay small { flex: 1 1 0; margin: 0; word-break: keep-all; } }
+@container (max-width: 700px) and (max-height: 540px) { #title #reel .six .btn { padding: 3px 7px; font-size: var(--t2); } #title #reel .six i { width: 12px; height: 12px; } }
 /* ---------- 很矮的畫面：手機橫拿，網站自己的列又佔掉一截 ---------- */
 @container (max-height: 299px) {
   #title { padding: 0 calc(var(--sr) + 20px) 0 calc(var(--sl) + 24px); background: linear-gradient(90deg, rgba(12, 10, 9, .88) 0%, rgba(12, 10, 9, .78) 26%, rgba(12, 10, 9, 0) 38%, rgba(12, 10, 9, 0) 62%, rgba(12, 10, 9, .62) 74%, rgba(12, 10, 9, .8) 100%); } #title .in { width: 100%; display: grid; grid-template-columns: minmax(0, 218px) minmax(0, 1fr) minmax(0, 206px); gap: 7px 0; align-items: start; align-content: center; } #title .in > .menu { grid-column: 3; grid-row: 1 / span 5; align-self: center; width: 100%; gap: 8px; } #title .in > #reel { justify-self: end; width: auto; min-width: 100%; } #title .in > .logo, #title .in > .sub, #title .in > #save-note, #title .in > .foot { grid-column: 1; justify-self: start; } #title .sub { margin-top: 3px; } #title .foot { line-height: 1.5; } #title .byln { display: block; margin-top: -3px; } #title .logo .big { --s: clamp(44px, min(8.4cqw, 21cqh), 62px); } #title #saves .sl { max-height: 176px; } }
+@container (max-height: 299px) { #title .in > #reel:has(.six) { width: 216px; } #title #reel .six .btn { padding: 3px 7px; font-size: var(--t2); background: rgba(24, 19, 17, .74); } #title #reel .six i { width: 12px; height: 12px; } }      /* 右邊那一欄窄，六部片的清單多佔一點，底色深一點，壓到門柱也看得清楚 */
 @container (max-width: 700px) and (max-height: 299px) { #title .in { grid-template-columns: minmax(0, 196px) minmax(0, 1fr) minmax(0, 186px); } #title .sub { letter-spacing: 2px; padding-left: 10px; } }
 @container (max-height: 330px) {
   .panel aside { gap: 5px; padding-bottom: 9px; } .panel aside .cdh:not(:last-child) { display: none; } .panel aside .cdn { margin-top: 0; } .panel aside::before { flex-basis: 13px; -webkit-mask: linear-gradient(#000, #000) top / 100% 6px no-repeat, radial-gradient(circle at 8px 0, #000 6.500px, transparent 7.500px) 0 6px / 16px 7px repeat-x; mask: linear-gradient(#000, #000) top / 100% 6px no-repeat, radial-gradient(circle at 8px 0, #000 6.500px, transparent 7.500px) 0 6px / 16px 7px repeat-x; }
@@ -7133,9 +7137,11 @@ const Cleanup = {
 const FEST_MONEY = 270000, FEST_INSP = 3;
 const good$1 = r => r === 'pass' || r === 'top';
 
-// 動畫放映室：這份存檔看過哪幾段。結局是哪一種記在 flags.film；以前的存檔沒有記，兩種都當作看過。flags.films 是前幾局看過、帶過來的
+// 動畫放映室：這份存檔看過哪幾段。結局是哪一種記在 flags.film；以前的存檔沒有記，兩種都當作看過。flags.films 是前幾局看過、帶過來的。
+// 颱風看 s.ty.d0（颱風第一天是第幾天）：第一段在那天晚上，第二段在隔天，看完日期都會往後一天
 function filmsOf(s) {
-  const f = s.flags || {}, out = Array.isArray(f.films) ? [...f.films] : []; if (f.endSeen || s.after || (!s.sup && s.day > DAYS)) out.push(...(f.film ? [f.film] : ['good', 'bad'])); if (s.bust && s.bust.seen) out.push('bad'); if (s.fest && s.fest.st === 3) out.push('award'); return out;
+  const f = s.flags || {}, out = Array.isArray(f.films) ? [...f.films] : []; if (f.endSeen || s.after || (!s.sup && s.day > DAYS)) out.push(...(f.film ? [f.film] : ['good', 'bad'])); if (s.bust && s.bust.seen) out.push('bad'); if (s.fest && s.fest.st === 3) out.push('award');
+  const n = s.ty ? s.day - s.ty.d0 : 0; if (n > 0) out.push('ty1'); if (n > 1) out.push('ty2'); return out;
 }
 
 const After = {
@@ -17431,7 +17437,7 @@ const AND = /Android/i.test(UA), IOS = /iPhone|iPad|iPod/.test(UA) || (navigator
 const BARE = IOS && !IN_APP && !/(Version|CriOS|FxiOS|EdgiOS|OPT)\/.*Safari/.test(UA);        // 不是正常的瀏覽器：別的 App 裡面，或是主畫面的圖示
 const INSIDE = IN_APP || BARE || /; wv\)/.test(UA), STAND = navigator.standalone === true || ['standalone', 'fullscreen', 'minimal-ui'].some(k => has(`(display-mode: ${k})`));
 const PUB = window.top === window && !!document.querySelector('link[rel="apple-touch-icon"]'), CAN = PUB && !STAND && (IOS || AND);        // 圖示的那一行只有公開版才有（build/public.mjs）
-const FILM = ['good', 'bad', 'award'], plain = () => location.pathname + location.search;
+const FILM = ['good', 'bad', 'award', 'ty1', 'ty2'], plain = () => location.pathname + location.search;
 
 // 安卓：給瀏覽器看的說明書。iPhone 不能放，放了圖示就只認說明書裡的網址，進度帶不過去
 let ask = null, told = () => {};
@@ -17447,7 +17453,7 @@ const loose = async t => new TextDecoder().decode(await flow(Uint8Array.from(ato
 
 // 一打開先看網址後面有沒有帶進度。收不收都先把網址弄乾淨
 async function land(box) {
-  const m = /^#(home|open)=([\w-]+)(?:~([a-z.]*))?$/.exec(location.hash); box.icon = PUB && STAND && IOS; if (m) { try { history.replaceState(null, '', plain()); } catch (e) { /* 忽略 */ } }
+  const m = /^#(home|open)=([\w-]+)(?:~([\w.]*))?$/.exec(location.hash); box.icon = PUB && STAND && IOS; if (m) { try { history.replaceState(null, '', plain()); } catch (e) { /* 忽略 */ } }
   if (!m || box.list().length || !(m[1] === 'home' ? STAND || BARE : !STAND)) return;
   let e = null; try { e = box.receive(await loose(m[2])); } catch (x) { /* 沒有帶完整 */ }
   if (e && m[3]) try { const u = new Set(JSON.parse(localStorage.getItem('manfu-films') || '[]')); for (const k of m[3].split('.')) if (FILM.includes(k)) u.add(k); localStorage.setItem('manfu-films', JSON.stringify([...u])); } catch (x) { /* 忽略 */ }
@@ -17588,11 +17594,12 @@ async function boot(hot) {
   const signSoon = () => { const at = (ms, f) => sign.push(setTimeout(f, ms)); at(500, () => { audio.play('neon'); if (calm) return signOn(); title.classList.remove('off'); title.classList.add('lit'); }); if (!calm) for (const [ms, v] of [[500, 0.45], [560, 1], [700, 0.3], [770, 0.9], [920, 0.25]]) at(ms, () => { world.dim = v; }); at(1060, () => { signOn(); audio.play('open'); audio.hush = true; at(1900, () => { audio.hush = false; }); }); };
   let running = false, homeBtn = () => {};
   const reel = $('#reel'), saves = $('#saves'), menu = title.querySelector('.menu'), pane2 = n => { menu.hidden = n !== 0; reel.hidden = n !== 1; saves.hidden = n !== 2; homeBtn(n === 0); }, reelOn = on => { if (on) reelList(); pane2(on ? 1 : 0); };
-  // 動畫放映室：看過的才打得開，跟著存檔走。還沒看過的照樣寫片名，只是上鎖；點一下會說要怎麼打開
+  // 動畫放映室：看過的才打得開，跟著存檔走。還沒看過的照樣寫片名，只是上鎖；點一下會說要怎麼打開。
+  // 颱風的兩段是驚喜：還沒遇過颱風的人連片名都不列出來；看過第一段以後，第二段才上鎖等他
   const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="currentColor"/></svg>';
-  const FILMS = [['open', '開場', '媽媽出國去'], ['good', 'Normal Ending', '我可以退休了', '顧滿十五天，等媽媽回來'], ['bad', 'Bad Ending', '臭小子不要跑', '打烊的時候，付不出薪水'], ['award', 'Good Ending', '在地美食好所在', '繼續營業，拿下友誼賽']];
+  const FILMS = [['open', '開場', '媽媽出國去'], ['good', 'Normal Ending', '我可以退休了', '顧滿十五天，等媽媽回來'], ['bad', 'Bad Ending', '臭小子不要跑', '打烊的時候，付不出薪水'], ['award', 'Good Ending', '在地美食好所在', '繼續營業，拿下友誼賽'], ['ty1', '颱風前夕', '明天停班停課', '遇到颱風，就看得到'], ['ty2', '颱風過境', '是個大工程啊', '等颱風過去，就看得到']];
   const filmsSeen = () => { const u = new Set(['open']); try { for (const k of JSON.parse(localStorage.getItem('manfu-films') || '[]')) u.add(k); } catch (e) { /* 忽略 */ } for (const e of box.list()) for (const k of filmsOf(JSON.parse(e.s))) u.add(k); try { localStorage.setItem('manfu-films', JSON.stringify([...u])); } catch (e) { /* 忽略 */ } return u; };
-  const reelList = () => { const u = filmsSeen(); reel.querySelector('.fms').innerHTML = FILMS.map(([k, a, b, how]) => u.has(k) ? `<button type="button" class="btn" data-film="${k}">${a}<small>${b}</small></button>` : `<button type="button" class="btn lk" data-lock="${how}" aria-label="${a}　${b}，還沒解鎖：${how}"><i>${LOCK}</i>${a}<small>${b}</small></button>`).join(''); };
+  const reelList = () => { const u = filmsSeen(), met = u.has('ty1') || u.has('ty2'), l = FILMS.filter(([k]) => met || k !== 'ty1' && k !== 'ty2'), el = reel.querySelector('.fms'); el.classList.toggle('six', l.length > 4); el.innerHTML = l.map(([k, a, b, how]) => u.has(k) ? `<button type="button" class="btn" data-film="${k}">${a}<small>${b}</small></button>` : `<button type="button" class="btn lk" data-lock="${how}" aria-label="${a}　${b}，還沒解鎖：${how}"><i>${LOCK}</i>${a}<small>${b}</small></button>`).join(''); };
   // 標題的選單：最近的一局放「接著顧」，其他局收在「其他存檔」。雲端的存檔晚一點才找到也會自己出現
   let hotJson = hot && hot.v === 2 && hot.day ? JSON.stringify(hot) : null; if (hotJson) { box.adopt(hotJson); hotJson = null; } box.moved = id => { game.s.run = id; };
   const when = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; }, others = () => { const a = box.latest(); return box.list().filter(e => e !== a); };
