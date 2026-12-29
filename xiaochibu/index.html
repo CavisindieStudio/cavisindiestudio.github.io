@@ -275,7 +275,7 @@ ul.plain { list-style: none; margin: 0; padding: 0; } ul.plain li { padding: 2px
 .fzs { border-bottom: 0; border-top: 1px dashed var(--line); margin-top: 9px; padding: 9px 0 0; } .fzs .btn.off { opacity: .5; }
 /* 午休：左邊耐心寬一點，右邊福利和訂位 */
 .cols.brk { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); } .ln.pw { display: grid; grid-template-columns: 3.3em minmax(28px, 1fr) auto; gap: 8px; } .pw b { white-space: nowrap; } .pw .bar { width: 100% !important; }
-.cmini { display: inline-flex; gap: var(--cg); } .cmini button { position: relative; width: var(--cb); flex: 0 0 auto; min-height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid var(--edge); background: rgba(255, 240, 214, .1); color: var(--tx); padding: 0; } .cmini svg { width: 23px; height: 23px; display: block; transform: translate(-6px, -1px); } .cmini b { position: absolute; right: 3px; bottom: 2px; font-size: var(--t0); line-height: 1; color: #9DEBC8; text-shadow: 0 1px 2px #17110D; } .cmini button:disabled { opacity: .36; }
+.cmini { display: inline-flex; gap: var(--cg); } .cmini button { width: var(--cb); flex: 0 0 auto; min-height: 36px; display: flex; flex-direction: column; gap: 1px; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid var(--edge); background: rgba(255, 240, 214, .1); color: var(--tx); padding: 0; } .cmini svg { width: 20px; height: 20px; display: block; } .cmini b { font-size: var(--t0); line-height: 1; color: #9DEBC8; text-shadow: 0 1px 2px #17110D; } .cmini button:disabled { opacity: .36; }
 .ckey { display: flex; flex-wrap: wrap; align-items: center; margin: 7px 0 0; font-size: var(--t1); } .ckey i { width: 17px; height: 17px; margin-right: 3px; } .ckey svg { width: 100%; height: 100%; display: block; }
 .hcn, .hcr { align-items: center; gap: 4px; } .hcn { display: inline-flex; margin-left: 8px; color: #A9DCCB; font-size: var(--t2); vertical-align: middle; } .hcr { display: flex; margin-top: 4px; color: var(--mute); } .hcr.on { color: #BDEBDC; font-weight: 700; } .hcn i, .hcr i { width: 19px; height: 19px; flex: none; } .hcn svg, .hcr svg, .btn.ask svg { width: 100%; height: 100%; display: block; } .btn.ask { display: flex; align-items: center; justify-content: center; gap: 7px; border-color: #7FC4AE; color: #D3F3E8; } .btn.ask i { width: 22px; height: 22px; flex: none; }
 @container (max-height: 330px) { #cine .sns { padding-right: 84px; } .sns .ph { padding: 9px 11px; } .sns .hd .pt { width: 32px; height: 32px; } .sns .tx { padding: 3px 0 4px; min-height: 0; } .sns .rx { padding: 3px 0; } .sns ul { margin-top: 5px; gap: 4px; } .sns li { padding: 2px 9px 3px; } }
@@ -364,7 +364,7 @@ em.up { color: var(--green-t); } em.lo { color: var(--red-t); }
 @container (min-width: 1100px) and (min-height: 620px) { #info .sr b i { width: 18px; height: 18px; } #info .mbi i { width: 27px; height: 27px; } }
 @media (prefers-reduced-motion: reduce) { .mob { animation: none; } }
 /* 手機上的名單：打氣的三顆按鈕小一點，才不會擠出框 */
-@container (max-height: 460px) { .cmini { --cb: 38px; --cg: 2px; } .crews { --cb: 42px; --cg: 2px; } .cmini svg { width: 21px; height: 21px; transform: translate(-3px, -3px); } }
+@container (max-height: 460px) { .cmini { --cb: 38px; --cg: 2px; } .crews { --cb: 42px; --cg: 2px; } }
 @container (max-width: 720px) { .crews { --cb: 38px; } .crews .crew { grid-template-columns: 32px 4.8em minmax(34px, 1fr) calc(3 * var(--cb) + 2 * var(--cg)) 4.2em; gap: 0 7px; } .crews .crew .mw { display: none; } .tos [data-v=raise] small { display: none; } .trk { height: 50px; } .evc.talk { gap: 5px 12px; padding-top: 8px; padding-bottom: 8px; } .tos button { min-height: 35px; } }
 /* 面談：iPhone 橫拿只剩 325～372 高，七個選項要一次看完，不能壓在底列後面 */
 @container (min-width: 641px) and (min-height: 331px) and (max-height: 373px) { .evc.talk { gap: 6px 12px; padding-top: 9px; padding-bottom: 9px; } .trk { height: 54px; } .trk .me, .trk .you { bottom: 3px; } .trk .me .pt { width: 36px; height: 36px; } .trk .you .pt { width: 40px; height: 40px; } .sgn { bottom: 7px; } .tos { gap: 4px; } .tos button { min-height: 36px; padding-top: 1px; padding-bottom: 1px; } .tos i { width: 26px; height: 26px; } .evc.talk .tf { padding-top: 2px; padding-bottom: 8px; bottom: -9px; margin-bottom: -9px; } }
@@ -637,11 +637,13 @@ h3.sec + .hint { margin-bottom: 7px; }
 .palc .choices .btn > i { width: 30px; height: 30px; flex: none; } .palc .choices .btn > i svg { display: block; width: 100%; height: 100%; overflow: visible; } .cvr.palc { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.25fr); } .palc .pno { grid-column: 1 / -1; justify-content: center; min-height: 32px; padding: 3px 9px; }
 @container (max-width: 640px) { .palc h2 { font-size: var(--t4); line-height: 1.3; } .cvr.palc { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.35fr); } .palc .choices .btn > i { width: 25px; height: 25px; } .cvr.palc .choices .btn { padding: 5px 8px; gap: 7px; } }
 @container (max-width: 520px) { .cvr.palc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } .cvr.palc .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); } .palc .choices .btn > i { display: none; } }
-/* 只有一顆按鈕的卡片（ui.js 的 dlg 會加上 one）：按鈕照字的長度，其他的寬度都留給字 */
-.evc.one:not(.apc) { grid-template-columns: auto minmax(0, 1fr) fit-content(34%); gap: 8px 18px; } .evc.one > .choices .btn { min-width: 112px; text-align: center; }
+/* 只有一顆按鈕的卡片（ui.js 的 dlg 會加上 one）：整張照字的多寡縮放，字少就小小一張，字多才撐到最寬；按鈕照字的長度 */
+.evc.one:not(.apc) { grid-template-columns: auto minmax(0, 1fr) fit-content(min(34cqw, 290px)); gap: 8px 18px; } .evc.one:not(.tyq, .apc:has(.rsm)) { width: fit-content; max-width: min(100%, 880px); } .evc.one > .choices .btn { min-width: 112px; text-align: center; }
 @container (min-width: 641px) { .evc.apc.one:has(.rsm) { grid-template-columns: 218px minmax(0, 1fr) fit-content(32%); } .evc.apc.one:not(:has(.rsm)) { grid-template-columns: auto minmax(0, 1fr) fit-content(36%); } }
 @container (max-width: 640px) { .evc.one:not(.apc) { gap: 6px 13px; } }
-@container (max-width: 520px) { .evc.one:not(.apc) { grid-template-columns: minmax(0, 1fr) fit-content(42%); } }
+@container (max-width: 520px) { .evc.one:not(.apc) { grid-template-columns: minmax(0, 1fr) fit-content(40cqw); } }
+/* 卡片開著的時候，旁邊露出來的東西先不能按；休息室下面那一條先收起來 */
+#app.cdon :is(#sheet .panel, #tcard, #bar > *) { pointer-events: none; } #app.cdon #bkb { visibility: hidden; }
 /* 叫貨單：阿土伯蔬果和小胖鳥雜貨都有叫（ui.js 的 orderSent 會加上 ordw）就左右一家一半，直的螢幕上下排；最矮的螢幕把貨車收小一點，按鈕才露得出來 */
 .orow { display: grid; gap: 14px; width: 100%; } .orow section { display: grid; gap: 9px; justify-items: center; align-content: start; min-width: 0; }
 .evc.ordc.ordw { width: min(100%, 720px); gap: 9px; padding: 14px 18px; } .ordw .way { height: 44px; } .ordw .way i { width: 52px; height: 52px; margin-left: -26px; } .ordw h2 { font-size: var(--t5); } .ordw section + section .way i { animation-delay: .5s; }
@@ -698,6 +700,21 @@ small .nb { display: inline-block; }
 @container (max-width: 839px) { .drk { gap: 0 14px; } .drk li { gap: 5px; } .drk li small { font-size: var(--t0); } }
 @container (max-width: 720px) { .fzl.fzx { grid-template-columns: repeat(3, minmax(0, 1fr)); } .drk { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; } }
 @container (max-width: 520px) { .fzl, .fzl.fzx { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; } .drk { grid-template-columns: minmax(0, 1fr); } }
+/* 研發頁：「開始製作料理」一直留在看得到的地方。有線索的時候多了一兩排，線索寫成一行；矮的手機把那盤菜縮小放左邊 */
+@container (max-height: 460px) {
+  .dv .dvp .btn { position: sticky; bottom: -6px; } .clr { padding-bottom: 5px; } .clr button { min-height: 36px; } .cln { margin-bottom: 5px; }
+  .cln .slt i { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 2px 2px 3px; white-space: nowrap; letter-spacing: -.02em; } .cln .slt u { display: inline; }
+  .clr ~ .dv .dvp { justify-content: flex-start; } .clr ~ .dv .dvp .btn { margin-top: auto; padding-left: 4px; padding-right: 4px; }
+}
+@container (max-width: 800px) and (max-height: 460px) { .cln small { display: none; } }
+@container (min-width: 641px) and (max-height: 460px) { .clr ~ .dv .dvp .btn small { font-size: var(--t0); white-space: nowrap; } }
+@container (min-width: 641px) and (max-height: 380px) {
+  .clr ~ .dv .dvp { display: grid; grid-template: auto auto 1fr / 78px minmax(0, 1fr); gap: 3px 8px; } .clr ~ .dv .dvp:has(.hint) { grid-template-rows: auto auto auto 1fr; } .clr ~ .dv .dvp > * { grid-column: 1 / -1; } .clr ~ .dv .dvp > .plate { grid-column: 1; width: 78px; } .clr ~ .dv .plate img { width: 78px; height: 55px; } .clr ~ .dv .dvp > h3 { grid-column: 2; text-align: left; } .clr ~ .dv .dvp > .cm { justify-self: start; } .clr ~ .dv .dvp > .btn { align-self: end; margin-top: 0; }
+}
+@container (max-height: 340px) { .dv .dvp { justify-content: flex-start; } .dv .dvp .btn { margin-top: auto; } }
+@container (max-width: 640px) and (max-height: 460px) { .clr ~ .dv .dvp:has(.hint) .cm { display: none; } }
+@container (max-height: 331px) { .clr ~ .dv .dvp:has(.hint) .cm { display: none; } }
+@container (min-width: 641px) and (max-width: 720px) and (max-height: 460px) { .clr ~ .dv .dvp .btn small { letter-spacing: -.05em; } }
 
 </style>
 <style>
@@ -1499,6 +1516,9 @@ const KITCHEN_ROLES = ['noodle', 'wok', 'prep'];
 const SKILL_LABEL = { wok: '手藝', noodle: '手藝', prep: '手藝', server: '親切' };
 // 主要能力：內場看手藝，外場看親切。另一樣大家都是體力：走路收桌的速度、耐心掉得快不快
 const abilKey = d => KITCHEN_ROLES.includes(d.role) ? 'skill' : 'charm', abilOf = d => d[abilKey(d)] || 3;
+// 講到員工的時候，女生寫「她」。有標 f 的照標的，沒標的看髮型；ta 把一整句裡的「他」換成對的字（其他、他們不動）
+const isF = k => k.f ?? ['pony', 'bun', 'long', 'perm', 'bob', 'flow'].includes(k.hair), heOf = d => d && d.look && isF(d.look) ? '她' : '他';
+const ta = (t, d) => heOf(d) === '她' ? t.replace(/其他|他們|他/g, m => m === '他' ? '她' : m) : t;
 // 哪一道菜歸誰做：盛飯切滷味是下手，湯麵青菜是煮麵的，其他都要下鍋炒
 const POST_OF = { lu: 'prep', ji: 'prep', luwei: 'prep', yang: 'noodle', ma: 'noodle', gong: 'noodle', dan: 'noodle', qing: 'noodle' };
 
@@ -2554,14 +2574,14 @@ const LEAVES = [
   { id: 'belly', kind: 'sick', why: '腸胃炎', ask: '店長……我肚子不行了。今天真的沒辦法。', detail: '「從半夜三點跑到現在。你真的要聽細節嗎？」', call: '沒有接。五分鐘後才回電，後面有沖水的聲音。', mate: '「我們昨天一起吃巷口的鹽酥雞，我今天也怪怪的。」', post: '凌晨四點發了一則：「誰來救救我的肚子」。' },
   { id: 'grandma', kind: 'family', who: ['fen','hao','an','ping','tou','hui','ya','hong','wei'], why: '家裡有急事', ask: '店長，我阿嬤早上跌倒了，我人在醫院。今天可能趕不過去。', detail: '「在等照 X 光。我爸在南部，最快也要中午才到。」', call: '後面有廣播在叫號，聲音壓得很低。', mate: '「他阿嬤我看過，上個月才開完刀，走路還要人扶。」', post: '沒有更新。頭像還是跟阿嬤的合照。' },
   { id: 'back', kind: 'sick', why: '閃到腰', ask: '店長，我腰閃到了。現在躺在床上，翻身都沒辦法。', detail: '「前幾天搬米就怪怪的，今天早上刷牙，彎下去就起不來了。」', call: '講每一句話都先倒抽一口氣。', mate: '「昨天他蹲下去撿一顆蒜頭，撿了三分鐘。」', post: '轉貼了一篇〈五個動作救你的腰〉。' },
-  { id: 'scooter', kind: 'sick', why: '騎車摔倒', ask: '店長，我來的路上摔車了。人沒事，膝蓋破一大塊。', detail: '傳來一張照片：褲子破了一個洞，裡面紅紅的。你把照片關掉。', call: '旁邊有人在問：「先生，要不要叫救護車？」', mate: '「我剛剛經過路口，他的車還倒在路邊。」', post: '沒有更新。有人留言問他還好嗎。' },
+  { id: 'scooter', kind: 'sick', why: '騎車摔倒', ask: '店長，我來的路上摔車了。人沒事，膝蓋破一大塊。', detail: '傳來一張照片：褲子破了一個洞，裡面紅紅的。你把照片關掉。', call: '旁邊有人在問：「你還好嗎？要不要叫救護車？」', mate: '「我剛剛經過路口，他的車還倒在路邊。」', post: '沒有更新。有人留言問他還好嗎。' },
   { id: 'cat', kind: 'family', why: '貓不吃東西', ask: '店長，我的貓兩天沒吃東西了，我要帶牠去看醫生。', detail: '「牠十六歲了。我國小就養牠到現在。」', call: '聲音很小，後面有很虛弱的喵一聲。', mate: '「他昨天一直在看手機，眼睛紅紅的。我以為他失戀。」', post: '一張老貓睡在紙箱裡的照片，沒有配字。' },
   { id: 'f_sea', kind: 'fake', why: '發燒', ask: '店長，我發燒了。全身沒力，今天想請假。', detail: '「幾度喔？呃，很高。四十五度吧。」', call: '聲音很有精神，後面嘩啦嘩啦的，像是海浪。', mate: '「他昨天問我防曬乳哪一牌比較好用。」', post: '十分鐘前的限時動態：一片沙灘，配字「充電」。' },
   { id: 'f_concert', kind: 'fake', who: ['fen','ping','tou','ya','an'], why: '頭很痛', ask: '店長，我頭好痛，今天可能沒辦法上班……', detail: '「早上痛，下午應該會好。啊不是，晚上也會痛。」', call: '後面好多人在合唱，他說是電視。', mate: '「今天不是有他喜歡的團要開唱嗎？」', post: '一張螢光棒的照片，你看到兩秒，就刪掉了。' },
   { id: 'f_granny', kind: 'fake', who: ['fen','hao','an','ping','tou'], why: '阿嬤住院', ask: '店長，我阿嬤住院了，我要去照顧她。', detail: '「哪一個阿嬤？就……那個阿嬤啊。」', call: '是一位老太太接的：「他喔？還在睡覺啦！」', mate: '「他阿嬤？昨天才來吃滷肉飯，吃兩碗。」', post: '剛剛連續按了五張好笑圖片的讚。' },
   { id: 'f_game', kind: 'fake', who: ['hao','an','tou','zhong','fen'], why: '拉肚子', ask: '店長，我拉肚子，現在離不開廁所。', detail: '「真的啦，我現在就在廁所。」（很密的鍵盤聲）', call: '「等一下等一下，右邊右邊——喔！店長好。」', mate: '「他昨天說遊戲今天改版，要打到天亮。」', post: '沒有更新。不過遊戲帳號顯示：上線中，九小時。' },
   { id: 'f_ball', kind: 'fake', who: ['hao','tou'], why: '家裡漏水', ask: '店長，我家漏水，要在家等師傅，今天請一天。', detail: '「師傅沒說幾點會到。水……水現在沒有在漏。」', call: '有球鞋磨地板的聲音，還有人在喊防守。', mate: '「今天他們不是有比賽嗎？他上禮拜就在講了。」', post: '隊友標記他：「先發五人，集合！」' },
-  { id: 'f_fish', kind: 'fake', who: ['cai','kun','lun','guo','zhong','xue'], why: '身體不舒服', ask: '店長，今天身體不舒服，休息一天。', detail: '「不舒服就是不舒服，問那麼多。」', call: '壓著聲音：「噓……魚要上鉤了……咳，我是說，我在躺。」', mate: '「他昨天把釣竿擦得比鍋子還亮。」', post: '他沒有在用那個。他太太說，天沒亮人就出門了。' },
+  { id: 'f_fish', kind: 'fake', who: ['cai','kun','lun','guo','zhong','xue'], why: '身體不舒服', ask: '店長，今天身體不舒服，休息一天。', detail: '「不舒服就是不舒服，問那麼多。」', call: '壓著聲音：「噓……魚要上鉤了……咳，我是說，我在躺。」', mate: '「他昨天把釣竿擦得比鍋子還亮。」', post: '他沒有在用那個。他家裡的人說，天沒亮人就出門了。' },
 ];
 const LEAVE_ASKS = [
   { id: 'detail', name: '多問兩句', icon: 'talk' }, { id: 'call', name: '打電話過去', icon: 'phone' }, { id: 'mate', name: '問問同事', icon: 'chat' }, { id: 'post', name: '看他的動態', icon: 'mobile' },
@@ -2584,7 +2604,7 @@ const IDEAS = [
   { id: 'umbrella', name: '門口傘桶和踏墊', cost: 500, who: 'any', at: [4.4, 11.0], say: '下雨天地板溼答答的，我昨天差點滑倒。門口放個傘桶跟踏墊好不好？', eff: '店裡不容易髒，雨天的客人也願意進來' },
   { id: 'lights', name: '騎樓掛燈串', cost: 1800, who: 'any', at: [10.6, 11.1], say: '晚上從路口看過來，我們店黑黑的，人家以為沒開。掛一排燈串，遠遠就看到。', eff: '晚餐的客人變多' },
   { id: 'fan', name: '多裝一台立扇', cost: 1100, who: 'server', at: [7.02, 1.7], say: '冷氣是有，中間那幾桌就是吹不太到。買台立扇，把風送過去啦。', eff: '內用的客人更舒服' },
-  { id: 'board', name: '今日推薦黑板', cost: 400, who: 'any', at: [7.52, 11.6], say: '新菜沒有人知道啊。在門口擺一塊黑板，寫「今日推薦」，我字很漂亮。', eff: '新料理和單價高的菜更多人點' },
+  { id: 'board', name: '今日推薦黑板', cost: 400, who: 'any', at: [7.52, 11.6], say: '新菜沒有人知道啊。在門口擺一塊黑板，寫『今日推薦』，我字很漂亮。', eff: '新料理和單價高的菜更多人點' },
   { id: 'shelf', name: '廚房多一層備料架', cost: 1300, who: 'cook', at: [9.95, 0.6], say: '料都塞在下面，彎腰拿一次就老一歲。牆上釘一層架子，伸手就有。', eff: '廚房出菜更快' },
   { id: 'plants', name: '門口種幾盆花', cost: 500, who: 'any', at: [10.4, 11.4], say: '門口只有機車，光禿禿的。種幾盆花，路過的人心情好就會走進來。', eff: '口碑和街坊人情慢慢變好' },
   { id: 'camera', name: '裝一台監視器', cost: 1500, who: 'any', at: [0.5, 9.95], say: '隔壁雜貨店說晚上有怪聲音。裝一台監視器，就算沒插電也嚇得到人。', eff: '小偷比較不敢來，來了也跑不掉' },
@@ -2592,7 +2612,7 @@ const IDEAS = [
   { id: 'slide', name: '桌腳裝滑墊', cost: 300, who: 'server', at: [6.2, 6.4], say: '每次要併桌都要兩個人抬，還會刮到地板。桌腳貼滑墊，一推就過去了。', eff: '併桌快一倍，圓桌一滿，店員馬上就去問客人' },
   { id: 'cushion', name: '凳子加花布坐墊', cost: 900, who: 'any', at: [5.8, 3.3], say: '鐵凳子冬天冰、夏天黏。我阿嬤會車縫，一張一個花布坐墊，坐得舒服才會多點菜。', eff: '內用的客人坐得更舒服' },
   { id: 'tiles', name: '走道鋪花磚', cost: 2200, who: 'any', at: [9.5, 10.2], say: '門口那幾塊花磚好多人在拍。乾脆把整條走道都鋪上去，拖起來也比較不會卡油。', eff: '地板比較不容易髒，口碑每天多一點點' },
-  { id: 'neon', name: '窗戶掛霓虹燈', cost: 1900, who: 'any', at: [0.6, 1.9], say: '我爸以前做招牌的，倉庫還有一組「好吃」的霓虹燈管。掛在窗戶上，晚上一亮就很有氣氛。', eff: '晚餐的客人變多' },
+  { id: 'neon', name: '窗戶掛霓虹燈', cost: 1900, who: 'any', at: [0.6, 1.9], say: '我爸以前做招牌的，倉庫還有一組『好吃』的霓虹燈管。掛在窗戶上，晚上一亮就很有氣氛。', eff: '晚餐的客人變多' },
   { id: 'jukebox', name: '搬一台點唱機', cost: 2000, who: 'any', at: [0.7, 1.8], say: '二手店有一台老點唱機，老闆說還會唱。擺在窗戶下面，客人等菜也不無聊。', eff: '客人心情好一點，比較願意等。點一下點唱機可以換歌' },
   { id: 'honor', name: '老電影海報牆', cost: 500, who: 'any', at: [14.0, 0.6], say: '我阿公以前在戲院畫看板，家裡還有一疊老電影海報。貼在長椅上面，等位子的客人就有東西看。', eff: '客人等位子比較有耐心，長輩看了特別開心' },
   { id: 'postcards', name: '老闆娘的明信片牆', cost: 300, who: 'any', at: [14.0, 0.6], say: '老闆娘每天都傳照片回來。洗出來用夾子掛在牆上，老客人一定會問她玩到哪裡了。', eff: '媽媽每到一個地方就多一張，熟客看了很開心' },
@@ -2907,7 +2927,7 @@ const Night = {
   spotFix(sp, how, acc = 0) {
     const s = this.s, pt = this.rt.pat, g = sp.g, id = sp.id; let r = how, text;
     if (how === 'tool') { const p = acc >= 0.8 || this.chance(clamp$w(acc * 1.05, 0.05, 0.98)); if (p) { delete s.gear[id]; r = 'fixed'; text = `你把${g.name}弄好了。媽媽的工具箱，第一次派上用場。`; } else { s.gear[id] = 'bad'; r = 'fail'; text = `轉錯邊了……${g.name}現在看起來更可憐。還是請師傅吧。`; sp.worse = true; } }
-    else if (how === 'call') { const c = this.fixCost(sp); s.money -= c; this.day.misc -= c; delete s.gear[id]; r = 'fixed'; text = `水電行的阿義騎車過來，十分鐘弄好，收了你 ${c.toLocaleString()} 元。`; }
+    else if (how === 'call') { const c = this.fixCost(sp); s.money -= c; this.day.misc -= c; this.outlay(c); delete s.gear[id]; r = 'fixed'; text = `水電行的阿義騎車過來，十分鐘弄好，收了你 ${c.toLocaleString()} 元。`; }
     else if (how === 'tape') { s.gear[id] = 'tape'; text = `膠帶繞了三圈。應該……撐得過明天吧。`; } else { s.gear[id] = 'bad'; text = `你關了燈，假裝沒有看到。`; }
     if (r === 'fail' && !sp.again) { sp.again = true; this.sfx('bad'); return { r, text }; }
     sp.st = r === 'fixed' ? 'fixed' : r === 'tape' ? 'tape' : 'bad'; pt.seen++; pt.log.push({ id, r: sp.st }); if (r === 'fixed') this.day.fixN = (this.day.fixN || 0) + 1; this.sfx(r === 'fixed' ? 'good' : 'tap'); return { r, text };
@@ -3431,8 +3451,8 @@ const MORE$1 = [
     text: c => `一股黑煙從廚房飄出來。\n\n${c.name}盯著鍋子：「我只是轉頭拿個蔥……」\n\n${c.tn} 桌的${c.food}，現在是一塊炭。`,
     late: (g, c) => { g.rt.burn = 14; g.kitchenStop(5); g.fx({ satAll: -5, hyg: -4 }); return '煙越來越濃，全店都在咳嗽。廚房停下來開門通風，花了好一段時間。'; },
     choices: [
-      { label: '整鍋倒掉，重新做一份', hint: '多用一份料', run: (g, c) => { g.rt.burn = 2; g.useStock(c.it.dish.use); c.tk.rushed = true; g.fx({ mood: [c.cook.def.id, 4], hyg: 1 }); return `「沒關係，重來。」\n\n${c.name}點點頭，把鍋子刷乾淨，重新起鍋。這次他沒有轉頭。`; } },
-      { label: '先送滷味過去賠不是', hint: '順便重做，客人會多等一下', run: (g, c) => { g.rt.burn = 2; g.useStock(c.it.dish.use); g.useStock({ tofu: 1, egg: 1 }); c.party.wait = Math.max(0, c.party.wait - c.party.waitMax * 0.4); if (c.party.table) c.party.table.dishes.push({ dish: g.dishOf('luwei'), spot: c.party.table.dishes.length % c.party.table.spots.length, n: c.party.table.dishes.length, eaten: false }); g.fx({ sat: [c.party, 9], gw: 1 }); return `你親自跟${c.tn} 桌說：「師傅太想給您吃好一點，火開太大了。」\n\n客人笑出來：「好啦，焦的留著給你自己吃。」`; } },
+      { label: '整鍋倒掉，重新做一份', hint: '多用一份料', run: (g, c) => { g.rt.burn = 2; g.useStock(c.it.dish.use); c.tk.rushed = true; g.fx({ mood: [c.cook.def.id, 4], hyg: 1 }); return `「沒關係，重來。」\n\n${c.name}點點頭，把鍋子刷乾淨，重新起鍋。這次${heOf(c.cook.def)}沒有轉頭。`; } },
+      { label: '先送滷味過去賠不是', hint: '順便重做，客人會多等一下', run: (g, c) => { g.rt.burn = 2; g.useStock(c.it.dish.use); g.useStock({ tofu: 1, egg: 1 }); c.party.wait = Math.max(0, c.party.wait - c.party.waitMax * 0.4); if (c.party.table) c.party.table.dishes.push({ dish: g.dishOf('luwei'), spot: c.party.table.dishes.length % c.party.table.spots.length, n: c.party.table.dishes.length, eaten: false }); g.fx({ sat: [c.party, 9], gw: 1 }); return `你親自跟 ${c.tn} 桌說：「師傅太想給您吃好一點，火開太大了。」\n\n客人笑出來：「好啦，焦的留著給你自己吃。」`; } },
       { label: '把焦的刮掉，照樣端出去', run: (g, c) => { g.rt.burn = 3; c.it.bad = true; c.it.cook = c.it.dish.time * 0.8; if (g.chance(0.45)) { g.fx({ sat: [c.party, -4] }); return '客人吃了一口，歪著頭想了想：「有炭燒味耶。」算你走運。'; } g.fx({ sat: [c.party, -18], rep: -5 }); return '客人把筷子放下來，夾起一塊黑黑的東西，放在盤子邊邊。又夾了一塊。排成一排。'; } },
     ],
   },
@@ -3943,7 +3963,7 @@ const EVENTS = [
     late: (g, c) => { g.fx({ money: c.bill, gw: -2 }); g.flag('lizhang', 'full'); return '里長伯等不到你，自己把錢壓在計算機下面走了，臉色不太好看。'; },
     choices: [
       { label: '「里長伯辛苦了，這頓我請！」', run: (g, c) => { g.fx({ gw: 6 }); g.flag('lizhang', 'free'); return '里長伯笑得眼睛都瞇起來：「有前途！有前途！」他走出去的時候，順手拿了櫃檯兩顆糖。'; } },
-      { label: '「媽有交代，算您八折。」', run: (g, c) => { g.fx({ money: Math.round(c.bill * 0.8), gw: 3 }); g.flag('lizhang', 'eighty'); return '里長伯愣了一下，哈哈大笑：「阿滿教得好！」他掏出一百塊，零錢說不用找了。'; } },
+      { label: '「媽有交代，算您八折。」', run: (g, c) => { g.fx({ money: Math.round(c.bill * 0.8), gw: 3 }); g.flag('lizhang', 'eighty'); return '里長伯愣了一下，哈哈大笑：「阿滿教得好！」他掏出一百塊，又從口袋摸出八塊零錢，剛剛好。'; } },
       { label: '「不好意思，小本生意照算喔。」', run: (g, c) => { g.fx({ money: c.bill, gw: -5, rep: -3 }); g.flag('lizhang', 'full'); return '里長伯的笑容僵在臉上。他一張一張數了錢放在櫃檯：「年輕人，很會算。」'; } },
     ],
   },
@@ -4097,7 +4117,7 @@ const EVENTS = [
     text: c => `一隻蟑螂大搖大擺地爬過 ${c.tn} 桌的桌腳，停在地板正中央，動了動觸鬚。\n\n客人還沒看到。暫時。`,
     late: (g, c) => { g.fx({ satAll: -7, rep: -5 }); return '「啊啊啊有蟑螂——！」尖叫聲從大廳傳來。好幾桌的客人同時把腳縮了起來。'; },
     choices: [
-      { label: '朝外場使個眼色', hint: '看他的體力', run: (g, c) => {
+      { label: '朝外場使個眼色', hint: '看外場的體力', run: (g, c) => {
         const st = g.send(null, [{ ...c.table.serve[1], t: 0.8, anim: 'wipe', at: c.table }]), n = nm(st) || '師傅';
         if (st && g.chance(0.3 + st.def.stam * 0.1)) return `啪。${n}用鞋底把牠帶走，全程面帶微笑。沒有人發現。今天打烊真的要好好刷地板了。`;
         g.fx({ sat: [c.party, -16], rep: -3 }); return `啪。很大一聲。整桌客人低頭，看到${n}鞋子旁邊的東西。「……老闆，結帳。」`;
@@ -4182,7 +4202,7 @@ const EVENTS = [
     choices: [
       { label: '「真的很抱歉，這桌先送一盤小菜。」', run: (g, c) => { g.useStock({ tofu: 1, egg: 1 }); g.fx({ sat: [c.party, 12] }); return '客人的臉色鬆了一點：「我不是要貪你那盤小菜啦……不過這個海帶不錯。」'; } },
       { label: c => `叫${c.name}過去道歉`, run: (g, c) => { const n = c.table.serve[0]; g.send(c.st, [{ x: n.x, z: n.z, t: 1.4, anim: 'reach', at: c.table, say: '對不起，讓您久等了！' }]); g.fx({ sat: [c.party, 9], mood: [c.st.def.id, -7] }); return `${c.name}乖乖走過去鞠了個躬，回來的時候小聲說：「店長，我下次會看一下再滑……」`; } },
-      { label: '「他早上六點就來了，讓他喘一下嘛。」', run: (g, c) => { g.fx({ sat: [c.party, -9], mood: ['all', 5] }); return '客人哼了一聲。但你聽到廚房跟外場同時傳來一聲小小的「耶」。'; } },
+      { label: c => ta('「他早上六點就來了，讓他喘一下嘛。」', c.st.def), run: (g, c) => { g.fx({ sat: [c.party, -9], mood: ['all', 5] }); return '客人哼了一聲。但你聽到廚房跟外場同時傳來一聲小小的「耶」。'; } },
     ],
   },
   {
@@ -4191,8 +4211,8 @@ const EVENTS = [
     text: c => `一位客人從${WC_NAME$1[c.k]}快步走出來，經過櫃檯的時候小聲說：\n\n「老闆……那個……水一直往上，沒有往下。」\n\n說完就走了，頭也不回。`,
     late: (g, c) => { g.wcDown(c.k, 18); g.fx({ wc: -20, hyg: -5, satAll: -3 }); return '水漫過了門檻。幾桌客人不約而同地把腳抬了起來。'; },
     choices: [
-      { label: '叫人拿吸盤進去拚了', hint: '免錢，但是他會記得這一天', run: (g, c) => { const x = P$1.wcFix[c.k].x, st = g.send(null, [{ x: x + 0.02, z: 1.16, t: 5, anim: 'scrub', rot: Math.PI + 0.2 }]); if (!st) { g.wcDown(c.k, 15); return '沒有人有空。每個人都突然變得非常忙。你先在門上貼了一張「請稍候」。'; }
-        if (g.chance(0.7)) { g.wcDown(c.k, 6); g.fx({ mood: [st.def.id, -9], wc: 18 }); return `五分鐘後${nm(st)}走出來，像打完一場仗。「通了。」他說。「不要問我那是什麼。」`; }
+      { label: '叫人拿吸盤進去拚了', hint: '免錢，但是去通的人會記得這一天', run: (g, c) => { const x = P$1.wcFix[c.k].x, st = g.send(null, [{ x: x + 0.02, z: 1.16, t: 5, anim: 'scrub', rot: Math.PI + 0.2 }]); if (!st) { g.wcDown(c.k, 15); return '沒有人有空。每個人都突然變得非常忙。你先在門上貼了一張「請稍候」。'; }
+        if (g.chance(0.7)) { g.wcDown(c.k, 6); g.fx({ mood: [st.def.id, -9], wc: 18 }); return `五分鐘後${nm(st)}走出來，像打完一場仗。「通了。」${heOf(st.def)}說。「不要問我那是什麼。」`; }
         g.wcDown(c.k, 11); g.fx({ mood: [st.def.id, -11], money: -1800 }); return `${nm(st)}奮戰了一陣子，情況變得更糟。最後還是叫了水電行，1,800 元。`; } },
       { label: '打電話叫水電行（1,800 元）', run: (g, c) => { g.wcDown(c.k, 9); g.visit('gasman', 'wcMid', 6); g.fx({ money: -1800, wc: 12 }); return '師傅十分鐘就到，從水管裡拉出一整包濕紙巾。「叫客人不要丟這個啦。」他把那包放在你面前的櫃檯上。你請他拿走。'; } },
       { label: '貼一張「故障，請忍耐」', hint: '這一餐少一間可以用，會排隊', run: (g, c) => { g.wcDown(c.k, 999); g.fx({ satAll: -1 }); return '你用奇異筆寫得很工整。其他間的門口，很快就排起隊來。'; } },
@@ -4204,7 +4224,7 @@ const EVENTS = [
     text: c => `洗手間傳來「砰」一聲，接著是很大的水聲。\n\n${PEE$1(c.k) ? '小便斗上面的水管整根彈開，水柱直接射到對面的牆。' : `${WC_NAME$1[c.k]}的水箱接頭鬆了，水像噴泉一樣往上衝。`}\n\n排隊的客人一起往後退了三步，有一位正在拿手機錄影。`,
     late: (g, c) => { g.fx({ wc: -25, hyg: -7, satAll: -4, rep: -3 }); return '沒有人去處理。水從洗手間一路流到最裡面那桌底下，有位客人把拖鞋放在水上，看它漂走。'; },
     choices: [
-      { label: '叫人衝進去關水閥！', hint: '不會再噴，但是這一餐不能用', run: (g, c) => { const x = P$1.wcFix[c.k].x, st = g.send(null, [{ x: x + 0.1, z: P$1.wcFix[c.k].o, t: 1.8, anim: 'scrub', rot: Math.PI, say: 'wcValve', done: () => { const f = g.rt.wc.fx[c.k]; f.spray = 0; f.why = 'clog'; } }]); if (!st) { g.wcDown(c.k, 999, 9); return '大家手上都端著菜。你隔著半間店大喊「誰去關水啊！」，喊到第三次才有人放下盤子。'; } g.fx({ mood: [st.def.id, -7], wc: -4 }); return `${nm(st)}頂著水柱衝進去，三十秒後水聲停了。他走出來的時候，頭髮、圍裙、鞋子，沒有一個地方是乾的。`; } },
+      { label: '叫人衝進去關水閥！', hint: '不會再噴，但是這一餐不能用', run: (g, c) => { const x = P$1.wcFix[c.k].x, st = g.send(null, [{ x: x + 0.1, z: P$1.wcFix[c.k].o, t: 1.8, anim: 'scrub', rot: Math.PI, say: 'wcValve', done: () => { const f = g.rt.wc.fx[c.k]; f.spray = 0; f.why = 'clog'; } }]); if (!st) { g.wcDown(c.k, 999, 9); return '大家手上都端著菜。你隔著半間店大喊「誰去關水啊！」，喊到第三次才有人放下盤子。'; } g.fx({ mood: [st.def.id, -7], wc: -4 }); return `${nm(st)}頂著水柱衝進去，三十秒後水聲停了。${heOf(st.def)}走出來的時候，頭髮、圍裙、鞋子，沒有一個地方是乾的。`; } },
       { label: '叫水電行，馬上來（1,900 元）', run: (g, c) => { g.wcDown(c.k, 10, 5); g.visit('gasman', 'wcMid', 6); g.fx({ money: -1900, wc: 6 }); return '師傅騎著機車衝過來，連安全帽都沒脫就鑽進去。「這個墊片至少二十年了啦，比你還老。」'; } },
       { label: '「我自己接！」拿媽媽的工具箱', hint: '小遊戲：把水管轉到接通', mini: 'pipe', run: (g, c) => { if ((c.acc ?? 0.6) >= 0.5) { g.wcDown(c.k, 1.5); g.fx({ satAll: 3, wc: -2, gw: 1 }); return '你頂著水柱，一節一節轉回去。水聲停下來的時候，排隊的客人一起拍手。\n\n你從頭到腳都在滴水，但是省了一千九。'; } g.wcDown(c.k, 14, 6); g.fx({ money: -1900, wc: -6 }); return '你把它轉得更開了。水柱改變方向，正中鏡子裡的你。\n\n最後還是叫了水電行，1,900 元。師傅說：「有勇氣，但是沒有必要。」'; } },
       { label: '拿水桶接一接，先撐著', hint: '不花錢，但是會一直噴', run: (g, c) => { g.fx({ satAll: -2, wc: -6 }); return '你把清潔間的水桶全部搬出來。滿了，倒掉，又滿了。有客人好心幫你倒，他說他小時候家裡也這樣。'; } },
@@ -4804,12 +4824,12 @@ const Walkin = {
   offStart(ev) { return (this.off = { ev, c: ev.ctx.c, will: 100, used: {}, turns: 2, state: 'open', line: this.pick(['「那個……我是不是哪裡不夠好？」', '「你的表情，好像有話要說。」', '「需要我再補充什麼嗎？」']) }); },
   offAct(k) {
     const q = this.off; if (!q || q.state !== 'open' || q.used[k]) return q; const c = q.c, soft = c.soft || 'refer', stub = c.stub || 'blunt'; q.used[k] = 1; q.turns--; this.fxLog = []; if (k === 'meal') this.useStock({ rice: 1, pork: 1 }); if (k === 'refer') this.mgrBusy(1.5);
-    q.line = (c.no || GENERIC)[k]; const hit = k === soft || c.minor && k !== 'blunt'; q.will = hit || k === 'blunt' ? 0 : Math.max(20, q.will - (k === stub ? 5 : 45 + Math.round(this.rand() * 20))); q.last = k === 'blunt' ? 'cold' : hit ? 'hit' : k === stub ? 'worse' : 'some';
+    q.line = c.no ? c.no[k] : ta(GENERIC[k], c); const hit = k === soft || c.minor && k !== 'blunt'; q.will = hit || k === 'blunt' ? 0 : Math.max(20, q.will - (k === stub ? 5 : 45 + Math.round(this.rand() * 20))); q.last = k === 'blunt' ? 'cold' : hit ? 'hit' : k === stub ? 'worse' : 'some';
     if (k === 'blunt') { q.state = 'cold'; this.fx({ gw: -2.5, why: '應徵的人', rep: stub === 'blunt' ? -5 : -3 }); this.nope(c.id); } else if (hit) { q.state = 'bye'; this.fx({ gw: 3, why: '應徵的人', rep: 3 }); this.nope(c.id); } else if (q.turns <= 0 || q.will <= 20 && k !== stub) { if (q.will <= 45) { q.state = 'bye'; this.fx({ gw: 1 }); this.nope(c.id); } else { q.state = 'stay'; this.walkinKeep(c); } }
     q.fx = this.fxLog; this.fxLog = null; const p = q.ev.ctx.v && q.ev.ctx.v.p; if (p) { p.anim = q.state === 'bye' ? 'bow' : q.state === 'cold' ? 'slump' : q.last === 'worse' ? 'cheer' : 'cv'; p.face = { hit: 'soft', cold: 'sad', worse: 'joy', some: 'worry' }[q.last]; }
     this.sfx(q.state === 'cold' ? 'bad' : hit ? 'good' : 'tap'); return q;
   },
-  offText(q) { return { bye: q.last === 'hit' ? '他沒有不開心，反而像是被你點醒了。' : '他想了想，決定再看看別的地方。', cold: '櫃檯前面空了下來，你突然覺得有點對不起他。', stay: '勸不動。他把履歷用力壓在櫃檯上：「我明天再來問！」（履歷放進應徵名單了）', open: '' }[q.state]; },
+  offText(q) { return ta({ bye: q.last === 'hit' ? '他沒有不開心，反而像是被你點醒了。' : '他想了想，決定再看看別的地方。', cold: '櫃檯前面空了下來，你突然覺得有點對不起他。', stay: '勸不動。他把履歷用力壓在櫃檯上：「我明天再來問！」（履歷放進應徵名單了）', open: '' }[q.state], q.c); },
   // 人真的走掉，或是上工了
   walkinEnd(ev, note) { const v = ev.ctx.v, c = ev.ctx.c; this.off = null; this.finishEvent(ev); this.day.log.push(`${c.name}來投履歷：${note}`); if (v && v.p && !v.hired) { v.p.tool = null; v.p.anim = 'idle'; v.p.face = null; } },
   minorHire(ev) { this.fxLog = []; this.fx({ gw: -3, why: '應徵的人', rep: -5 }); this.nope('kai'); const fx = this.fxLog; this.fxLog = null; this.sfx('bad'); return { text: '他開心地把圍裙綁了三個結。\n\n半小時後，一位太太衝進店裡：「我兒子才十四歲半！他說來你們這裡『參觀』！」\n\n你把圍裙收回來，賠了三次不是，還包了兩個滷肉飯讓他們帶走。', fx }; },
@@ -4821,11 +4841,11 @@ EVENTS.push({
   can: (g, pl) => { const c = pl && pl.who ? g.s.staff.some(x => x.id === pl.who) ? null : g.candidate(pl.who) : g.walkinPick(); return c ? { c, vlook: c.look, face: c.look } : null; },
   start: (g, c) => { g.s.seen['ap_' + c.c.id] = 1; },
   text: c => `${c.c.name}（${c.c.age} 歲）拿著履歷站在櫃檯前面，想應徵${ROLE[c.c.role]}。\n\n${c.c.say}`,
-  late: (g, c) => { g.walkinKeep(c.c); g.fx({ why: '應徵的人', rep: -3 }); return `${c.c.name}等了很久，沒有人理他。他把履歷輕輕壓在招財貓下面，自己走了。`; },
+  late: (g, c) => { g.walkinKeep(c.c); g.fx({ why: '應徵的人', rep: -3 }); return ta(`${c.c.name}等了很久，沒有人理他。他把履歷輕輕壓在招財貓下面，自己走了。`, c.c); },
   choices: [
-    { label: '請他坐下來談', run: (g, c) => { if (c.c.minor) return g.minorHire({ ctx: c }).text; const v = c.v, t = g.startTalk(c.c.id, v); if (!t) { g.walkinKeep(c.c); return '人手已經滿了，先把履歷留下來。'; } for (const k of ['work', 'life', 'why', 'shop', 'drink', 'meal', 'raise']) if (t.turns > 0) g.talkAct(k); g.talkDeal(); const ok = t.state === 'yes'; if (!ok) g.walkinKeep(c.c); g.endTalk(); return ok ? `${c.c.name}當場把圍裙綁好了。` : '沒有談成，明天還可以再約。'; } },
+    { label: c => ta('請他坐下來談', c.c), run: (g, c) => { if (c.c.minor) return g.minorHire({ ctx: c }).text; const v = c.v, t = g.startTalk(c.c.id, v); if (!t) { g.walkinKeep(c.c); return '人手已經滿了，先把履歷留下來。'; } for (const k of ['work', 'life', 'why', 'shop', 'drink', 'meal', 'raise']) if (t.turns > 0) g.talkAct(k); g.talkDeal(); const ok = t.state === 'yes'; if (!ok) g.walkinKeep(c.c); g.endTalk(); return ok ? `${c.c.name}當場把圍裙綁好了。` : '沒有談成，明天還可以再約。'; } },
     { label: '履歷先留著，晚點聯絡', run: (g, c) => { g.walkinKeep(c.c); return '你把履歷收進抽屜。明天早上可以再決定。'; } },
-    { label: '勸他打消念頭', run: (g, c) => { const q = g.offStart({ ctx: c }); while (q.state === 'open') g.offAct(g.pick(WAYS.filter(w => !q.used[w.id])).id); g.off = null; return q.line; } },
+    { label: c => ta('勸他打消念頭', c.c), run: (g, c) => { const q = g.offStart({ ctx: c }); while (q.state === 'open') g.offAct(g.pick(WAYS.filter(w => !q.used[w.id])).id); g.off = null; return q.line; } },
   ],
 });
 
@@ -4890,9 +4910,6 @@ const PI$g = Math.PI;
 // 開店前的事：排班、面談、開發新料理、請假、員工建議。方法會掛到 Game 上（見 sim.js 最後）。純邏輯，不碰畫面。
 
 const clamp$u = (v, a, b) => Math.max(a, Math.min(b, v)), isCook$4 = r => KITCHEN_ROLES.includes(r), r10 = v => Math.round(v / 10) * 10;
-const isF = k => k.f ?? ['pony', 'bun', 'long', 'perm', 'bob'].includes(k.hair);
-// 文案裡的「他」換成對的字
-const ta = (t, def) => isF(def.look) ? t.replace(/其他|他們|他/g, m => m === '他' ? '她' : m) : t;
 const ALL$1 = () => [...STARTERS, ...CANDIDATES, ...WALKIN, HONG, XI];
 
 const Manage = {
@@ -4974,11 +4991,13 @@ const Manage = {
 
   // ================= 員工建議 =================
   has(id) { return !!this.s.ideas[id]; },
+  // 買東西、修東西、研發新菜花的錢：晚上的帳自己一行，不要混在「其他（招待、賠償、意外）」裡
+  outlay(c) { this.day.outlay = (this.day.outlay || 0) + c; },
   // 加大飲料櫃：第 8 天早上一定會有人來提，一輪只提一次（已經過了第 8 天的存檔，下一個早上來提）
   fridgeIdea() { const s = this.s, it = IDEA.cooler2; if (s.day < it.day || this.has(it.id) || s.ideaSeen.includes(it.id)) return null; const who = this.ideaWho(it); if (!who) return null; s.ideaSeen.push(it.id); return { it, who, state: 'open' }; },
   fridgeSale() { return this.s.day >= IDEA.cooler2.day && !this.has('cooler2') ? IDEA.cooler2.cost : 0; },
   // 早上先說不用、後來又想換：在「叫貨」的飲料那一張直接買
-  fridgeBuy() { const c = this.fridgeSale(), s = this.s; if (!c || s.money - this.cartCost() < c) return false; const b = s.box.find(q => q.id === 'cooler2'); if (b) return this.boxBuild('cooler2'); this.fxLog = []; this.fx({ money: -c }); this.fxLog = null; this.build('cooler2', null); this.sfx('good'); return true; },
+  fridgeBuy() { const c = this.fridgeSale(), s = this.s; if (!c || s.money - this.cartCost() < c) return false; const b = s.box.find(q => q.id === 'cooler2'); if (b) return this.boxBuild('cooler2'); this.fxLog = []; this.fx({ money: -c }); this.outlay(c); this.fxLog = null; this.build('cooler2', null); this.sfx('good'); return true; },
   ideaWho(it, not) { const l = this.ideaCrew(not); return this.pick(l.filter(x => it.who === 'any' || (it.who === 'cook') === isCook$4(x.role))) || this.pick(l); },
   ideaCrew(not) { return this.s.staff.filter(x => !x.temp && !(not && not.who === x && this.s.staff.length > 3) && !(this.day.todo || []).some(q => q.type === 'leave' && q.data.def === x)); },
   rollIdea(p, not) {
@@ -4991,14 +5010,14 @@ const Manage = {
     const s = this.s, it = q.it, x = q.who; q.state = how; this.fxLog = []; let text;
     if (how === 'yes') {
       if (it.bad) { text = it.yes; this.day.log.push(`聽了${x.name}的話：${it.name}`); if (it.id === 'less') { this.day.less = 1; this.fx({ rep: -5 }); } else this.fx({ hyg: -10, rep: -5, gw: -4, money: 120 }); }
-      else { this.fx({ money: -it.cost }); this.fx({ mood: [x.id, 14] }); text = `${x.name}眼睛都亮了：「真的可以喔？我現在就去弄！」${it.done ? '\n' + it.done : ''}`; this.build(it.id, x); }
+      else { this.fx({ money: -it.cost }); this.outlay(it.cost); this.fx({ mood: [x.id, 14] }); text = `${x.name}眼睛都亮了：「真的可以喔？我現在就去弄！」${it.done ? '\n' + it.done : ''}`; this.build(it.id, x); }
     } else if (how === 'later') { if (!s.box.some(b => b.id === it.id)) s.box.push({ id: it.id, who: x.id, name: x.name }); text = `「沒關係，等你有空再說。」${x.name}把紙條貼在意見箱上。`; }
     else { if (it.bad) { this.fx({ mood: [x.id, -2] }); this.fx({ gw: 2 }); for (const o of s.staff) if (o !== x) o.mood = clamp$u(o.mood + 3, 0, 100); text = '你說：「媽不會這樣做生意。」廚房安靜了一下，然後大家都笑了。'; } else if (it.no) text = it.no.replace('${n}', x.name); else { this.fx({ mood: [x.id, -7] }); text = `「喔……好吧。」${x.name}把紙條摺起來，收進口袋。`; } }
     const fx = this.fxLog; this.fxLog = null; q.text = text; q.fx = fx; this.sfx(how === 'yes' ? (it.bad ? 'bad' : 'good') : 'tap'); return { text, fx };
   },
   build(id, x) { const s = this.s, it = IDEA[id]; s.ideas[id] = s.day; if (id === 'cooler2') for (const d of DRINKS) if (d.big) s.drinks[d.id] = DRINK_CAP2; s.box = s.box.filter(b => b.id !== id); s.flags.newIdea = s.day; s.flags.newIdeaName = it.name; s.flags.newIdeaWho = x ? x.name : '大家'; this.day.log.push(`店裡多了：${it.name}`); this.gridSync(); this.emit('built', it); this.achCheck(); },
   // 從意見箱裡挑一張出來做
-  boxBuild(id) { const s = this.s, it = IDEA[id], b = s.box.find(q => q.id === id); if (!it || !b || s.money - this.cartCost() < it.cost) return false; this.fxLog = []; this.fx({ money: -it.cost }); const x = s.staff.find(q => q.id === b.who); if (x) this.fx({ mood: [x.id, 12] }); this.fxLog = null; this.build(id, x); this.sfx('good'); return true; },
+  boxBuild(id) { const s = this.s, it = IDEA[id], b = s.box.find(q => q.id === id); if (!it || !b || s.money - this.cartCost() < it.cost) return false; this.fxLog = []; this.fx({ money: -it.cost }); this.outlay(it.cost); const x = s.staff.find(q => q.id === b.who); if (x) this.fx({ mood: [x.id, 12] }); this.fxLog = null; this.build(id, x); this.sfx('good'); return true; },
   ideaDaily() { const s = this.s; if (this.has('plants')) { this.praise(2); s.gw = clamp$u(s.gw + 0.8, 0, 100); } this.ideaMorning(); },
 
   // ================= 面談 =================
@@ -5010,10 +5029,10 @@ const Manage = {
     const again = s.info[id] || {}, T = this.talk = { id, c, t, p, want: c.wage, offer: Math.round(c.wage * 0.8 / 50) * 50, heart: clamp$u(18 + (s.rep - 25) * 0.25 + (again.tries ? 10 : 0), 8, 34) + this.pitchBonus(id), turns: 5, max: 5, used: {}, raise: 0, know: { ...again }, line: t.hi, by: 'you', tip: 'start', state: 'open', live }; return T;
   },
   talkOpts() {
-    const T = this.talk, s = this.s, t = T.t, u = T.used, dk = DRINKS.some(d => s.drinks[d.id] > 0), ml = this.stockOf('rice') > 0 && this.stockOf('pork') > 0, know = !!T.know.like;
+    const T = this.talk, s = this.s, t = T.t, u = T.used, dk = DRINKS.some(d => s.drinks[d.id] > 0), ml = this.stockOf('rice') > 0 && this.stockOf('pork') > 0, know = !!T.know.like, he = heOf(T.c);
     return [
-      { id: 'work', name: '問以前的工作經驗', sub: '看看履歷是不是真的', off: u.work }, { id: 'life', name: '聊聊平常的生活', sub: '聽得出來這個人老不老實', off: u.life }, { id: 'why', name: '為什麼想來我們店', sub: '問出他在意的是什麼', off: u.why },
-      { id: 'raise', name: '日薪加 50 元', sub: `現在開 ${T.offer} 元，他想要 ${T.want} 元`, off: T.raise >= 4, cost: '+50／天', hot: know && t.like === 'money' }, { id: 'drink', name: '請他喝一瓶冰的', sub: '從冰櫃拿一瓶', off: u.drink || !dk, hot: know && t.like === 'drink' },
+      { id: 'work', name: '問以前的工作經驗', sub: '看看履歷是不是真的', off: u.work }, { id: 'life', name: '聊聊平常的生活', sub: '聽得出來這個人老不老實', off: u.life }, { id: 'why', name: '為什麼想來我們店', sub: `問出${he}在意的是什麼`, off: u.why },
+      { id: 'raise', name: '日薪加 50 元', sub: `現在開 ${T.offer} 元，${he}想要 ${T.want} 元`, off: T.raise >= 4, cost: '+50／天', hot: know && t.like === 'money' }, { id: 'drink', name: `請${he}喝一瓶冰的`, sub: '從冰櫃拿一瓶', off: u.drink || !dk, hot: know && t.like === 'drink' },
       { id: 'meal', name: '盛一碗媽媽的滷肉飯', sub: '用掉一份米和肉', off: u.meal || !ml, hot: know && t.like === 'food' }, { id: 'shop', name: '講講這間店的故事', sub: '從阿公推攤子開始講', off: u.shop, hot: know && t.like === 'praise' },
     ];
   },
@@ -5053,7 +5072,7 @@ const Manage = {
   },
   // 主廚走到爐子前面。那裡本來站著別位師傅的話，兩個人先換位置，做完再各自回去（endCook）
   devStart(chefId, q) {
-    const s = this.s, def = s.staff.find(x => x.id === chefId), rc = q.rec && CARD[q.rec], cost = q.sw ? 0 : rc ? this.cardCost(rc) : this.devCost(q); if (!def || (!rc && this.devToday()) || q.a === q.b || s.money - this.cartCost() < cost) return null; s.money -= cost; this.day.misc -= cost; if (!rc) { s.devN = 3 - this.devLeft(); s.devDay = s.day; } const st = starsOf$1(q), cap = capOf(def), r = recipeOf(q), syn = rc ? 30 : q.sw ? 26 : synOf(q);
+    const s = this.s, def = s.staff.find(x => x.id === chefId), rc = q.rec && CARD[q.rec], cost = q.sw ? 0 : rc ? this.cardCost(rc) : this.devCost(q); if (!def || (!rc && this.devToday()) || q.a === q.b || s.money - this.cartCost() < cost) return null; s.money -= cost; this.day.misc -= cost; this.outlay(cost); if (!rc) { s.devN = 3 - this.devLeft(); s.devDay = s.day; } const st = starsOf$1(q), cap = capOf(def), r = recipeOf(q), syn = rc ? 30 : q.sw ? 26 : synOf(q);
     const st0 = this.rt.staff.find(x => x.def === def); if (st0) { const h = POST[METHOD[q.m].kind === 'pot' ? 'noodle' : METHOD[q.m].kind === 'quick' ? 'prep' : 'wok'][0], by = this.rt.staff.find(x => x !== st0 && !x.absent && x.home === h); this.cookBy = by && st0.home !== h ? by : null; if (this.cookBy) this.go(by.p, st0.home.x, st0.home.z, () => { by.p.rot = 0; }); this.go(st0.p, h.x, h.z, () => { st0.p.rot = 0; st0.p.anim = q.sw === 'aiyu' ? 'stir' : { wok: 'wok', pot: 'stir', quick: 'chop' }[METHOD[q.m].kind]; }); }
     return (this.cook = { def, q: { ...q }, cost, st, cap, step: 0, hits: [], r, p: st0 && st0.p, taste: clamp$u(35 + syn * 0.9 + clamp$u((cap - st) * 2.5, -22, 9) + (r ? 8 : 0), 6, 70), look: clamp$u(34 + def.skill * 4 + METHOD[q.m].star * 2 + (r ? 6 : 0), 10, 66) });
   },
@@ -5079,7 +5098,7 @@ const Manage = {
     const s = this.s, g = GEARS[id]; (s.selfTry ||= {})[id] = s.day; const ok = acc >= 0.8 || this.chance(clamp$u(acc * 1.05, 0.04, 0.98)); this.sfx(ok ? 'good' : 'bad'); if (ok) { delete s.gear[id]; this.day.fixN = (this.day.fixN || 0) + 1; this.day.log.push(`早上自己把${g.name}修好了`); return { ok, text: `${g.name}發出一聲正常的聲音。你拍拍手上的灰，省下一筆師傅的錢。` }; }
     s.gear[id] = 'bad'; return { ok, text: `${g.name}安靜了一秒，然後發出比剛才更奇怪的聲音。\n\n今天就別再碰它了。` };
   },
-  gearFix(id) { const s = this.s, g = GEARS[id], c = fixPrice(g, 1.4); if (s.money - this.cartCost() < c) return false; s.money -= c; this.day.misc -= c; delete s.gear[id]; this.day.log.push(`早上叫人來修${g.name}，花了 ${c.toLocaleString()} 元`); this.sfx('good'); return true; },
+  gearFix(id) { const s = this.s, g = GEARS[id], c = fixPrice(g, 1.4); if (s.money - this.cartCost() < c) return false; s.money -= c; this.day.misc -= c; this.outlay(c); delete s.gear[id]; this.day.log.push(`早上叫人來修${g.name}，花了 ${c.toLocaleString()} 元`); this.sfx('good'); return true; },
 };
 
 /* ===== plan.js ===== */
@@ -5592,7 +5611,7 @@ const Loo = {
   // 叫水電行：修好以前先停用
   cmdPlumber() {
     const s = this.s, w = this.rt.wc, k = this.wcBroken()[0]; if (!k) return false; if (s.money < WC_COST) { this.toast(`水電行要 ${WC_COST.toLocaleString()} 元，現金不夠`, 'bad'); return false; }
-    s.money -= WC_COST; this.day.misc -= WC_COST; const f = w.fx[k]; f.shut = 10; f.spray = f.spray ? 5 : 0; if (f.why === 'gear') delete s.gear.toilet; this.visit('gasman', 'wcMid', 6); this.day.log.push(`叫水電行修${WC_NAME[k]}，${WC_COST.toLocaleString()} 元`); this.sfx('coin'); this.toast(`水電行的師傅馬上到，${WC_COST.toLocaleString()} 元`, 'info', HERE); return true;
+    s.money -= WC_COST; this.day.misc -= WC_COST; this.outlay(WC_COST); const f = w.fx[k]; f.shut = 10; f.spray = f.spray ? 5 : 0; if (f.why === 'gear') delete s.gear.toilet; this.visit('gasman', 'wcMid', 6); this.day.log.push(`叫水電行修${WC_NAME[k]}，${WC_COST.toLocaleString()} 元`); this.sfx('coin'); this.toast(`水電行的師傅馬上到，${WC_COST.toLocaleString()} 元`, 'info', HERE); return true;
   },
   // 自己接水管：同一個地方壞一次只能試一次，過關就好，不用錢
   wcSelfOk() { const k = this.wcBroken()[0]; return !!k && !this.rt.wc.fx[k].tried; },
@@ -5761,7 +5780,7 @@ const Fun = {
   },
   // 自己也投十塊夾一次。一天最多夾到兩隻，送給店裡的小朋友
   clawTry() {
-    const s = this.s, d = this.day; s.money -= 10; d.misc += 10; if ((d.dolls || 0) >= 2 || !this.chance(0.3)) return { win: false, text: this.pick(['差一點！爪子碰到耳朵了', '夾起來了……又掉下去了', '爪子空空的回來。十塊錢沒了']) };
+    const s = this.s, d = this.day; s.money -= 10; d.misc -= 10; if ((d.dolls || 0) >= 2 || !this.chance(0.3)) return { win: false, text: this.pick(['差一點！爪子碰到耳朵了', '夾起來了……又掉下去了', '爪子空空的回來。十塊錢沒了']) };
     d.dolls = (d.dolls || 0) + 1; const pa = this.rt.parties.find(q => q.table && q.members.some(m => m.look.kid && m.sit && !m.tool)); if (!pa) { this.stress(this.pick(this.rt.staff.filter(x => !x.absent)).def, -4); return { win: true, text: '夾到一隻小熊！擺在櫃檯，大家看了都笑' }; }
     pa.sat.b += 5; pa.wait = Math.max(0, pa.wait - 4); const k = pa.members.find(m => m.look.kid && m.sit); this.say(k, '是給我的嗎？！謝謝！', 'heart'); return { win: true, text: `夾到一隻小熊！送給 ${pa.table.id} 桌的小朋友` };
   },
@@ -6627,60 +6646,61 @@ const MONEY = {
   up: [c => `昨天 ${n$(c.y.revenue)}，今天 ${n$(c.d.revenue)}。你是去拜了哪一間廟？`, '比昨天好這麼多，做對了什麼要記起來，寫在本子上。', '今天比昨天旺很多欸，隔壁五金行說騎樓都站滿了。'],
   rain: ['下雨天嘛，人少是正常的，不要自己嚇自己。', '下雨天會來的都是熟客，要顧好。', '落雨天，生意淡一點就當作老天爺叫你休息。'],
 };
-// 突發狀況。good：處理得好；bad：處理得不好。每一句一輩子只講一次
+// 突發狀況：[順利的時候講的, 不順利的時候講的, 每個選項各自要講的]。每一句一輩子只講一次
+// 第三格的鑰匙是選了哪一個（0、1、2……，n 是沒處理）：0 用第一組、1 用第二組、[…] 是專屬的話；函式看結果決定（m 是收進來或賠掉的錢，x 是影響了幾樣）。沒寫到的看結果好壞
 const EV = {
-  spill: [['聽說有人湯打翻，你們處理得很快。地板記得再拖一次，油油的會滑。'], ['客人說湯灑在地上放了很久？滑倒一個人，賠的錢可以買一百碗湯。']],
-  salty: [['有人嫌鹹你還好好跟他說，這點你比我厲害。'], ['跟客人吵鹹不鹹，吵贏了也沒有錢賺。']],
+  spill: [['聽說有人湯打翻，你們處理得很快。地板記得再拖一次，油油的會滑。'], ['客人說湯灑在地上放了很久？滑倒一個人，賠的錢可以買一百碗湯。'], { 1: 1 }],
+  salty: [['有人嫌鹹你還好好跟他說，這點你比我厲害。'], ['跟客人吵鹹不鹹，吵贏了也沒有錢賺。'], { n: ['客人在那邊喊鹹，喊了半天都沒有人過去？先過去，再講鹹不鹹。'] }],
   hair: [['菜裡有頭髮那件事我知道了，道歉就對了。明天提醒大家帽子戴好。'], ['頭髮是誰的不重要，客人吃不下才重要。']],
   gas: [['瓦斯沒了齁？那個錶會騙人，剩兩格就要叫。'], ['瓦斯沒了是我忘記講，後門那桶會漏，要先用掉。']],
-  dash: [['有人想吃霸王餐喔？人平安就好，一頓飯而已。'], ['吃霸王餐的就算了，追出去被機車撞到怎麼辦。']],
-  influencer: [['有人拿手機來拍你們喔？拍的時候叫廚房把抹布收起來。', '網紅那個我看到了，把我們的滷肉飯拍得好漂亮。'], ['那個要業配的說了什麼不要放心上，會來的客人不看那個。']],
-  cry: [['外場被罵哭，你有站出來，這點像我。', '會罵小孩子的客人，少做他一桌也沒關係。'], ['小孩子出來打工被罵成那樣，你要站在他前面。']],
-  grandma: [['阿嬤有問起我喔？她每次都說自己來一碗，其實是來看人的。', '你有陪阿嬤聊天，她的孫子打電話來謝我。'], ['阿嬤是來看人的，不是來吃飯的，下次陪她講兩句。']],
-  wallet: [['撿到皮夾有還人家，好。錢不是我們的，拿了晚上會睡不著。'], ['皮夾的事，我不問，你自己想一想。']],
+  dash: [['有人想吃霸王餐喔？人平安就好，一頓飯而已。'], ['吃霸王餐的就算了，追出去被機車撞到怎麼辦。'], { n: 0, 0: e => e.x === 1 ? 0 : 1, 1: 0, 2: 0 }],      // 0：要喊人追，可是沒有人走得開（x 是 1），就不算追出去
+  influencer: [['有人拿手機來拍你們喔？拍的時候叫廚房把抹布收起來。', '網紅那個我看到了，把我們的滷肉飯拍得好漂亮。'], ['那個要業配的說了什麼不要放心上，會來的客人不看那個。'], { 1: e => e.m > 0 ? 0 : 1, 2: 1 }],
+  cry: [['外場被罵哭，你有站出來，這點像我。', '會罵我們家員工的客人，少做他一桌也沒關係。'], ['人家出來賺錢，被客人罵成那樣，你要站在前面。'], { 0: 0, 1: 1, 2: ['一盤滷味換他閉嘴，算便宜了。我們的人有沒有怎樣？'] }],
+  grandma: [['阿嬤有問起我喔？她每次都說自己來一碗，其實是來看人的。', '你有陪阿嬤聊天，她的孫子打電話來謝我。'], ['阿嬤是來看人的，不是來吃飯的，下次陪她講兩句。'], { 1: ['阿嬤問我去哪裡，你跟她說我出國喔？她一定回一句好命。'], 2: ['你有端湯給阿嬤喔？她嘴上說不要，一定喝到碗底朝天。'] }],
+  wallet: [['撿到皮夾有還人家，好。錢不是我們的，拿了晚上會睡不著。'], ['皮夾的事，我不問，你自己想一想。'], { n: ['皮夾的主人自己回來領走了喔？下次先問一聲「誰的」，人家在外面會找到哭。'], 2: 1 }],
   roach: [['有蟑螂的事我聽說了。角落撒一點硼砂，水槽晚上要倒熱水。'], ['蟑螂比客人還早到，這樣不行。水槽晚上倒一壺熱水下去。']],
-  chef: [['廚房今天火氣很大齁？事後買杯涼的給他們，就沒事了。'], ['師傅摔鍋鏟就是真的累了，讓他坐一下，不要跟他講道理。']],
-  drunk: [['兩桌吵架你有壓下來，不簡單。我以前都是把電視開大聲。'], ['客人吵架不要站中間。站旁邊，端著盤子站。']],
-  bus: [['一台遊覽車你接得下來？我以前接過一次，隔天全店請假。'], ['遊覽車那種，做不來就說做不來，不丟臉。']],
+  chef: [['廚房今天火氣很大齁？事後買杯涼的給他們，就沒事了。'], ['師傅摔鍋鏟就是真的累了，讓人家坐一下，不要講道理。'], { 2: 1 }],
+  drunk: [['兩桌吵架你有壓下來，不簡單。我以前都是把電視開大聲。'], ['客人吵架不要站中間。站旁邊，端著盤子站。'], { n: ['兩桌客人吵架，你躲在哪裡？端兩盤小菜過去，嘴巴有東西吃就不會吵了。'], 2: ['客人吵架你叫警察來喔？也對，比自己站中間安全。就是別桌的飯會比較難吞。'] }],
+  bus: [['一台遊覽車你接得下來？我以前接過一次，隔天全店請假。'], ['遊覽車那種，做不來就說做不來，不丟臉。'], { 0: e => e.m > 0 ? 0 : 1, 1: e => e.m > 0 ? ['遊覽車接十個就好，聰明。我以前硬接一整台，隔天全店請假。'] : 1, 2: 1 }],
   clog: [['馬桶通了就好。我在洗手台下面有放鐵絲，下次先用那個。'], ['馬桶塞住要馬上弄，客人忍不住會去隔壁，去了就不回來了。']],
   burst: [['廁所噴水你都搞定了喔？你小時候最怕那個水聲。'], ['水管爆了就先關總開關，在後門那個藍色的蓋子下面。']],
   aunty: [['有人來借廁所，借一下沒關係，她記得你，下次就來吃飯。'], ['借個廁所而已，不要那麼硬。']],
-  cutin: [['插隊的你有好好講，後面排隊的人都有在看。'], ['讓人插隊，後面排的人嘴上不說，心裡都記著。']],
-  allergy: [['花生過敏那個你有去問，好。這種事一次都不能猜。'], ['過敏的事不可以說「應該」。會出人命的。']],
-  cat: [['橘貓又來了？牠叫阿福，我偷偷餵牠三年了，不要跟你爸說。'], ['你把貓趕走喔？那是阿福，牠會記仇。']],
+  cutin: [['插隊的你有好好講，後面排隊的人都有在看。'], ['讓人插隊，後面排的人嘴上不說，心裡都記著。'], { n: ['趕時間的客人，你先跟他講要等多久，他自己會決定要不要等。'], 2: ['趕時間的賣他滷味？這招好，兩分鐘就有得吃，後面的人也不會生氣。'] }],
+  allergy: [['花生過敏那個你有去問，好。這種事一次都不能猜。'], ['過敏的事不可以說「應該」。會出人命的。'], { n: ['人家問有沒有花生，問了半天沒有人理喔？不知道就說不知道，也比不講好。'], 1: 1, 2: ['花生過敏那個，你老實說不確定，叫他不要點有醬的？這樣就對了，這種事一次都不能猜。'] }],
+  cat: [['橘貓又來了？牠叫阿福，我偷偷餵牠三年了，不要跟你爸說。'], ['你把貓趕走喔？那是阿福，牠會記仇。'], { n: 0 }],
   bday: [['今天有人在店裡過生日？以前你的生日也都在三號桌切蛋糕。'], ['有人生日就熱鬧一下，一顆滷蛋的事情。']],
   ring: [['有人在我們店裡求婚？！那張桌子不要換，以後要收錢。'], ['求婚那個有沒有成功啦？你都沒有講。']],
-  smoke: [['有人點菸你有請他出去，很好。我以前都要忍到他抽完。'], ['店裡不能抽菸，罰單是開給我們的，不是開給他。']],
+  smoke: [['有人點菸你有開口講，很好。我以前都要忍到他抽完。'], ['店裡不能抽菸，罰單是開給我們的，不是開給他。']],
   umbrella: [['傘的事處理得好。傘桶裡沒人要的那三把，都可以借。'], ['人家傘不見了，淋雨回去會記很久。']],
-  fakebill: [['假鈔有認出來喔？對著燈看，菊花會浮出來，記得嗎，我教過你。'], ['收到假鈔就認了，當繳學費。下次大鈔都對著燈看一下。']],
-  rider: [['外送的那個小弟你有給他喝茶喔？他們一天跑四十單，很辛苦。'], ['外送的也是客人，只是客人坐在家裡。']],
+  fakebill: [['假鈔有認出來喔？對著燈看，菊花會浮出來，記得嗎，我教過你。'], ['收到假鈔就認了，當繳學費。下次大鈔都對著燈看一下。'], { n: ['拿大鈔買一瓶水，沒人理他就跑掉？那張十之八九是假的，沒收到算你運氣好。'], 0: e => e.ok ? 0 : ['照了燈結果是真的，客人臉很臭齁？沒關係，該照就要照，笑著照就好。'], 1: e => e.m < 0 ? 1 : ['人家拿大鈔你都沒照一下喔？這次是真的，算你運氣好。菊花要對著燈看。'] }],
+  rider: [['外送的那個小弟你有給他喝茶喔？他們一天跑四十單，很辛苦。'], ['外送的也是客人，只是客人坐在家裡。'], { 0: ['外送的你先幫他做？四分鐘就出餐，廚房手腳很快嘛。內用的也要記得去講一聲。'] }],
   grandpa: [['走失的阿公有平安回去，他女兒打電話來店裡哭。你做得很好。'], ['那個阿公後來有沒有找到家？叫里長廣播一下。']],
-  hog: [['打卡牆有人佔著不走喔？你請她吃飯，她反而不好意思了。'], ['打卡牆大家都可以拍，輪流就好，不用生氣。']],
-  truck: [['選舉的車又停在門口了喔？你請他喝茶，他就轉小聲。'], ['宣傳車那個，等綠燈就走了，不要跟它比大聲。']],
-  blackout: [['停電還可以繼續做生意，客人搞不好覺得很浪漫。'], ['停電就先看電箱，左邊數來第三個，老房子都這樣。']],
-  tipsy: [['有人在店裡發酒瘋，你還陪他，膽子比我大。', '喝醉的那個有平安回家就好。他老婆明天會來道歉，你相信我。'], ['喝醉的不要跟他拉扯，叫警察來，他就會乖。']],
+  hog: [['打卡牆有人佔著不走喔？你請她吃飯，她反而不好意思了。'], ['打卡牆大家都可以拍，輪流就好，不用生氣。'], { 0: ['打卡牆被佔著，你有好好跟她講喔？講完她就讓了，年輕人都很好講話。'], 1: e => e.ok ? ['你手機裡那組照片傳給我看，拍得像別人家的店。叫她下次來，我請她吃飯。'] : ['你叫人家幫我們拍照，人家跟你開價？現在拍照都要算錢了喔。'] }],
+  truck: [['選舉的車又停在門口了喔？你請他喝茶，他就轉小聲。'], ['宣傳車那個，等綠燈就走了，不要跟它比大聲。'], { 1: e => e.ok ? ['你把收音機開得比宣傳車還大聲？客人還一起唱？……你爸年輕的時候也這樣。'] : 1 }],
+  blackout: [['停電還可以繼續做生意，客人搞不好覺得很浪漫。'], ['停電就先看電箱，左邊數來第三個，老房子都這樣。'], { 0: ['停電是你自己去接的喔？手有沒有怎樣。左邊數來第三個，老房子都這樣。'] }],
+  tipsy: [['有人在店裡發酒瘋，你還陪他，膽子比我大。', '喝醉的那個有平安回家就好。他老婆明天會來道歉，你相信我。'], ['喝醉的不要跟他拉扯，叫警察來，他就會乖。'], { n: ['喝醉的跌倒了喔？有沒有撞到頭？下次先扶他坐下，茶泡濃一點。'], 0: e => e.ok ? ['喝醉的你叫人扶他出去吹風？對，風吹一吹，人就會想回家。'] : 'n', 1: 0, 2: 1 }],
   lostkid: [['小孩子找到了就好！你三歲也躲過一次，躲在米缸後面，我差點報警。'], ['小孩子不見，全店都要停下來找，菜燒焦也沒關係。']],
-  nowallet: [['沒帶錢包的，會回來的就會回來，不會回來的，當作看清楚一個人。'], ['一碗飯的錢，不要讓人家下不了台。']],
+  nowallet: [['沒帶錢包的，會回來的就會回來，不會回來的，當作看清楚一個人。'], ['一碗飯的錢，不要讓人家下不了台。'], { 1: ['你叫沒帶錢包的客人去洗碗？碗有沒有洗乾淨，我比較擔心這個。'], 2: ['現在付錢用手機「叮」一聲就好喔？你還會教客人，下次教我。'] }],
   nowater: [['停水你也撐過來了。後門那兩個大桶子，平常就要裝滿。'], ['停水一天少賣很多齁？後門那兩個大桶子，平常就要裝滿。']],
-  burnt: [['燒焦有倒掉重做，對。寧可慢，不要讓人家吃到苦的。'], ['焦的還端出去，舌頭會記得一輩子。']],
-  bills: [['搶付錢的那兩個一定是阿伯。他們不是要付錢，是要面子。'], ['搶付錢的，讓他們自己去搶，你把找的錢準備好就好。']],
+  burnt: [['燒焦有倒掉重做，對。寧可慢，不要讓人家吃到苦的。'], ['焦的還端出去，舌頭會記得一輩子。'], { n: ['廚房冒煙要先關火，再開門，再罵人。順序不要錯。'], 1: ['菜燒焦，先端一盤滷味過去賠不是？這招是跟我學的吧。'], 2: 1 }],
+  bills: [['搶付錢的那兩個一定是阿伯。他們不是要付錢，是要面子。'], ['搶付錢的，讓他們自己去搶，你把找的錢準備好就好。'], { n: ['搶付錢搶到真的生氣喔？下次你收走一個人的錢，另一個就沒得搶了。'] }],
   flower: [['玉蘭花阿婆還有來喔？她賣給我二十年了，每次都多送一串。'], ['玉蘭花阿婆來就讓她坐一下，不買也沒關係。']],
   lotto: [['店裡有人中獎？中多少！我今天就叫你爸去買。'], ['人家中獎就替他高興嘛，一起沾一點喜氣。']],
-  quake: [['剛剛新聞說台灣地震，你們有沒有怎樣？碗櫃要用繩子綁起來。'], ['地震不要去扶碗櫃！碗破了再買就有。']],
-  nopaper: [['廁所衛生紙要多放一包在裡面，這是待客之道。'], ['讓人家坐在裡面等衛生紙，會被講一輩子。']],
-  kidbump: [['小孩子在店裡跑，先問小孩有沒有事，你做對了。'], ['小孩子撞到人，誰對誰錯不重要，先蹲下來看小孩。']],
+  quake: [['剛剛新聞說台灣地震，你們有沒有怎樣？碗櫃要用繩子綁起來。'], ['地震不要去扶碗櫃！碗破了再買就有。'], { n: 0, 1: 1, 2: ['地震你還叫大家繼續吃？下次先關火、開門，飯等一下再吃。'] }],
+  nopaper: [['廁所衛生紙要多放一包在裡面，這是待客之道。'], ['讓人家坐在裡面等衛生紙，會被講一輩子。'], { 1: ['人家在廁所等衛生紙，你喊到全店都知道喔？你這個大嗓門是像我。'], 2: ['你用廣播幫客人借衛生紙？……下次裡面多放一包，人家才不用這樣出名。'] }],
+  kidbump: [['小孩子在店裡跑，先問小孩有沒有事，你做對了。'], ['小孩子撞到人，誰對誰錯不重要，先蹲下來看小孩。'], { 2: ['撞到人的小朋友，你叫來櫃檯幫忙蓋章喔？你小時候也是這樣被我騙去洗米的。'] }],
   // 老面孔和後半段的小日常
   b_ring: [['求婚那對的爸媽要約在我們店裡？！圓桌擦兩遍，當媽的都會用手指摸。'], ['人家爸媽第一次見面，排不出來就好好講。鳳梨幫我留一塊。']],
-  b_ring2: [['練了一個禮拜喔？你爸那時候只講了五個字，還講錯一個。'], ['人家要你看著他，你就看著他，鍋子放著又不會跑。']],
+  b_ring2: [['練了一個禮拜喔？你爸那時候只講了五個字，還講錯一個。'], ['人家要你看著，你就看著，鍋子放著又不會跑。']],
   b_grand: [['那個阿公又來了？人會忘，舌頭不會。下次湯多給他一點。'], ['阿公坐不住沒關係，旁邊放一張椅子，讓他看你做事。']],
   b_grand2: [['他女兒來問，你有講實話就好。以後看到老人家一個人，先請他坐。'], ['店裡人越多，越要看門口。老人家都是從熱鬧的地方走丟的。']],
   b_kid: [['小朋友畫你喔？不要拿下來，褪色了也不要拿下來。'], ['小朋友送的畫有沒有收好？那個用錢買不到。']],
-  b_li1: [['那三個阿伯跟你講價？他們跟我講了十年，沒有一次成功。'], ['長輩來講價就是來講話的。你陪他們講，他們就忘記價錢了。']],
+  b_li1: [['那三個老人家跟你講價？他們跟我講了十年，沒有一次成功。'], ['長輩來講價就是來講話的。你陪他們講，他們就忘記價錢了。']],
   b_li2: [['里長帶人來訂便當？他嘴巴很大，他說好吃，整個里都會知道。'], ['里長帶人來，做不出來也要先倒杯茶，他面子很薄。']],
   b_li3: [['里長的太太來過了？她說你老實，在她嘴裡這是滿分。'], ['里長的太太你也敢讓她等？她的記性比里長好。']],
   b_wallet: [['皮夾那位爸爸帶女兒來？你把錢還他，他還你一個老客人，這樣是你賺。'], ['人家特地帶女兒來道謝，再忙也要抬頭笑一下。']],
-  b_wallet2: [['皮夾那個人來過了。……你有好好面對人家，這樣就好。'], ['欠人家的話，跟欠錢一樣，放越久越重。']],
-  b_film: [['拍片那個又來了？下次叫他先吃飽再拍，鏡頭才不會晃。'], ['拍片的來，你沒空理他就算了。客人比鏡頭重要。']],
+  b_wallet2: [['皮夾那個人來過了。……你有好好面對人家，這樣就好。'], ['欠人家的話，跟欠錢一樣，放越久越重。'], { 1: ['皮夾那個人來過了？滷蛋你都放了，那句對不起怎麼沒有一起放進去。'] }],
+  b_film: [['拍片那個又來了？下次叫他先吃飽再拍，鏡頭才不會晃。'], ['拍片的來，你沒空理他就算了。客人比鏡頭重要。'], { 1: ['拍片那個你叫他去端菜？湯灑了一半，這樣他就知道外場有多難做了。'], 2: 1 }],
   b_flower: [['賣花的阿婆今天坐下來吃飯？那是她看得起你。'], ['阿婆難得要坐一下，你讓她站著等喔？']],
   b_tipsy: [['喝醉那位先生有回來道歉？會回來的就是好人。蘋果要先洗喔。'], ['人家鼓起勇氣回來道歉，你要接住他，不要讓他一直站在那裡。']],
   b_dash: [['跑掉的自己回來付錢？我開店這麼久，只遇過兩次。'], ['會回來的，就是心裡過不去。收下來就好，不要讓他們等。']],
@@ -6689,16 +6709,21 @@ const EV = {
   b_nurse: [['三個媽媽帶三個寶寶來？那一桌的湯先上，她們的湯永遠都放到冷。'], ['帶寶寶出門吃飯要很大的決心，先去看看她們缺什麼。']],
   b_nurse2: [['那位媽媽又進來了？你讓她坐，好。我揹著你顧店的時候，也很想坐一下。'], ['寶寶剛睡著的時候，天塌下來都要讓媽媽坐著。']],
   marble: [['彈珠汽水還在賣喔？你小時候壓不下去就哭，哭完再壓一次。'], ['珠子壓不下去要用手掌，不要用拇指。我教過你三次。']],
-  wrongdish: [['菜端錯桌，吃了就算了。笑一笑，馬上再炒一盤。'], ['菜端錯桌，還讓人家看著空盤子？端出去之前，先唸一次桌號。']],
+  wrongdish: [['菜端錯桌，吃了就算了。笑一笑，馬上再炒一盤。'], ['菜端錯桌，還讓人家看著空盤子？端出去之前，先唸一次桌號。'], { 1: ['端錯桌還跟人家收錢喔？……有付就好。端出去之前，先唸一次桌號。'], 2: e => e.ok ? ['端錯桌端到兩桌變同學？這種事也只有你遇得到。'] : ['叫兩桌不認識的一起吃？你爸也做過這種事，全店安靜了三秒。'] }],
   garage: [['五金行的車庫又被擋了？他那台車一個月開兩次，每次都剛好有人擋。'], ['五金行老闆按喇叭了喔？他脾氣急，人很好，明天端一碗湯過去。']],
-  tvshow: [['為了一台電視吵架？我以前都站在中間，兩邊都看不到，就不吵了。'], ['電視的事不要讓客人自己吵，你出來講一句，大家都有台階下。']],
-  lazy: [['客人唸我們的人在聊天，你也不要在客人面前罵他，回後面再說。'], ['客人都看到員工在聊天了，你也該看到吧。']],
+  tvshow: [['為了一台電視吵架？我以前都站在中間，兩邊都看不到，就不吵了。'], ['電視的事不要讓客人自己吵，你出來講一句，大家都有台階下。'], { 1: e => e.ok ? 0 : ['人家女兒上電視，你叫人家等十分鐘？八點檔明天還有重播啦。'] }],
+  lazy: [['客人唸我們的人在聊天，你也不要當著客人的面唸，回後面再說。'], ['客人都看到員工在聊天了，你也該看到吧。'], { 2: ['客人在嫌，你還幫自己人講話。……好啦，關起門來再唸，這點像我。'] }],
 };
+// 這件事要講哪一組：先看玩家選的那一個有沒有寫，沒寫就看結果好壞。回傳 [講過沒有的記號, 可以講的話]
+function evTell(e) {
+  const [good, bad, own = {}] = EV[e.id]; let k = e.c < 0 ? 'n' : e.c, v = own[k]; const f = typeof v === 'function'; if (f) v = v(e); if (v === 'n') { k = 'n'; v = own.n; } if (v === undefined) v = e.ok ? 0 : 1;
+  return typeof v === 'number' ? ['ev' + e.id + (v ? 0 : 1), v ? bad : good] : ['ev' + e.id + '_' + k + (f && k !== 'n' && e.ok ? '+' : ''), v];
+}
 // 每天有沒有值得講的事：[輕重, 話題, 說法...]
 function facts(c) {
-  const { d, s, f, day } = c, out = [], put = (p, k, ...v) => out.push([p, k, v]);
+  const { d, s, f, day } = c, out = [], put = (p, k, ...v) => out.push([p, k, v]), who = n => s.staff.find(x => x.name === n), say = (n, t) => ta(t, who(n));      // say：講到女生員工的時候寫「她」
   if (f.quitToday) put(100, 'quit', `${f.quitToday}跟我說不做了。人家出來賺錢也是要被尊重的，你想一想。`, `${f.quitToday}打電話給我，講了很久，最後說對不起。你看，人是這樣走掉的。`);
-  if (f.warnToday && c.here(f.warnToday)) put(98, 'warn', `${f.warnToday}傳訊息給我，說「再這樣下去做不下去」。這是最後通牒了，明天讓他喘口氣。`, `${f.warnToday}今天說話的口氣不太對。明天先給他排休，錢再賺就有。`);
+  if (f.warnToday && c.here(f.warnToday)) put(98, 'warn', say(f.warnToday, `${f.warnToday}傳訊息給我，說「再這樣下去做不下去」。這是最後通牒了，明天讓他喘口氣。`), say(f.warnToday, `${f.warnToday}今天說話的口氣不太對。明天先給他排休，錢再賺就有。`));
   if (d.fired && d.fired.length) put(97, 'fired', `你請${d.fired.join('、')}離開了？這種話最難說。工資有給就好，路上遇到還是要打招呼。`, `${d.fired.join('、')}的事我知道了。店是你在顧，你決定就好，我不會唸。`, `聽說${d.fired.join('、')}今天收東西走了。剩下的人心裡會怕，明天請大家喝個涼的。`);
   if (d.caught) put(96, 'caught', '里長剛剛打電話給我，說你抓到小偷？！人有沒有怎樣？下次先報警，東西丟了就算了！', '你跟小偷拉扯？你是不要命了喔！……獎金三千先放著，回去我要罵你，罵完再煮好吃的給你。', '又有小偷？！我們家是有多好偷。你手有沒有受傷，拍一張給我看。', '警察伯伯打來說你很勇敢。我說他從小就這樣，搶菜頭粿的時候也這樣。', '你抓小偷的事，阿桃姨已經講給全團聽了，版本一次比一次誇張。');
   if (d.supper) put(96, 'supper', `${d.supper.name}你還煮飯給他吃？……跟你外公一樣。以前他也這樣，半夜在門口留一碗飯。`, `里長看監視器說你跟${d.supper.name}坐在一起吃飯，嚇死我了。後來我想一想，那盞燈本來就是留給人吃飯的。`, `你請${d.supper.name}吃飯喔。肚子餓的人先吃飽，道理等一下再講，這樣做沒錯。`);
@@ -6707,15 +6732,15 @@ function facts(c) {
   if (f.bribe === day) put(95, 'bribe', '你塞紅包給稽查員？？我們家做生意不來這套的。回去再跟你算。');
   if (f.inspectToday === 'top') put(93, 'insp', '特優？！我顧這間店四十年，只拿過一次，你第一次就拿到。……好啦，媽輸你。'); if (f.inspectToday === 'pass') put(93, 'insp', '聽說衛生局來過，還拿到「優」？有像我的小孩。'); if (f.inspectToday === 'warn') put(93, 'insp', '衛生局開了限期改善喔。沒罰錢算運氣好，這幾天打烊認真洗。'); if (f.inspectToday === 'fine') put(93, 'insp', '罰單我看到了。六千塊可以賣一百五十碗滷肉飯，你知不知道。');
   { const q = c.inspSoon && c.inspSoon(); if (q) put(92, 'inspt', ...q.map(k => INSP[k])); }
-  if (f.sickForced === day) put(90, 'sick', '人家發燒你還叫他來上班？錢再賺就有，人累壞了賠不起。'); if (f.fakeOk === day) put(56, 'fake', '准假是好心，可是有些人的「身體不舒服」要多問兩句。我以前也被騙過。');
+  if (f.sickForced === day) put(90, 'sick', '人家發燒你還叫來上班？錢再賺就有，人累壞了賠不起。'); if (f.fakeOk === day) put(56, 'fake', '准假是好心，可是有些人的「身體不舒服」要多問兩句。我以前也被騙過。');
   if (d.mouse === 'no') put(95, 'mousef', '老鼠跑到被衛生局罰一萬五？！我開店二十五年都沒有被罰這麼多。明天把水溝蓋檢查一遍。', '又是老鼠又是罰單，今天一定很難過。先去睡，罰單我們慢慢還。'); else if (d.mouse === 'yes') put(82, 'mouse', '你用菜籃抓老鼠？影片有人傳給我了，阿桃姨笑到假牙差點掉出來。', '又有老鼠喔？米袋要架高，不要直接放地上。', '抓老鼠你是跟誰學的，身手這麼好。菜籃記得洗。');
   if (d.xi) put(94, 'xi', '你說新來那個晞？照片我看到了，頭上別一顆太陽，好可愛。五百六她就肯來喔，你要對人家好一點，飯給她多盛一點。', '那個晞，聽說是你講故事把人家請來的？……你到底講哪一個，不要是我燒焦那一鍋吧。');
   if (d.mail) put(91, 'mail', ...CARDS.find(x => x.k === d.mail).r);
   if (d.funs >= 5) put(50, 'funs', '客人吃完還不想走，在店裡玩起來了？這樣就對了，吃飯的地方要讓人想再來。', '以前客人等菜只能看牆壁，現在有得玩了齁。你比我會。');
   if (d.card) put(88, 'card', `你找到「${d.cardName}」那張了？我藏了二十年，你爸都沒找到。`, `「${d.cardName}」！那張紙角角有油漬對不對，是你三歲的時候拿滷蛋蓋上去的。`, `「${d.cardName}」照著寫的做就對了，不要自己加東西，等你做熟了再加。`, `你翻到「${d.cardName}」了喔。寫那張的時候，你還在我肚子裡踢來踢去。`, `「${d.cardName}」那張先不要給別人看，隔壁問了我十年。`, `「${d.cardName}」這道是我的招牌，你要做到讓我認不出來是誰煮的。`);
   if (f.newDish === day) put(84, 'dish', `聽說店裡多了一道「${f.newDishName}」？等我回去，我要第一個吃。`, `「${f.newDishName}」是你想的喔？名字取得不錯，味道有沒有像名字一樣好？`, `你爸說今天有人點「${f.newDishName}」，還加點了一份。`, `「${f.newDishName}」留一份冰起來等我。算了，不要冰，我回去再吃現做的。`, `阿桃姨聽到「${f.newDishName}」，問我可不可以宅配來日本。`, `「${f.newDishName}」賣多少錢？不要賣太便宜，自己的功夫要算進去。`);
-  if (f.newIdea === day && c.here(f.newIdeaWho)) put(86, 'idea', `${f.newIdeaWho}跟我說，你真的把「${f.newIdeaName}」弄起來了。員工講的話有在聽，這點像我。`, `「${f.newIdeaName}」是${f.newIdeaWho}想的？找時間當著大家的面謝謝他，他會記一輩子。`, `店裡多了「${f.newIdeaName}」喔？拍一張給我看，我怕我回去認不得。`, `${f.newIdeaWho}好得意，傳了三張「${f.newIdeaName}」的照片給我。`, `「${f.newIdeaName}」花了多少？……好啦，好看就好。`, `我開店二十五年都沒想到「${f.newIdeaName}」。你們年輕人的腦袋真好用。`);
-  if (d.hired && d.hired.some(c.here)) { const w = d.hired.filter(c.here); put(74, 'hire', `你請了${w.join('、')}？新來的第一天最緊張，中午先問他有沒有吃飽。`, `${w.join('、')}今天第一天齁，做得慢是正常的，我們自己的小孩也是這樣教出來的。`, `又多了${w.join('、')}，店裡越來越熱鬧了。圍裙還夠嗎？櫃子上面還有兩件。`, `聽說${w.join('、')}笑起來很好看，外場的人緣很重要。`); }
+  if (f.newIdea === day && c.here(f.newIdeaWho)) put(86, 'idea', `${f.newIdeaWho}跟我說，你真的把「${f.newIdeaName}」弄起來了。員工講的話有在聽，這點像我。`, say(f.newIdeaWho, `「${f.newIdeaName}」是${f.newIdeaWho}想的？找時間當著大家的面謝謝他，他會記一輩子。`), `店裡多了「${f.newIdeaName}」喔？拍一張給我看，我怕我回去認不得。`, `${f.newIdeaWho}好得意，傳了三張「${f.newIdeaName}」的照片給我。`, `「${f.newIdeaName}」花了多少？……好啦，好看就好。`, `我開店二十五年都沒想到「${f.newIdeaName}」。你們年輕人的腦袋真好用。`);
+  if (d.hired && d.hired.some(c.here)) { const w = d.hired.filter(c.here); put(74, 'hire', `你請了${w.join('、')}？新來的第一天最緊張，中午先問${w.length > 1 ? '他們' : heOf(who(w[0]))}有沒有吃飽。`, `${w.join('、')}今天第一天齁，做得慢是正常的，我們自己的小孩也是這樣教出來的。`, `又多了${w.join('、')}，店裡越來越熱鬧了。圍裙還夠嗎？櫃子上面還有兩件。`, `聽說${w.join('、')}笑起來很好看，外場的人緣很重要。`); }
   if (d.found) put(78, 'evlostkid', ...EV.lostkid[0]);
   if (d.cops && !d.caught) put(72, 'cops', '隔壁說我們店門口停了警車，嚇得我筷子都掉了。沒事就好。');
   if (d.paid) put(66, 'paid', `${d.paid.name}真的有回來還錢？還帶香蕉？你看，人還是好的比較多。`, `欠錢的隔天就回來了，這種客人會跟我們一輩子。`);
@@ -6724,7 +6749,7 @@ function facts(c) {
   if (s.hyg < 52) put(77, 'hyg', '廚房是不是很久沒刷了？我在日本都聞得到。打烊要認真洗，衛生局不會先通知的。', '抽油煙機是不是在滴油？我人不在，可是我知道。');
   if ((s.wc ?? 80) < 40) put(76, 'wc', '有人在網路上說我們廁所有味道。客人看廁所就知道廚房乾不乾淨。', '廁所要派人去掃，不要等客人講。我以前是一個鐘頭看一次。');
   if (d.wasteCost >= 500) put(71, 'waste', `今天丟了 ${n$(d.wasteCost)} 元的菜？寧可賣到沒有，不要叫到丟掉。`, `${n$(d.wasteCost)} 元的菜進垃圾桶，我聽了睡不著。明天少叫一成試試看。`, '又丟菜了喔。快過期的先拿去炒，做成員工餐也好。');
-  if (d.lowestMood < 25 && c.here(d.lowestName)) put(79, 'tired', `聽說${d.lowestName}今天臉很臭？人不是鐵打的，忙的時候叫他去後面坐五分鐘。`, `${d.lowestName}累壞了吧。明天請他喝杯飲料，什麼都不用說，放在他旁邊就好。`, `你有沒有發現${d.lowestName}今天都沒在笑？我看人很準。`);
+  if (d.lowestMood < 25 && c.here(d.lowestName)) put(79, 'tired', say(d.lowestName, `聽說${d.lowestName}今天臉很臭？人不是鐵打的，忙的時候叫他去後面坐五分鐘。`), say(d.lowestName, `${d.lowestName}累壞了吧。明天請他喝杯飲料，什麼都不用說，放在他旁邊就好。`), `你有沒有發現${d.lowestName}今天都沒在笑？我看人很準。`);
   else if (d.botched + d.rude >= 4) put(73, 'botch', '今天好幾桌在嫌菜、嫌態度。不是他們不會做，是累到沒耐心了。', '菜會做壞，多半是人累了。班排鬆一點，菜就回來了。');
   const nu = Object.entries(d.nudgeBy || {}).filter(([n]) => c.here(n)).sort((a, b) => b[1] - a[1])[0];
   const GF = {
@@ -6736,7 +6761,7 @@ function facts(c) {
     mural: ['里長伯傳照片給我，我把手機放大再放大。把你畫得這麼大。我在飯店大廳哭，旁邊的人還以為我東西掉了。', '看板上我怎麼站在你後面？……這樣也好。本來就是你在前面了。'],
     greenloo: ['廁所那幾盆好漂亮，我看照片，還以為是哪間飯店。以前我放一塊香皂就很得意了。', '龜背芋不要天天澆水，土乾了再澆。清潔間的抹布要擰乾再掛，知道嗎。'],
   }; if (d.gift && GF[d.gift]) put(86, 'gift_' + d.gift, ...GF[d.gift]);
-  if (d.nudges >= 4 && nu) put(62, 'nudge', `${nu[0]}說你今天一直唸${d.nudges > 6 ? '，唸到耳朵長繭' : ''}。唸是要唸，也要讓人家喘口氣啦。`, `${nu[0]}又在滑手機喔？你走過去站在旁邊就好，不用開口，他會自己收起來。`, `今天抓了 ${d.nudges} 次偷懶？眼睛這麼利，跟我一樣。`);
+  if (d.nudges >= 4 && nu) put(62, 'nudge', `${nu[0]}說你今天一直唸${d.nudges > 6 ? '，唸到耳朵長繭' : ''}。唸是要唸，也要讓人家喘口氣啦。`, say(nu[0], `${nu[0]}又在滑手機喔？你走過去站在旁邊就好，不用開口，他會自己收起來。`), `今天抓了 ${d.nudges} 次偷懶？眼睛這麼利，跟我一樣。`);
   if (d.rushes >= 3) put(61, 'rush', c.cook ? `${c.cook}傳訊息跟我抱怨，說你一直催。催菜要有技巧，一天一兩次就好。` : '廚房說你一直催。催菜要有技巧，一天一兩次就好。', '催菜不要站在出餐口催。端一杯水過去，順便問一句，菜就會比較快。');
   if (d.joins) put(64, 'join', `今天有人多的客人，你們把桌子併起來給人家坐喔？${d.joins > 1 ? `一天併了 ${d.joins} 次。` : ''}一家人就是要坐同一桌，吃飯才會香。`, '併桌的客人記得送一碟小菜，人家是給我們方便。');
   if (d.nurses) put(60, 'nurse', '有媽媽用了育嬰室齁？我當年抱著你，都是躲在倉庫裡餵的，還要一邊聽外面有沒有人喊結帳。', '那間育嬰室很多媽媽在群組講，說終於有一間小吃店想到她們。');
@@ -6745,7 +6770,8 @@ function facts(c) {
   if (c.top) put(52, 'top', `今天${c.top.name}賣了 ${c.top.n} 份？明天材料記得多抓一點。`, `${c.top.n} 份${c.top.name}，廚房的手有沒有抽筋？`, `客人都點${c.top.name}喔？賣得好的就不要隨便改味道。`);
   if (d.drinkRev >= 1200) put(44, 'drink', `飲料賣了 ${n$(d.drinkRev)} 元，天氣真的熱。冰櫃晚上要補滿，不然早上不冰。`);
   if (d.truckLost) put(88, 'truckl', d.truckLost === 'bird' ? '貨送來要有人點，小胖鳥搬貨會一邊唱歌，唱到副歌就忘記數到第幾箱。' : '貨送來要有人點，阿土伯的司機有時候會少放一箱，不是故意的，是眼睛不好。');
-  for (const e of d.evs || []) { if (!EV[e.id] || ['lizhang', 'inspect', 'mouse', 'lostkid'].includes(e.id)) continue; const L = EV[e.id][e.ok ? 0 : 1]; put((e.ok ? 63 : 67) + (e.id === 'quake' || e.id === 'ring' ? 12 : 0), 'ev' + e.id + (e.ok ? 1 : 0), ...L); }
+  // 上一版存在中午的檔沒有記選了哪一個（c），那幾件就不提，免得講反
+  for (const e of d.evs || []) { if (!EV[e.id] || e.c === undefined || ['lizhang', 'inspect', 'mouse', 'lostkid'].includes(e.id)) continue; const [k, L] = evTell(e); put((e.ok ? 63 : 67) + (e.id === 'quake' || e.id === 'ring' ? 12 : 0), k, ...L); }
   if (day === 1) { if (f.lizhang === 'free') put(85, 'li', '里長伯有沒有去？他是不是跟你說我都算他免錢？我哪有！我都算他八折！'); else if (f.lizhang === 'full') put(85, 'li', '里長伯在群組說你「很會做生意」。這是在虧你。下次算他八折啦。'); else if (f.lizhang === 'eighty') put(85, 'li', '里長伯有去喔？有記得打八折，乖。'); }
   return out;
 }
@@ -7356,7 +7382,7 @@ const Pal = {
     p.cup = id === 'drink' ? cup : null; p.hold = null; p.peek = 0; f.cup = null; f.act = p.anim = a; f.t = 4;
   },
   // 頭上的小長條：還能陪的人，現在還剩多少耐心
-  palMarks() { const b = this.rt && this.rt.bk; if (!b || !this.palPer()) return []; const left = this.palLeft(); return b.folk.filter(f => !f.bye && (this.palMet(f.def) || left)).map(f => ({ key: 'pal' + f.p.id, kind: this.palMet(f.def) ? 'pm ok' : 'pm', icon: 'love', tag: f.def.name, label: f.def.name, p: f.p, ratio: f.def.mood / 100, passive: true, target: f })); },
+  palMarks() { const b = this.rt && this.rt.bk; if (!b || !this.palPer()) return []; const left = this.palLeft(); return b.folk.filter(f => !f.bye && (this.palMet(f.def) || left)).map(f => ({ key: 'pal' + f.p.id, kind: this.palMet(f.def) ? 'pm ok' : 'pm', icon: 'love', tag: f.def.name, label: f.def.name, p: f.p, ratio: Math.round(f.def.mood) / 100, passive: true, target: f })); },
 };
 
 /* ===== pay.js ===== */
@@ -7419,11 +7445,17 @@ const RECTS = {
   claw: { x0: 13.85, x1: 14.5, z0: 11.3, z1: 12.08 }, cathouse: { x0: 12.95, x1: 13.45, z0: 11.3, z1: 11.85 }, board: { x0: 7.1, x1: 7.94, z0: 11.3, z1: 11.75 },
 };
 const SIDE_AT = { x: 8.2, z: 10.08 }, SIDE_PRICE = 30;
-// 客人看到新東西會講一句
+// 客人看到新東西會講一句，同一餐不會聽到兩次一樣的。KIDSAY 是小朋友才會說的
+const KIDSAY = ['媽媽你看，我的畫掛在那邊！', '我要畫一隻最大的恐龍！', '媽媽給我十塊！'];
 const SEE = {
-  bell: ['按一下鈴就有人來，方便欸'], cart: ['你們收桌子變好快喔'], radio: ['廚房在放歌喔？難怪這麼有精神'], kids: ['媽媽你看，我的畫掛在那邊！'], tea: ['麥茶可以自己倒喔？太好了'], umbrella: ['有傘桶，終於不用抱著濕雨傘'], lights: ['外面那排燈好漂亮，遠遠就看到'], fan: ['這台風扇吹過來剛剛好'],
-  board: ['推薦黑板的字好漂亮，誰寫的？'], shelf: ['菜比上次快好多'], plants: ['門口的花是誰種的？好有心'], camera: ['有裝監視器喔，這樣比較安心'], karaoke: ['等一下我們去唱一首！'],
-  slide: ['咦，這桌子推起來好順'], cushion: ['椅子有坐墊了欸，好軟', '這花布跟我阿嬤家的一樣！'], tiles: ['這地磚好美，我要拍一張', '走道鋪花磚，整間店都亮起來了'], neon: ['霓虹燈亮起來了，好有感覺', '從路口就看到「好吃」兩個字'], jukebox: ['點唱機！我年輕的時候也有一台', '這首我會唱，不要跟我搶'],
+  bell: ['按一下鈴就有人來，方便欸', '終於不用把手舉到痠', '這個鈴的聲音滿好聽的', '等一下加點，按一下就好'], cart: ['你們收桌子變好快喔', '有推車喔，難怪一趟就收完', '隔壁桌才剛走，就收乾淨了', '那台推車好可愛，還有輪子'],
+  radio: ['廚房在放歌喔？難怪這麼有精神', '師傅炒菜有節奏欸，你聽', '這首我媽洗碗的時候都在唱', '好久沒聽到收音機的聲音了'], kids: ['媽媽你看，我的畫掛在那邊！', '我要畫一隻最大的恐龍！', '小朋友的畫掛一整排，好可愛', '有蠟筆可以畫，小孩就坐得住了'],
+  tea: ['麥茶可以自己倒喔？太好了', '我去倒麥茶，你們要不要？', '這麥茶好香，像我阿嬤煮的', '先喝一杯麥茶，慢慢等'], fan: ['這台風扇吹過來剛剛好', '坐這裡有風，舒服', '多一台風扇差好多', '風扇轉過來了，好涼'],
+  umbrella: g => g.weather === '雨' ? ['有傘桶，終於不用抱著濕雨傘', '踏墊踩兩下，鞋子就乾了', '雨這麼大，還好有地方放傘', '門口有踏墊，才不會滑'] : ['門口多了踏墊，店裡乾淨好多', '有傘桶喔，下雨天也可以來', '老闆很細心欸，還放了傘桶'],
+  lights: g => g.rt.per === 'dinner' ? ['外面那排燈好漂亮，遠遠就看到', '從路口就看到你們的燈了', '燈串一亮，整條騎樓都有氣氛', '我剛剛在燈下面拍了一張'] : ['外面掛了燈串，晚上一定很漂亮', '騎樓那排燈是新的喔？', '掛燈串好像在過節'],
+  board: ['推薦黑板的字好漂亮，誰寫的？', '我是看到門口的黑板才進來的', '下次來點黑板上那一道', '今日推薦，看了就餓'], shelf: ['菜比上次快好多', '你們師傅的手腳變好快', '廚房收得好整齊喔', '才剛點完，裡面就開火了'],
+  plants: ['門口的花是誰種的？好有心', '門口那幾盆花開得好漂亮', '有種花，走過來心情就好', '那盆粉紅色的叫什麼？我也想種', '我剛剛在門口看花看了好久'], camera: ['有裝監視器喔，這樣比較安心'], karaoke: ['等一下我們去唱一首！'],
+  slide: ['咦，這桌子推起來好順', '桌子一推就過去，不會吱吱叫', '地板都沒有刮到欸'], cushion: ['椅子有坐墊了欸，好軟', '這花布跟我阿嬤家的一樣！'], tiles: ['這地磚好美，我要拍一張', '走道鋪花磚，整間店都亮起來了'], neon: ['霓虹燈亮起來了，好有感覺', '從路口就看到「好吃」兩個字'], jukebox: ['點唱機！我年輕的時候也有一台', '這首我會唱，不要跟我搶'],
   honor: ['這三張老電影海報好漂亮，哪裡找的？', '《黑貓大戰醬油怪》……這部我也想看'], postcards: ['老闆娘去北海道玩喔？', '這張是哪裡？風景好漂亮'], uniform: ['新制服好好看，外面有賣嗎？', '大家穿一樣，整個很有精神'], selfbar: ['小菜一碟三十，我多拿一碟', '那碟花生是我的，不准動'], fishtank: ['那隻紅的一直看著我欸', '等菜的時候看魚，好療癒'], claw: ['再一次就好，剛剛差一點點！', '媽媽給我十塊！'], cathouse: ['橘貓有自己的房子了！', '小貓在裡面睡覺，小聲一點'], cooler2: ['哇，飲料變好多種', '有彈珠汽水欸！', '袋裝紅茶冰，好久沒看到了'],
 };
 const Ideas2 = {
@@ -7437,7 +7469,9 @@ const Ideas2 = {
   waitCalm() { return (this.has('fishtank') ? 1.08 : 1) * (this.has('honor') ? 1.06 : 1) * (this.has('jukebox') ? 1.05 : 1) * (this.gift('train') ? 1.06 : 1); },
   // 坐下來以後，偶爾有人注意到店裡變了，新的東西最常被講
   seeNew(pa) {
-    if (pa.vip) return; const s = this.s, own = { ...s.ideas, ...s.gifts }, see = k => SEE[k] || (GIFT[k] && GIFT[k].see), l = Object.keys(own).filter(k => see(k) && k !== 'karaoke' && k !== 'camera'); if (!l.length || !this.chance(0.24)) return; const fresh = l.filter(k => s.day - own[k] <= 1), id = fresh.length && this.chance(0.7) ? this.pick(fresh) : this.pick(l), q = this.pick(pa.members.filter(m => !m.look.kid || ['claw', 'kids', 'cathouse', 'fishtank', 'bigcat', 'train', 'puppet', 'nezha'].includes(id)).concat(pa.members[0])); this.say(q, this.pick(see(id)), 'happy');
+    if (pa.vip) return; const s = this.s, rt = this.rt, own = { ...s.ideas, ...s.gifts }, meal = s.day + rt.per; if (!rt.saw || rt.saw.k !== meal) rt.saw = { k: meal, l: [] };
+    const kids = pa.members.filter(m => m.look.kid && !m.look.tot), see = k => { const v = SEE[k] || (GIFT[k] && GIFT[k].see) || []; return (typeof v === 'function' ? v(this) : v).filter(t => !rt.saw.l.includes(t) && (kids.length || !KIDSAY.includes(t))); }, l = Object.keys(own).filter(k => k !== 'karaoke' && k !== 'camera' && see(k).length); if (!l.length || !this.chance(0.24)) return;
+    const fresh = l.filter(k => s.day - own[k] <= 1), id = fresh.length && this.chance(0.7) ? this.pick(fresh) : this.pick(l), t = this.pick(see(id)), q = this.pick(KIDSAY.includes(t) ? kids : pa.members.filter(m => !m.look.kid || ['claw', 'kids', 'cathouse', 'fishtank', 'bigcat', 'train', 'puppet', 'nezha'].includes(id)).concat(pa.members[0])); rt.saw.l.push(t); this.say(q, t, 'happy');
   },
   // 有些客人會自己去拿一碟小菜
   sideWant(pa) { pa.wantSide = !pa.vip && this.has('selfbar') && this.chance(pa.size > 3 ? 0.6 : 0.42) ? (pa.size > 3 ? 2 : 1) : 0; if (pa.wantSide && !pa.want) pa.wantT = 3 + this.rand() * 6; },
@@ -8225,7 +8259,7 @@ const Typhoon = {
   // how：self 自己修（acc 是準頭，一樣東西今天只能試一次）、pro 請阿義
   tyFix(id, how, acc = 0) {
     const s = this.s, W = this.rt.ty; if (how === 'self') return this.gearSelf(id, acc); const c = this.tyCost(id); if (how !== 'pro' || s.money < c || W.pro.q.includes(id)) return { ok: false };
-    s.money -= c; this.day.misc -= c; W.pro.q.push(id); this.day.log.push(`請水電行的阿義修${GEARS[id].name}，花了 ${c.toLocaleString()} 元`); this.sfx('good'); return { ok: true, cost: c };
+    s.money -= c; this.day.misc -= c; this.outlay(c); W.pro.q.push(id); this.day.log.push(`請水電行的阿義修${GEARS[id].name}，花了 ${c.toLocaleString()} 元`); this.sfx('good'); return { ok: true, cost: c };
   },
   tyLook() { const W = this.rt.ty; if (W) W.cur = null; this.rt.mgr.p.anim = 'idle'; this.pause('look', false); },
   // 阿義騎車過來，一樣一樣修。st：0 看下一樣、1 走過去、2 在修、3 回去
@@ -8568,7 +8602,7 @@ class Game {
   fire(id) {
     const s = this.s, def = s.staff.find(x => x.id === id); if (!def) return;
     s.staff = s.staff.filter(x => x.id !== id); delete s.shift[id];
-    s.money -= def.wage; this.day.misc -= def.wage; this.day.log.push(`資遣${def.name}，給了一天工資`); (this.day.fired ||= []).push(def.name); (s.gone ||= []).push(id);
+    s.money -= def.wage; this.day.misc -= def.wage; this.day.sever = (this.day.sever || 0) + def.wage; this.day.log.push(`資遣${def.name}，給了一天工資`); (this.day.fired ||= []).push(def.name); (s.gone ||= []).push(id);
     const st = this.rt.staff.find(x => x.def === def);
     if (st) { this.rt.staff = this.rt.staff.filter(x => x !== st); this.go(st.p, P$1.spawnL.x, P$1.spawnL.z, () => this.remove(st.p)); }
     for (const o of s.staff) o.mood = clamp$m(o.mood - 4, 0, 100);
@@ -9536,7 +9570,7 @@ class Game {
         this.evWhy = ev.def.title; const text = ev.def.late(this, ev.ctx); this.evWhy = undefined; this.metNote(ev, -1, this.fxLog);
         this.finishEvent(ev);
         this.day.log.push(`【${ev.def.title}】沒有處理`);
-        (this.day.evs ||= []).push({ id: ev.def.id, ok: false }); this.emit('eventLate', ev, text, this.fxLog); this.fxLog = null;
+        this.evNote(ev, -1, this.fxLog, false); this.emit('eventLate', ev, text, this.fxLog); this.fxLog = null;
         this.sfx('bad');
       }
     }
@@ -9553,9 +9587,11 @@ class Game {
     this.evWhy = ev.def.title; const text = c.run(this, ev.ctx); this.evWhy = undefined;
     const fx = this.fxLog || []; this.fxLog = null; this.metNote(ev, i, fx); this.thenDo = c.then || null; this.thanks = this.clueThanks(ev, fx); if (this.thanks) this.thanks.look = (ev.ctx.v && ev.ctx.v.p.look) || (ev.ctx.party && (ev.ctx.party.members.find(q => !q.look.kid) || ev.ctx.party.members[0]).look) || 'mgr';
     this.finishEvent(ev);
-    this.day.log.push(`【${ev.def.title}】${this.choiceLabel(ev, i)}`); (this.day.evs ||= []).push({ id: ev.def.id, ok: fx.reduce((a, f) => a + (['這桌客人', '人情', '口碑', '全場客人'].includes(f.k) ? Math.sign(f.v) : 0), 0) >= 0 });
+    this.day.log.push(`【${ev.def.title}】${this.choiceLabel(ev, i)}`); this.evNote(ev, i, fx, fx.reduce((a, f) => a + (['這桌客人', '人情', '口碑', '全場客人'].includes(f.k) ? Math.sign(f.v) : 0), 0) >= 0);
     return { text, fx };
   }
+  // 晚上媽媽會提到今天的事：c 是選了哪一個（沒處理是 -1），m 是收進來或賠掉的錢，x 是影響了幾樣
+  evNote(ev, c, fx, ok) { fx ||= []; (this.day.evs ||= []).push({ id: ev.def.id, ok, c, m: fx.reduce((a, f) => a + (f.k === '現金' ? f.v : 0), 0), x: fx.length }); }
   closeEvent() { this.pause('event', false); const f = this.thenDo; this.thenDo = null; if (f) f(this); const c = this.thanks; this.thanks = null; if (c && !this.rt.mouse && !this.pauses.size) this.result({ ok: 1, clue: c }); }
 
   // ---------- 時段與結算 ----------
@@ -10216,7 +10252,7 @@ const Decor = {
     const cg = new THREE.ConeGeometry(0.42, 1.5, 16, 1, true); cg.translate(0, -0.75, 0); cg.rotateX(-1.0); this.beam = new THREE.Mesh(cg, new THREE.MeshBasicMaterial({ color: '#FFE9B0', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.09, side: THREE.DoubleSide, toneMapped: false })); this.beam.visible = false; this.scene.add(this.beam);
     this.cops = [add('#FF3A30', 5.5), add('#3A6CFF', 5.5)]; this.cops[0].position.set(2.4, 1.6, 13.4); this.cops[1].position.set(5.2, 1.6, 13.4); this.siren = false;
   },
-  boardTex() { const d = this.devTop; return today(d ? DISH[d].name : '三杯雞', d ? DISH[d].price : 180, !!d); },
+  boardTex() { const d = this.devTop, q = DISH[d || 'sanbei']; return today(q.name, q.price, !!d); },
   // 把提議蓋出來。live：當場完成的，會彈出來、冒灰塵
   makeIdea(id, live) {
     const rec = this.ideaM[id] = { g: new THREE.Group() }; this.scene.add(rec.g);
@@ -13224,7 +13260,8 @@ Object.assign(World.prototype, Decor, LooView, Corner, Yard3D, Street3D, Tables3
 // 整條街的傘共用三個小模型（花布傘、透明傘、收好的傘），一次畫完，人再多也只多三次繪製；沒下雨的日子完全不畫。
 const MAX = 48, IN$2 = [-0.75, 24.1, -0.2, 11.3], SPAN = 0.53, TOP = 0.86, ROD = '#3A3A42';
 const CLOTH = ['#D8483C', '#2F5FA8', '#474A58', '#2F8F7F', '#E2A93B', '#E58AA0', '#7A5FA8', '#6FB4D8'], COAT = ['#F2C230', '#3E7CB8', '#E58AA0', '#5AA37A', '#E8833A'];
-const NOBODY = { cine: 1, back: 1, cat: 1, thief: 1 }, FREE = { cust: 1, togo: 1, visitor: 1 };                         // 不撐傘的／收了傘會拿在手上的
+const NOBODY = { cine: 1, cat: 1, thief: 1 }, FREE = { cust: 1, togo: 1, visitor: 1 };                         // 不撐傘的／收了傘會拿在手上的
+const dry = p => !!NOBODY[p.kind] || p.role === 'back';                                 // 休息室蓋在很遠的地方，用位置看會以為在街上：在裡面休息的人不撐傘也不穿雨衣
 const ROUGH = { push: 1, flee: 1, chase: 1, cuff: 1, dun: 1 }, HANDS = { tug: 1, fall: 1, bow: 1, fix: 1, sweep: 1, lift: 1, swing: 1, slide: 1, ride: 1 };
 const girl$2 = l => l.f ?? ['pony', 'bun', 'bob', 'perm', 'long', 'flow'].includes(l.hair), st$7 = v => v < 0 ? 0 : v > 1 ? 1 : v, lerp$5 = (a, b, k) => a + (b - a) * k;
 const dice = (id, k) => { let h = Math.imul(id ^ (k * 0x9E3779B1), 0x85EBCA6B); h ^= h >>> 13; h = Math.imul(h, 0xC2B2AE35); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
@@ -13268,11 +13305,11 @@ class Brolly {
     return (p.rg = { coat: L.kid || L.tot || d(2) < (work ? 0.55 : 0.07) + (this.rain ? this.rain.k : 0) * 0.45 ? COAT[L.kid || L.tot ? [0, 0, 1, 2, 3][Math.floor(u * 5)] : [0, 1, 1, 3, 4][Math.floor(u * 5)]] : null, col: CLOTH[Math.floor(u * CLOTH.length)], clear: d(3) < 0.3 ? 1 : 0, side: d(4) < 0.5 ? 1 : 0, up: 1 + (i % 2) * 0.16, spin: u * 6, put: 0 });
   }
   // 剛走進畫面的人：一開始就穿好雨衣，不用做兩次模型
-  greet(p) { const R = this.rain; if (R && R.on && !NOBODY[p.kind] && this.meet(p).coat) p.rc = outside(p, true) ? p.rg.coat : null; }
+  greet(p) { const R = this.rain; if (R && R.on && !dry(p) && this.meet(p).coat) p.rc = outside(p, true) ? p.rg.coat : null; }
   begin() { this.n[0] = this.n[1] = this.n[2] = 0; }
   // 算這個人現在該不該撐傘。hr、hl 是右手、左手已經拿著的東西；回傳要舉傘的手
   step(o, p, dt, moving, a, hr, hl) {
-    const R = this.rain, on = !!(R && R.on) && !NOBODY[p.kind]; if (!on && !o.um && !o.uv && !p.rc) { o.um = 0; return null; }
+    const R = this.rain, on = !!(R && R.on) && !dry(p); if (!on && !o.um && !o.uv && !p.rc) { o.um = 0; return null; }
     const g = on ? this.meet(p) : p.rg, out = on && (o.wo = outside(p, o.wo)); if (!g) return null;
     if (g.coat) { const c = out ? g.coat : null; if ((p.rc || null) !== c) { p.rc = c; this.F.redo.push(p); } return null; }
     const busy = !!(p.carry || p.hold || p.haul) || (moving ? ROUGH[p.gait] : HANDS[a]) || hr && hl, want = out && !busy, sat = p.sit && !out;
@@ -14894,7 +14931,7 @@ const PhoneUI = {
     const g = this.g, s = g.s, J = g.rt.job, no = g.jobBlock(), meal = g.rt.per === 'lunch' ? '中午' : '晚上', cnt = r => s.staff.filter(x => x.role === r).length;
     const head = `<p class="jn"><span>現在 <b class="num">${s.staff.length}</b>／${MAX_STAFF} 人</span><span>${JOBS.map(([k, n]) => `${n} ${cnt(k)}`).join('　')}</span></p>`;
     if (J) {
-      J.seen = true; const card = q => { const c = g.candidate(q.id), t = g.s.staff.find(x => x.id === q.id), bl = g.callBlock(q.id), st = t ? 'in' : q.st; return `<div class="jr${st === 'no' ? ' no' : ''}">${this.face(c.look, 'lg')}<div><h4>${c.name}<small>${c.age} 歲．${g.jobName(c.role)}．日薪 ${fmt$5(c.wage)}</small></h4><p>${c.say}</p><small>${c.bio}</small></div>${st === 'in' ? '<p class="jst gn">已經來上班了</p>' : st === 'come' ? `<p class="jst">${s.cool[q.id] === s.day ? '今天談過了' : '在路上了，到了會站在櫃檯前面'}</p>` : st === 'no' ? '<p class="jst">婉拒了</p>' : `<div class="two"><button type="button" class="btn sm" data-act="mob-pass" data-v="${q.id}">不適合</button><button type="button" class="btn sm pri" data-act="mob-call" data-v="${q.id}"${bl ? ' disabled' : ''}>${bl || '請他現在過來'}</button></div>`}</div>`; };
+      J.seen = true; const card = q => { const c = g.candidate(q.id), t = g.s.staff.find(x => x.id === q.id), bl = g.callBlock(q.id), st = t ? 'in' : q.st; return `<div class="jr${st === 'no' ? ' no' : ''}">${this.face(c.look, 'lg')}<div><h4>${c.name}<small>${c.age} 歲．${g.jobName(c.role)}．日薪 ${fmt$5(c.wage)}</small></h4><p>${c.say}</p><small>${c.bio}</small></div>${st === 'in' ? '<p class="jst gn">已經來上班了</p>' : st === 'come' ? `<p class="jst">${s.cool[q.id] === s.day ? '今天談過了' : '在路上了，到了會站在櫃檯前面'}</p>` : st === 'no' ? '<p class="jst">婉拒了</p>' : `<div class="two"><button type="button" class="btn sm" data-act="mob-pass" data-v="${q.id}">不適合</button><button type="button" class="btn sm pri" data-act="mob-call" data-v="${q.id}"${bl ? ' disabled' : ''}>${bl || `請${heOf(c)}現在過來`}</button></div>`}</div>`; };
       return `${head}<div class="jad"><b>誠徵　${g.jobName(J.role)}</b><p>${g.pitchName(J.pitch)}</p><small>滿福小吃部．${J.time} 貼出</small></div>${J.list.length ? J.list.slice().reverse().map(card).join('') : ''}<p class="hint">${J.none ? '沒有人回。會做這個的，附近都問過了，下一餐換找別的人手。' : J.wait.length ? '貼出去了，等一下就會有人回。可以先回去顧店。' : `${meal}的回覆都在這裡了。沒叫來的人，明天早上在「員工」那一頁等你。`}</p>`;
     }
     if (no) return `${head}<p class="hint">${no}。</p>`;
@@ -15062,7 +15099,7 @@ const More = {
   // ---------- 誰先幫我站櫃檯 ----------
   coverShow(q) {
     this.hideCard(); this.audio.play('order'); const g = this.g, me = this.face(g.rt.mgr.p.look, 'xl'), l = q.list.slice(0, 3);
-    this.dlg({ cls: 'cvr', face: me, blue: 1, tag: '櫃檯', title: '誰先幫我站櫃檯？', text: q.why === 'insp' ? '你要陪稽查員走一圈。這段時間，結帳和電話交給他。' : '你要去門口坐一下。這段時間，結帳和電話交給他。',
+    this.dlg({ cls: 'cvr', face: me, blue: 1, tag: '櫃檯', title: '誰先幫我站櫃檯？', text: q.why === 'insp' ? '你要陪稽查員走一圈。這段時間，結帳和電話先請人顧。' : '你要去門口坐一下。這段時間，結帳和電話先請人顧。',
       choices: l.map((c, i) => btn$3('cover', `${this.face(c.st.def.look, 'xs')}<span>${c.st.def.name}${i ? '' : '<em>推薦</em>'}<small><span class="nw">${c.what}．</span><span class="nw">親切 ${Math.round(c.st.def.charm)}</span></small></span>`, c.st.def.id, i ? '' : 'pri')).join('') + btn$3('cover', '先空著，我很快回來', '') });
   },
 
@@ -15139,7 +15176,7 @@ const LESSON = [
   { id: 'clear', kinds: ['clear'], t: '這桌吃飽了。\n點桌上的 OK，請人來收。' },
   { id: 'wc', kinds: ['wc'], t: '廁所也要顧。\n點拖把，請人去掃乾淨。', none: '廁所在這邊，用久了會髒。\n看到拖把就點一下，請人去掃。' },
   { id: 'slack', kinds: ['slack', 'gab', 'doze'], t: '有人在偷懶！\n點一下，就會回來做事。' },
-  { id: 'truck', kinds: ['truck'], t: '送貨的來了。\n點一下，請人過去點貨。' },
+  { id: 'truck', kinds: ['truck'], t: '送貨的來了。\n點一下，請人過去點貨。', more: 1 },
   { id: 'tired', kinds: ['tired', 'fed'], t: m => `${m.target.def.name}累了。\n點開來，請喝飲料或去休息。`, more: 1 },
 ];
 
@@ -15192,7 +15229,7 @@ const Coach = {
     switch (g.phase) {
       case 'morning': return this.coMorning(q);
       case 'service': return this.coService(now);
-      case 'break': return tip('break', '[data-act=dinner]', '中午辛苦了！先補貨，再去休息室陪陪大家，\n好了就開晚餐。');
+      case 'break': return tip('break', '[data-act=dinner]', '中午辛苦了！先補貨，\n再去休息室陪陪大家，\n好了就開晚餐。');
       case 'closing': return tip('closing', '[data-act=close-day]', '誰掃哪裡都排好了，\n按這裡開始打掃。');
       case 'night': return tip('night', '[data-act=next]', '賺多少、口碑怎麼來，都在這裡。\n薪水和房租每天都要付，錢要留夠。\n遇到小遊戲，會先示範給你看。\n明天就交給你囉！');
     }
@@ -15533,7 +15570,7 @@ const Scenes = {
     const cl = Object.values(RECIPES).filter(x => !g.clueCooked(x) && g.clueKnown(x)).sort((x, y) => g.clueKnown(y).length - g.clueKnown(x).length).slice(0, 5), on = cl.find(x => x.name === this.clueOn);
     return seg + (cl.length ? `<div class="clr"><em>線索</em>${cl.map(x => `<button type="button" class="${x === on ? 'on' : ''}" data-act="clue-use" data-v="${x.name}">${x.name}<small>${g.clueKnown(x).length}／4</small></button>`).join('')}</div>${on ? `<div class="cln">${this.slots(on, g.clueKnown(on))}<small>${g.clueFull(on) ? '四樣都知道了，直接開始！' : '問號的地方要靠你猜，猜對名字就會出來。'}</small></div>` : ''}` : '') + `<div class="dv"><div class="dvf">${row('chef', '擔當', this.face(c.look, 'xs'), c.name, `${g.jobName(c.role)}<i>．耐心 ${Math.round(c.mood)}</i>`, `<b class="num cap">${cap}</b>`)}${row('m', '做法', `<i class="ing ic">${ICON['m_' + q.m] || ICON.pan}</i>`, METHOD[q.m].name, `<i>${METHOD[q.m].tip}</i>`, stars(METHOD[q.m].star))}${row('a', '主料', fi(q.a), ING[q.a].name, `一份 ${ING[q.a].cost} 元`, stars(FOODS[q.a].star))}${row('b', '配料', fi(q.b), ING[q.b].name, `一份 ${ING[q.b].cost} 元`, stars(FOODS[q.b].star))}${row('s', '調味', fi(q.s), SEASON[q.s].name, '', stars(SEASON[q.s].star))}
       <div class="dvr tot"><em>合計</em><b class="${can ? 'ok' : 'warn'}">${can ? '可以烹飪' : '超過他的本事'}</b><span class="rt">${ICON.star}<b class="num">${st}／${cap}</b></span></div></div>
-      <div class="dvp"><div class="plate">${`<img alt="" src="${this.previewShot(q)}">`}</div><h3>${secret ? '？？？' : devName(q)}</h3><p class="cm">${this.face(c.look, 'xs')}<span>${g.devHint(c, q)}</span></p>${old ? `<p class="hint">做過了：味道 ${old.taste}、賣相 ${old.look}</p>` : ''}${btn('dev-go', left < 1 ? '再試一道<small>今天已經試了兩道</small>' : poor ? `材料費 ${cost} 元，現金不夠` : `開始製作料理<small>材料費 ${cost} 元．還能試 ${left} 道</small>`, '', left < 1 ? '' : 'pri' + (poor ? 'off' : ''))}</div></div>`;
+      <div class="dvp"><div class="plate">${`<img alt="" src="${this.previewShot(q)}">`}</div><h3>${secret ? '？？？' : devName(q)}</h3><p class="cm">${this.face(c.look, 'xs')}<span>${g.devHint(c, q)}</span></p>${old ? `<p class="hint">做過了：<span class="nb">味道 ${old.taste}、</span><span class="nb">賣相 ${old.look}</span></p>` : ''}${btn('dev-go', left < 1 ? '再試一道<small>今天已經試了兩道</small>' : poor ? `材料費 ${cost} 元，現金不夠` : `開始製作料理<small><span class="nb">材料費 ${cost} 元．</span><span class="nb">還能試 ${left} 道</span></small>`, '', left < 1 ? '' : 'pri' + (poor ? 'off' : ''))}</div></div>`;
   },
   // 一道秘方的四格：知道的寫出來，不知道的打問號
   slots(r, k, neu = []) { return `<span class="slt">${[['m', '做法'], ['a', '食材'], ['b', '食材'], ['s', '醬料']].map(([x, n]) => `<i class="${k.includes(x) ? 'kn' : ''}${neu.includes(x) ? ' nw' : ''}"><u>${n}</u>${k.includes(x) ? slotName(r, x) : '？'}</i>`).join('')}</span>`; },
@@ -15545,7 +15582,7 @@ const Scenes = {
   inspForm(I) { const R = I.R, W = { top: '特優', pass: '優', warn: '改善', fine: '罰單' }[R.r]; this.w.focus(2.6, 8.4, 5.2); this.dlg({ cls: 'ip', face: this.face(VISITORS.inspector, 'xl'), blue: R.r === 'pass' || R.r === 'top', tag: '衛生局', title: `第 ${I.no} 次稽查結果`, text: R.text, extra: `<div class="ipf"><table>${I.list.map(q => `<tr><th>${q.name}</th><td class="${q.live ? '' : 'no'}">現場 ${q.live ? '○' : '✕'}</td><td class="${q.ok ? '' : 'no'}">回答 ${q.ok ? '○' : '✕'}</td></tr>`).join('')}</table><span class="ipg${W.length > 1 ? ' two' : ''} ${R.r}">${W}</span></div><div class="fx">${R.fx.map(f => `<span class="${f.v < 0 ? 'neg' : ''}">${f.k} ${f.k === '現金' ? `−${Math.abs(f.v).toLocaleString()}` : f.v > 0 ? '↑' : '↓'}</span>`).join('')}</div>`, choices: '<button type="button" class="btn pri" data-act="ev-ok">知道了</button>' }); },
   clueCard(c, act) {
     const look = c.look === 'mgr' ? this.g.rt.mgr.p.look : c.look; this.audio.play('paper'); if (c.flop) { this.dlg({ cls: 'clu', face: `<span class="pt xl ic">${ICON.post}</span>`, tag: '美食社團', title: `「${c.who}」的貼文`, text: c.text, note: '今天沒有跟做菜有關的，明天再來滑。', choices: btn(act, '關掉手機', '', 'pri') }); return; }
-    const r = c.r, title = { g: c.who === '這桌客人' ? '這桌客人想起一道菜' : '他想起一道菜', p: `${c.who}打掃的時候撿到的`, n: `「${c.who}」的貼文`, o: '媽媽的一句話', v: '他想起一道菜' }[c.src];
+    const r = c.r, title = { g: c.who === '這桌客人' ? '這桌客人想起一道菜' : `${heOf(look && { look })}想起一道菜`, p: `${c.who}打掃的時候撿到的`, n: `「${c.who}」的貼文`, o: '媽媽的一句話', v: '他想起一道菜' }[c.src];
     this.dlg({ cls: `clu s-${c.src}`, face: look ? this.face(look, 'xl') : `<span class="pt xl ic">${ICON[c.src === 'p' ? 'scrap' : c.src === 'n' ? 'post' : 'bulb']}</span>`, blue: 1, tag: CLUE_SRC[c.src], title, text: '', extra: `<div class="clp"><p>${this.ends(c.src === 'g' ? `「謝謝你。聞到你們家的味道，就想起${r.name}。${c.text}」` : c.text).replace(/\n/g, '<br>')}</p></div><div class="clk"><b>${r.name}</b>${this.slots(r, this.g.clueKnown(r), c.neu)}</div>`, note: c.full ? '四樣都湊齊了！明天早上可以直接照著做。' : '', choices: btn(act, c.full ? '太好了，記下來' : '記在研發的本子裡', '', 'pri') });
   },
   clueUse(name) { const g = this.g, r = Object.values(RECIPES).find(x => x.name === name), k = g.clueKnown(r), q = this.devQ(), was = this.clueOn === name && this.dseg !== 'tips'; this.dseg = 'make'; if (was) { this.clueOn = null; return; } this.clueOn = name; if (k.includes('m')) q.m = r.m; if (k.includes('s')) q.s = r.s; const A = k.includes('a') ? r.a : null, B = k.includes('b') ? r.b : null; if (A) q.a = A; if (B) q.b = B; if (q.a === q.b) { const o = FK.find(x => x !== q.a && x !== r.a && x !== r.b); if (A && !B) q.b = o; else q.a = o; } },
@@ -15606,18 +15643,18 @@ const Scenes = {
     const g = this.g, T = g.startTalk(id); if (!T) { this.toast(g.s.staff.length >= MAX_STAFF ? `人手最多 ${MAX_STAFF} 位` : '今天談過了，明天再約', 'bad'); return; } this.audio.play('door'); this.closeSheet(); this.w.focus(3.4, 8.6, 5.4); this.talkDraw();
   },
   talkDraw() {
-    const g = this.g, T = g.talk, c = T.c, o = g.talkOpts(), k = T.know, h = clamp$5(T.heart, 0, 100), od = Math.round(g.talkOdds() * 100), an = g.s.staff.find(x => x.id === 'an') || g.s.staff.find(x => !isK(x.role)) || g.s.staff[0], LK = { money: '在意薪水', drink: '看起來很渴', food: '肚子很餓', praise: '喜歡聽故事' }, end = T.state !== 'open' || T.turns <= 0;
+    const g = this.g, T = g.talk, c = T.c, o = g.talkOpts(), k = T.know, he = heOf(c), h = clamp$5(T.heart, 0, 100), od = Math.round(g.talkOdds() * 100), an = g.s.staff.find(x => x.id === 'an') || g.s.staff.find(x => !isK(x.role)) || g.s.staff[0], LK = { money: '在意薪水', drink: '看起來很渴', food: '肚子很餓', praise: '喜歡聽故事' }, end = T.state !== 'open' || T.turns <= 0;
     const facts = [`<span class="ft">${SKILL_LABEL[c.role]}　履歷寫 ${abilOf(c)} 分${k.skill ? `．<b class="${k.skill < abilOf(c) ? 'warn' : 'gn'}">實際 ${k.skill} 分</b>` : ''}</span>`, `<span class="ft">體力 ${c.stam} 分</span>`, k.honest != null ? `<span class="ft">${k.honest > 0.85 ? '很老實' : k.honest > 0.6 ? '還算老實' : '<b class="warn">話聽聽就好</b>'}</span>` : '', k.like ? `<span class="ft on">${LK[k.like]}</span>` : ''].join('');
-    this.el.modal.innerHTML = `<div class="evc talk" role="dialog" aria-modal="true"><div class="tt"><h2>面談　${c.name}<small>${ROLE[c.role]}．${c.age} 歲</small></h2><div class="pay">日薪<b class="num">${fmt$1(T.offer)}</b><small>他想要 ${fmt$1(T.want)}</small></div><div class="trn" aria-label="還能聊 ${T.turns} 句">${Array.from({ length: T.max }, (_, i) => `<i class="${i < T.turns ? 'on' : ''}">${ICON.talk}</i>`).join('')}</div></div>
+    this.el.modal.innerHTML = `<div class="evc talk" role="dialog" aria-modal="true"><div class="tt"><h2>面談　${c.name}<small>${ROLE[c.role]}．${c.age} 歲</small></h2><div class="pay">日薪<b class="num">${fmt$1(T.offer)}</b><small>${he}想要 ${fmt$1(T.want)}</small></div><div class="trn" aria-label="還能聊 ${T.turns} 句">${Array.from({ length: T.max }, (_, i) => `<i class="${i < T.turns ? 'on' : ''}">${ICON.talk}</i>`).join('')}</div></div>
       <div class="trk"><div class="wall"></div><s style="width:${(6 + h * 0.78).toFixed(1)}%"></s><span class="me" style="left:${(4 + (T.h0 ?? h) * 0.76).toFixed(1)}%">${this.face(g.rt.mgr.p.look, 'xs')}${T.up ? `<em>${ICON.love.repeat(T.up >= 22 ? 3 : T.up >= 12 ? 2 : 1)}</em>` : ''}</span><b class="sgn">錄用底線</b><span class="you">${this.face(c.look, 'lg')}</span></div>
       <div class="tl"><p class="sayq">${this.ends(T.line)}</p><div class="fts">${facts}</div></div>
       <div class="tos">${o.map(x => `<button type="button" class="${x.hot ? 'hot' : ''}${x.off ? ' used' : ''}" data-act="talk" data-v="${x.id}" ${x.off || end ? 'disabled' : ''}><i>${ICON['t_' + x.id]}</i><span><b>${this.ends(x.name)}</b><small>${this.ends(x.sub)}</small></span>${x.cost ? `<em>${x.cost}</em>` : ''}</button>`).join('')}</div>
-      <div class="tf">${an ? `<p class="cm">${this.face(an.look, 'xs')}<span>${this.ends(TALK_TIP[T.tip])}</span></p>` : '<span class="sp"></span>'}${btn('talk-end', '今天先這樣', '', 'sm')}${btn('talk-deal', `請他來上班<small>${od >= 100 ? '他一定會答應' : od <= 0 ? '現在問一定被拒絕' : `大概有 ${od}％ 會答應`}</small>`, '', 'pri')}</div></div>`; this.el.modal.hidden = false;
+      <div class="tf">${an ? `<p class="cm">${this.face(an.look, 'xs')}<span>${this.ends(ta(TALK_TIP[T.tip], c))}</span></p>` : '<span class="sp"></span>'}${btn('talk-end', '今天先這樣', '', 'sm')}${btn('talk-deal', `請${he}來上班<small>${od >= 100 ? `${he}一定會答應` : od <= 0 ? '現在問一定被拒絕' : `大概有 ${od}％ 會答應`}</small>`, '', 'pri')}</div></div>`; this.el.modal.hidden = false;
     const me = this.el.modal.querySelector('.me'); T.h0 = h; requestAnimationFrame(() => requestAnimationFrame(() => { me.style.left = (4 + h * 0.76).toFixed(1) + '%'; })); T.up = 0;
   },
   talkResult() {
     const T = this.g.talkDeal(), c = T.c, yes = T.state === 'yes', ab = abilOf(c), low = T.t.real < ab, up = T.t.real > ab;
-    this.dlg({ face: this.face(c.look, 'xl'), blue: yes, tag: yes ? '錄取' : '沒有談成', title: c.name, text: `${T.line}${yes ? `\n\n日薪 ${T.offer} 元，${T.live ? '現在就開始上班' : '從今天中午開始上班'}。${low ? `（${SKILL_LABEL[c.role]}跟履歷有一點落差，慢慢教。）` : up ? `（${SKILL_LABEL[c.role]}比履歷寫的還要好！）` : ''}` : T.gone ? '\n\n他把履歷收回去，看來不會再來了。' : '\n\n明天還可以再約一次。這次聊過的，他會記得。'}`, choices: btn('talk-ok', yes ? `歡迎加入，${c.name}` : '好，我知道了', '', 'pri') });
+    this.dlg({ face: this.face(c.look, 'xl'), blue: yes, tag: yes ? '錄取' : '沒有談成', title: c.name, text: `${T.line}${yes ? `\n\n日薪 ${T.offer} 元，${T.live ? '現在就開始上班' : '從今天中午開始上班'}。${low ? `（${SKILL_LABEL[c.role]}跟履歷有一點落差，慢慢教。）` : up ? `（${SKILL_LABEL[c.role]}比履歷寫的還要好！）` : ''}` : T.gone ? `\n\n${heOf(c)}把履歷收回去，看來不會再來了。` : `\n\n明天還可以再約一次。這次聊過的，${heOf(c)}會記得。`}`, choices: btn('talk-ok', yes ? `歡迎加入，${c.name}` : '好，我知道了', '', 'pri') });
   },
 
   // ================= 投履歷 =================
@@ -15625,23 +15662,23 @@ const Scenes = {
   resume(c) { return `<div class="rsm"><span class="clip"></span><h3>履歷表</h3><div class="rp">${this.face(c.look, 'lg')}<p><b>${c.name}</b><br>${c.age} 歲<br>應徵　${ROLE[c.role]}<br>希望日薪　${fmt$1(c.wage)}</p></div><ul>${(c.cv || [c.bio.replace(/。$/, '')]).map(x => `<li>${x}</li>`).join('')}</ul></div>`; },
   applyDraw(ev) {
     const g = this.g, c = ev.ctx.c, full = g.s.staff.length >= MAX_STAFF, w = this.w; w.focus(3.2, 8.7, 5.6);
-    this.dlg({ cls: 'apc', face: this.resume(c), blue: 1, tag: '應徵', title: `${c.name}來投履歷`, note: c.bio, text: c.say, extra: c.note ? `<p class="nt">${this.ends(c.note)}</p>` : '', choices: `${btn('ap-talk', `請坐，我們聊聊${full ? `<small>人手已經 ${MAX_STAFF} 位，滿了</small>` : '<small>談得來，今天就能上工</small>'}`, '', full ? 'off' : 'pri')}${btn('ap-keep', '履歷先留著<small>明天早上再決定</small>')}${btn('ap-off', '勸他打消念頭<small>想一下怎麼說比較好</small>')}` });
+    this.dlg({ cls: 'apc', face: this.resume(c), blue: 1, tag: '應徵', title: `${c.name}來投履歷`, note: c.bio, text: c.say, extra: c.note ? `<p class="nt">${this.ends(c.note)}</p>` : '', choices: `${btn('ap-talk', `請坐，我們聊聊${full ? `<small>人手已經 ${MAX_STAFF} 位，滿了</small>` : '<small>談得來，今天就能上工</small>'}`, '', full ? 'off' : 'pri')}${btn('ap-keep', '履歷先留著<small>明天早上再決定</small>')}${btn('ap-off', `勸${heOf(c)}打消念頭<small>想一下怎麼說比較好</small>`)}` });
   },
   offDraw() {
     const g = this.g, q = g.off, c = q.c, end = q.state !== 'open', ml = g.stockOf('rice') > 0 && g.stockOf('pork') > 0;
     this.dlg({ cls: 'apc', face: this.face(c.look, 'xl'), blue: q.state === 'bye', tag: end ? { bye: '勸退成功', cold: '請回', stay: '勸不動' }[q.state] : '勸退', title: end ? c.name : `怎麼跟${c.name}說？`, text: `${q.line}${end ? `\n\n${g.offText(q)}` : ''}`,
-      extra: `<div class="wil"><small>想來上班的念頭</small><u><s style="width:${q.w0 ?? q.will}%"></s></u></div>${end ? fxs(q.fx || []) : `<p class="hint">還有 ${q.turns} 次開口的機會。</p>`}`, choices: end ? btn('ap-end', q.state === 'stay' ? '好吧，明天見' : '慢走', q.state, 'pri') : WAYS.map(x => btn('ap-way', `${x.name}<small>${x.sub}</small>`, x.id, q.used[x.id] || x.id === 'meal' && !ml ? 'off' : '')).join('') });
+      extra: `<div class="wil"><small>想來上班的念頭</small><u><s style="width:${q.w0 ?? q.will}%"></s></u></div>${end ? fxs(q.fx || []) : `<p class="hint">還有 ${q.turns} 次開口的機會。</p>`}`, choices: end ? btn('ap-end', q.state === 'stay' ? '好吧，明天見' : '慢走', q.state, 'pri') : WAYS.map(x => btn('ap-way', `${ta(x.name, c)}<small>${ta(x.sub, c)}</small>`, x.id, q.used[x.id] || x.id === 'meal' && !ml ? 'off' : '')).join('') });
     const s = this.el.modal.querySelector('.wil s'); q.w0 = q.will; requestAnimationFrame(() => requestAnimationFrame(() => { s.style.width = q.will + '%'; }));
   },
   applyDone(note) { this.closeModal(); this.g.walkinEnd(this.ev, note); this.g.closeEvent(); this.w.release(); },
 
   // ================= 請假 =================
   leaveDraw() {
-    const g = this.g, q = this.lq, x = q.def, open = q.state === 'open';
+    const g = this.g, q = this.lq, x = q.def, open = q.state === 'open', n0 = q.n0 ??= g.s.leaves.filter(l => l.who === x.id).length;      // n0：這次以前請過幾次
     const clue = q.asked.map(id => { const a = LEAVE_ASKS.find(z => z.id === id); return `<li><i>${ICON[a.icon]}</i><span>${this.ends(g.leaveClue(q, id))}</span></li>`; }).join('');
-    this.dlg({ cls: 'lvc', face: this.face(x.look, 'xl'), blue: !open, tag: '請假', title: `${x.name}一早傳來訊息`, note: `${ROLE[x.role]}．${x.run >= 3 ? `已經連上 ${x.run} 天班` : x.run ? `連上 ${x.run} 天班` : '昨天有休息'}．${g.s.leaves.filter(l => l.who === x.id).length ? `之前請過 ${g.s.leaves.filter(l => l.who === x.id).length} 次` : '第一次請假'}`,
-      text: open ? g.leaveText(q) : q.text, extra: `${clue && open ? `<ul class="clue">${clue}</ul>` : ''}${open ? `<div class="chk"><small>${q.left ? `開店前還來得及查 ${q.left} 件事` : '沒時間再查了，決定吧'}</small>${!q.left ? '' : LEAVE_ASKS.map(a => `<button type="button" data-act="lv-ask" data-v="${a.id}" ${q.asked.includes(a.id) || !q.left ? 'disabled' : ''}><i>${ICON[a.icon]}</i>${a.name}</button>`).join('')}</div>` : fxs(q.fx)}`,
-      choices: open ? `${btn('lv-do', '准假，再送一碗粥過去<small>120 元，薪水照給一半</small>', 'care')}${btn('lv-do', '准假，好好休息<small>今天少一個人</small>', 'ok')}${btn('lv-do', '今天真的走不開<small>叫他還是要來上班</small>', 'no')}${btn('lv-do', '「你是裝的吧？」<small>猜對了大家服氣，猜錯很傷人</small>', 'bust')}` : btn('morning-ok', q.state === 'care' || q.state === 'ok' ? '記得改排班表' : '知道了', q.state === 'care' || q.state === 'ok' ? 'shift' : '', 'pri') });
+    this.dlg({ cls: 'lvc', face: this.face(x.look, 'xl'), blue: !open, tag: '請假', title: `${x.name}一早傳來訊息`, note: `${ROLE[x.role]}．${x.run >= 3 ? `已經連上 ${x.run} 天班` : x.run ? `連上 ${x.run} 天班` : '昨天有休息'}．${n0 ? `之前請過 ${n0} 次` : '第一次請假'}`,
+      text: open ? g.leaveText(q) : q.text, extra: `${clue && open ? `<ul class="clue">${clue}</ul>` : ''}${open ? `<div class="chk"><small>${q.left ? `開店前還來得及查 ${q.left} 件事` : '沒時間再查了，決定吧'}</small>${!q.left ? '' : LEAVE_ASKS.map(a => `<button type="button" data-act="lv-ask" data-v="${a.id}" ${q.asked.includes(a.id) || !q.left ? 'disabled' : ''}><i>${ICON[a.icon]}</i>${ta(a.name, x)}</button>`).join('')}</div>` : fxs(q.fx)}`,
+      choices: open ? `${btn('lv-do', '准假，再送一碗粥過去<small>120 元，薪水照給一半</small>', 'care')}${btn('lv-do', '准假，好好休息<small>今天少一個人</small>', 'ok')}${btn('lv-do', `今天真的走不開<small>叫${heOf(x)}還是要來上班</small>`, 'no')}${btn('lv-do', '「你是裝的吧？」<small>猜對了大家服氣，猜錯很傷人</small>', 'bust')}` : btn('morning-ok', q.state === 'care' || q.state === 'ok' ? '記得改排班表' : '知道了', q.state === 'care' || q.state === 'ok' ? 'shift' : '', 'pri') });
   },
 
   // ================= 員工建議 =================
@@ -15956,6 +15993,8 @@ class UI {
     const now = () => performance.now(); el.app.addEventListener('pointerdown', e => { if (e.target.closest('button')) this.holdT = now() + 3000; }, true); el.app.addEventListener('click', e => { this.holdT = 0; if (e.isTrusted && now() - this.popT < 350 && e.target.closest('#modal, #sheet')) { e.stopPropagation(); e.preventDefault(); } }, true); for (const k of ['pointerup', 'pointercancel']) el.app.addEventListener(k, () => { this.holdT = Math.min(this.holdT, now() + 350); }, true);
     // 視窗自己跳出來的時候，手指常常正要點別的地方，前 0.35 秒不收，免得誤選（見 frame）。自己點開的視窗馬上就能按
     el.app.addEventListener('click', () => { const t = this.topEl(); if (t) this.seen.add(t); });
+    // 卡片開著的時候，旁邊露出來的面板、下面那一條先不能按（style.css 的 cdon）。開、關卡片才記一次；用 CSS 的 :has 寫的話，店裡一忙瀏覽器會一直重算
+    new MutationObserver(() => el.app.classList.toggle('cdon', !el.modal.hidden && !!el.modal.querySelector(':scope > .evc'))).observe(el.modal, { attributes: true, attributeFilter: ['hidden'], childList: true });
     // 要抓時機、要連點的按鈕，手指一碰到就算，不等放開
     el.modal.addEventListener('pointerdown', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled && FAST.includes(b.dataset.act)) this.act(b.dataset.act, b.dataset.v, b); });
     for (const k of ['sheet', 'modal', 'tcard', 'ctl', 'bar']) el[k].addEventListener('click', act); this.onAct = act;
@@ -16058,9 +16097,9 @@ class UI {
     const labs = []; for (const m of bk ? g.palMarks() : g.markers()) {
       const q = this.headOf(m); this.w.project(q.x, q.y, q.z, pt); const pad = 26, off = pt.x < pad || pt.x > w - pad || pt.y < pad + 14 || pt.y > h - (bk ? 24 : 78); if (off && !m.edge) { const b = this.marks.get(m.key); if (b) b.style.display = 'none'; seen.add(m.key); continue; }
       seen.add(m.key); let b = this.marks.get(m.key);
-      if (!b) { const [ic, lab] = m.icon ? [m.icon, m.tag] : MARK[m.kind]; b = document.createElement(m.passive ? 'div' : 'button'); b.innerHTML = `<i>${ICON[ic]}</i><u></u>${m.label ? `<em>${m.label}</em>` : ''}`; if (!m.passive) { b.type = 'button'; b.setAttribute('aria-label', lab); } this.el.marks.appendChild(b); this.marks.set(m.key, b); b._cls = ''; this.markTip(m.kind === 'held' && m.label ? 'join' : m.kind); }
+      if (!b) { const [ic, lab] = m.icon ? [m.icon, m.tag] : MARK[m.kind]; b = document.createElement(m.passive ? 'div' : 'button'); b.innerHTML = `<i>${ICON[ic]}</i><u></u>${m.label ? `<em>${m.label}</em>` : ''}`; if (!m.passive) { b.type = 'button'; b.setAttribute('aria-label', m.icon ? lab : ta(lab, m.target && m.target.def)); } this.el.marks.appendChild(b); this.marks.set(m.key, b); b._cls = ''; this.markTip(m.kind === 'held' && m.label ? 'join' : m.kind); }
       b._m = m; b._off = off; b._wx = q.x; b._wz = q.z; if (b.style.display) b.style.display = '';
-      const cls = `mk ${m.kind}${m.small ? ' small' : ''}${m.passive ? ' passive' : ''}${m.claimed ? ' claimed' : ''}${off ? ' off' : ''}${m.ratio < 0.3 && m.kind !== 'rest' ? ' urgent' : m.ratio < 0.58 ? ' half' : ''}${m.label ? ' lab' : ''}`; if (cls !== b._cls) { b.className = cls; b._cls = cls; }
+      const cls = `mk ${m.kind}${m.small ? ' small' : ''}${m.passive ? ' passive' : ''}${m.claimed ? ' claimed' : ''}${off ? ' off' : ''}${m.ratio < 0.3 && m.kind !== 'rest' ? ' urgent' : m.ratio < (bk ? 0.55 : 0.58) ? ' half' : ''}${m.label ? ' lab' : ''}`; if (cls !== b._cls) { b.className = cls; b._cls = cls; }
       const r = Math.max(0, Math.min(1, m.ratio)).toFixed(2); if (r !== b._r) { b.style.setProperty('--r', r); b._r = r; }
       let x = pt.x, y = pt.y; if (off) { const cx = w / 2, cy = h / 2, a = Math.atan2(y - cy, x - cx); x = Math.max(34, Math.min(w - 34, x)); y = Math.max(54, Math.min(h - 96, y)); b.style.setProperty('--a', a.toFixed(2) + 'rad'); } else if (!m.passive) y = Math.max(y, (b._h || (b._h = b.offsetHeight)) * 1.25 * k + (m.label ? 24 : 4));
       b._k = k; b._x = x; b._y = y; if (!off && LAB[m.kind] && (m.label || m.kind === 'queue')) labs.push(b); else b.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${off ? 0.8 : k.toFixed(2)})`;
@@ -16220,7 +16259,7 @@ class UI {
   staffCard(d, cand) {
     const cold = cand && this.g.s.cool[d.id] === this.g.s.day, full = cand && this.g.s.staff.length >= MAX_STAFF, lv = !cand && this.g.leaveOf(d);
     return `<div class="card staff"><div class="lft">${this.face(d.look, 'lg')}${cand ? '' : `<button type="button" class="btn ink fire" data-act="fire" data-v="${d.id}" aria-label="資遣${d.name}">資遣</button>`}</div><div><h3>${d.name}<span class="stamp${roleCls(d.role)}">${ROLE[d.role]}</span>${lv ? '<span class="stamp">今天請假</span>' : ''}<small class="hint">${d.age} 歲</small>${!cand && d.pal && d.pal.n >= 3 ? `<i class="bff" title="你聽過三段故事，已經是交心的朋友">${ICON.love}</i>` : ''}</h3><p>${d.bio}${cand ? `<br><span class="sayq">${d.say}</span>` : ''}</p><div class="attr"><span>${SKILL_LABEL[d.role]} ${dots(abilOf(d))}</span><span>體力 ${dots(d.stam)}</span></div></div>
-      <div class="foot"><div class="trl">${d.traits.map(t => `<span class="trait"><b>${TRAITS[t].name}</b>　${TRAITS[t].desc}</span>`).join('')}</div>${cand ? '' : `<span class="ln">耐心${bar(d.mood, '', 60)}<small>${moodWord(d.mood)}</small></span>`}<span class="sp"></span><b class="num">${cand ? '想要' : '日薪'} ${this.wageTxt(d)}</b>${!cand && this.g.payGap(d) ? `<button type="button" class="btn sm pyb" data-act="pay-one" data-v="${d.id}">調薪 +${this.g.payGap(d)}</button>` : ''}${cand ? `<button type="button" class="btn ink sm" data-act="pass" data-v="${d.id}">婉拒</button><button type="button" class="btn pri sm" data-act="talk-go" data-v="${d.id}" ${cold || full ? 'disabled' : ''}>${full ? '人手滿了' : cold ? '明天再約' : (this.g.s.info[d.id] || {}).tries ? '再談一次' : '請他坐下來談'}</button>` : ''}</div></div>`;
+      <div class="foot"><div class="trl">${d.traits.map(t => `<span class="trait"><b>${TRAITS[t].name}</b>　${TRAITS[t].desc}</span>`).join('')}</div>${cand ? '' : `<span class="ln">耐心${bar(d.mood, '', 60)}<small>${moodWord(d.mood)}</small></span>`}<span class="sp"></span><b class="num">${cand ? '想要' : '日薪'} ${this.wageTxt(d)}</b>${!cand && this.g.payGap(d) ? `<button type="button" class="btn sm pyb" data-act="pay-one" data-v="${d.id}">調薪 +${this.g.payGap(d)}</button>` : ''}${cand ? `<button type="button" class="btn ink sm" data-act="pass" data-v="${d.id}">婉拒</button><button type="button" class="btn pri sm" data-act="talk-go" data-v="${d.id}" ${cold || full ? 'disabled' : ''}>${full ? '人手滿了' : cold ? '明天再約' : (this.g.s.info[d.id] || {}).tries ? '再談一次' : `請${heOf(d)}坐下來談`}</button>` : ''}</div></div>`;
   }
   resList(list) { return list.length ? `<ul class="plain">${list.map(r => `<li><b class="num">${TIME(r.time)}</b>　${r.name}　<span class="nb">${r.size} 位</span>${r.size >= 5 ? '<span class="nb">（圓桌）</span>' : ''}${r.tel ? `<span class="nb tel num">${mask$1(r.tel)}</span>` : ''}${r.hc ? `<span class="hcn"><i>${ICON.chair}</i>兒童椅 ${r.hc} 張</span>` : ''}</li>`).join('')}</ul>` : '<p class="hint">沒有訂位。</p>'; }
   // 飲料冰櫃：叫貨頁那一張（價錢、幾瓶、補滿）；還沒換大冰櫃的話，下面多一列可以直接買
@@ -16262,7 +16301,7 @@ class UI {
       <div class="card"><h3>臨時補貨</h3><p class="hint">這時候請人專程送來，一份貴兩成半。食材一次十份，備品一次一箱。</p><div class="cols">${[...ING_KEYS, ...g.sweetKeys()].map(k => { const p = Math.ceil(g.prices[k] * 1.25), st = g.stockOf(k); return `<div class="buy"><div class="nm"><i style="background:${ING[k].hue}"></i>${ING[k].name}</div><div class="step"><button type="button" class="btn sm" data-act="quick" data-v="${k}">補十份　${p * 10} 元</button></div><div class="inf">有 <b class="num${st < 8 ? ' warn' : ''}">${st}</b> 份</div></div>`; }).join('')}${this.supQuick()}</div></div>` }, true);
   }
   renderNight() {
-    const g = this.g, d = g.day, s = g.s, last = d.day >= DAYS && !s.after, fest = g.festReady(), rows = [['營業收入', d.revenue]]; if (d.drinkRev) rows.push(['　其中飲料', d.drinkRev, 1]); if (d.side) rows.push(['　其中自取小菜', d.side * 30, 1]); if (d.togoRev) rows.push([`　其中外帶 ${d.togo} 份`, d.togoRev, 1]); if (d.claw) rows.push(['夾娃娃機的零錢', d.claw]); rows.push(['叫貨、備品、飲料', -d.buy], ['員工薪水', -(d.wages - (d.bonus || 0))], ['房租水電瓦斯', -d.fixed]); if (d.bonus) rows.splice(rows.length - 1, 0, ['下班發的獎金', -d.bonus]); if (d.promo) rows.push(['活動花費', -d.promo]); const pkc = (d.perkCost || 0) + (d.perkPay || 0); if (pkc) rows.push([`員工福利${d.perkPay ? '（含績效獎金）' : ''}`, -pkc]); if (d.clean) rows.push(['清潔公司', -d.clean]); if (d.bounty) rows.push(['抓到小偷的獎金', d.bounty]); if (d.comm) rows.push(['社區活動補助', d.comm]); if (d.love) rows.push(['媽媽愛的獎金', d.love]); const misc = d.misc + pkc - (d.bounty || 0) - (d.comm || 0) - (d.love || 0) - (d.claw || 0); if (misc) rows.push(['其他（招待、賠償、意外）', misc]);
+    const g = this.g, d = g.day, s = g.s, last = d.day >= DAYS && !s.after, fest = g.festReady(), rows = [['營業收入', d.revenue]]; if (d.drinkRev) rows.push(['　其中飲料', d.drinkRev, 1]); if (d.side) rows.push(['　其中自取小菜', d.side * 30, 1]); if (d.togoRev) rows.push([`　其中外帶 ${d.togo} 份`, d.togoRev, 1]); if (d.claw) rows.push(['夾娃娃機的零錢', d.claw]); rows.push(['叫貨、備品、飲料', -d.buy], ['員工薪水', -(d.wages - (d.bonus || 0))], ['房租水電瓦斯', -d.fixed]); if (d.bonus) rows.splice(rows.length - 1, 0, ['下班發的獎金', -d.bonus]); if (d.promo) rows.push(['活動花費', -d.promo]); const pkc = (d.perkCost || 0) + (d.perkPay || 0); if (pkc) rows.push([`員工福利${d.perkPay ? '（含績效獎金）' : ''}`, -pkc]); if (d.clean) rows.push(['清潔公司', -d.clean]); if (d.bounty) rows.push(['抓到小偷的獎金', d.bounty]); if (d.comm) rows.push(['社區活動補助', d.comm]); if (d.love) rows.push(['媽媽愛的獎金', d.love]); if (d.sever) rows.push(['資遣費', -d.sever]); if (d.outlay) rows.push(['添購、修理、研發', -d.outlay]); const misc = d.misc + pkc + (d.sever || 0) + (d.outlay || 0) - (d.bounty || 0) - (d.comm || 0) - (d.love || 0) - (d.claw || 0); if (misc) rows.push(['其他（招待、賠償、意外）', misc]);
     const pat = d.patrol, tr = g.leaveTruth(), nite = [], cr = d.cleanR; if (cr) nite.push(cr.firm ? '清潔公司把店裡從頭洗到尾' : cr.n ? `${cr.n} 個人留下來打掃${cr.self > 3 ? '，你也下去掃了' : ''}，店面乾淨了 ${cr.hyg}${cr.wc > 0 ? `、洗手間 ${cr.wc}` : ''}` : '今天沒有打掃'); if (pat) nite.push(pat.seen >= pat.n ? `${pat.n} 樣設備都檢查過了${pat.fixed ? `，修好 ${pat.fixed} 樣` : ''}` : `設備只看了 ${pat.seen}／${pat.n} 樣`); if (pat && pat.left.length) nite.push(`還沒修好：${pat.left.join('、')}`); if (d.stolen) nite.push(`被偷了 ${fmt(d.stolen)} 元`); if (d.spoiled) nite.push(`廚房冰箱不冷，${d.spoiled} 份肉和菜壞掉了`);
     const waste = Object.keys(d.waste).map(k => `${ING[k].name} ${d.waste[k]} 份`).join('、'), card = last || s.after ? '' : this.opts.postcard(d.day);
     this.openSheet({ title: `第 ${d.day} 天的帳`, sub: `<span class="cdh">鐵門拉下來了。</span>${this.opts.codeNote ? this.opts.codeNote() : ''}`, sum: `手頭現金 <b class="num">${fmt(s.money)}</b><br>${last ? '門口有計程車停下來的聲音。' : fest ? '市民廣場的燈亮著。' : s.after ? `繼續營業第 ${d.day - s.after + 1} 天` : `還要顧 ${DAYS - d.day} 天。`}`, btn: this.big('next', last ? '媽回來了' : fest ? '大家一起去領獎' : '去睡覺'), body: `${this.goalNight(d)}${s.after ? this.festCard(1) : ''}${last || s.after && !d.mom.length ? '' : `<div class="chat"><h3>${this.face(MOM_LOOK)}${s.after ? '媽媽傳來的訊息' : '媽媽傳來的照片和訊息'}</h3><div class="cwrap">${card ? `<img class="post" alt="媽媽在旅途中拍的照片" src="${card}">` : ''}<div class="ms">${d.mom.map(t => `<p class="msg">${t}</p>`).join('')}${d.love ? `<div class="msg love"><i>${ICON.redbag}</i><p><b>媽媽愛的獎金　<span class="num">${fmt(d.love)}</span> 元</b>${d.loveSay || '收好，不要亂花。'}</p></div>` : ''}${(d.reply || []).length || d.askOk ? `<div class="rep"><small>回她一句</small>${(d.reply || []).map(k => `<button type="button" data-act="mom" data-v="${k}">${g.momText(k)}</button>`).join('')}${d.askOk ? `<button type="button" class="ask" data-act="mom" data-v="ask">${g.momText('ask')}</button>` : ''}</div>` : ''}</div></div></div>`}
@@ -16338,7 +16377,7 @@ class UI {
   showCall(c, ans, tel) {
     const g = this.g, conf = g.resConflict(c), today = c.day === g.s.day, who = g.rt.phone && g.rt.phone.held, used = g.hcBooked(c), left = g.hcTotal() - used; this.callC = c;
     const hc = c.asked ? `<span class="hcr on"><i>${ICON.chair}</i>${c.tots ? `兒童椅 ${c.hc} 張${c.hc < c.tots ? '（只剩這些了）' : ''}` : '不用兒童椅'}</span>` : `<span class="hcr"><i>${ICON.chair}</i>這個時段還有 ${left} 張兒童椅，記得問一下。</span>`;
-    this.dlg({ face: who && !who.mgr ? this.face(who.def.look, 'xl') : '', blue: 1, cls: tel ? 'telc' : '', tag: '訂位電話', title: c.name, text: tel ? `你：「好，幫您留位子。方便留個電話嗎？」\n${c.name}：${ans}` : ans ? `你：「請問需要兒童椅嗎？」\n${c.name}：${ans}` : `「${c.say}」`, extra: tel ? this.resTable([c], `${today ? '今天' : dayTx(c.day)}${PER[c.per]}`) : `<div class="resv"><b>${today ? '今天' : dayTx(c.day)}${PER[c.per]} <span class="num">${TIME(c.time)}</span>　${c.size} 位</b><br>${c.size >= 5 ? '要坐圓桌，圓桌有兩張。' : '坐方桌就可以。'}${conf.length ? `<span class="warn">這個時段已經有：${conf.map(r => `${TIME(r.time)} ${r.name} ${r.size} 位`).join('、')}，再接後到的要等。</span>` : '這個時段還空著。'}${hc}</div>`, choices: tel ? '<button type="button" class="btn pri" data-act="call" data-v="1">「記下來了，到時候見。」</button>' : `${c.asked ? '' : `<button type="button" class="btn ask" data-act="call-ask"><i>${ICON.chair}</i>「請問需要兒童椅嗎？」</button>`}<button type="button" class="btn pri" data-act="call" data-v="1">「好，幫您留位子${c.hc ? `，兒童椅 ${c.hc} 張` : ''}。」</button><button type="button" class="btn" data-act="call" data-v="0">「不好意思，客滿了。」</button>` });
+    this.dlg({ face: who && !who.mgr ? this.face(who.def.look, 'xl') : '', blue: 1, cls: tel ? 'telc' : '', tag: '訂位電話', title: c.name, text: tel ? `你：「好，幫您留位子。方便留個電話嗎？」\n${c.name}：${ans}` : ans ? `你：「請問需要兒童椅嗎？」\n${c.name}：${ans}` : `「${c.say}」`, extra: tel ? this.resTable([c], `${today ? '今天' : dayTx(c.day)}${PER[c.per]}`) : `<div class="resv"><b>${today ? '今天' : dayTx(c.day)}${PER[c.per]} <span class="num">${TIME(c.time)}</span>　${c.size} 位</b><br>${c.size >= 5 ? '要坐圓桌，圓桌有兩張。' : '坐方桌就可以。'}${conf.length ? `<span class="warn">這個時段已經有：${conf.map(r => `${TIME(r.time)} ${r.name} ${r.size} 位`).join('、')}，再接後到的要等。</span>` : '這個時段還空著。'}${hc}</div>`, choices: tel ? '<button type="button" class="btn pri" data-act="call" data-v="1">「記下來了，到時候見。」</button>' : `${c.asked ? '' : `<button type="button" class="btn ask" data-act="call-ask"><i>${ICON.chair}</i><span>「請問需要兒童椅嗎？」</span></button>`}<button type="button" class="btn pri" data-act="call" data-v="1">「好，幫您留位子${c.hc ? `，兒童椅 ${c.hc} 張` : ''}。」</button><button type="button" class="btn" data-act="call" data-v="0">「不好意思，客滿了。」</button>` });
   }
   // 訂位的客人快到了，員工過來問要不要先擺桌
   showSetup(r, st) {
