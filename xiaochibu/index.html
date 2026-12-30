@@ -4431,7 +4431,7 @@ const n$$1 = v => Math.round(v).toLocaleString(), isCook$6 = r => KITCHEN_ROLES.
 // first 看完結局後第幾天起會來、gap 隔幾天、more 再多隔零到幾天、mood 聊完大家的耐心加多少、hi 被店長打過招呼的那一桌多開心多少
 const MB = { first: 2, gap: 3, more: 2, mood: 8, hi: 3, wait: 0.1, invite: 2 };
 const MOMW = { skin: 0, f: true, hair: 'perm', hc: '#3A2A26', top: '#D96C8A', bot: '#3F4A5A', floral: true, build: 0.5, seed: 77, sleeve: 0, F: { smile: 2.4, browA: -0.4 } }, MOMA = { ...MOMW, apron: '#F0BE45', own: 1 };      // MOMA：穿上她自己帶來的黃色碎花圍裙
-const DOOR$2 = { x: 3.95, z: 9.7, rot: -0.95 }, HOST = { x: 5.15, z: 10.35, rot: -0.9 };
+const DOOR$2 = { x: 3.6, z: 9.3, rot: -0.05 }, HOST = { x: 5.15, z: 10.35, rot: -0.9 };      // DOOR：早上剛進門，站在花磚上，臉看得到，路燈也擋不到她
 
 // ---------- 她站在門口的時候 ----------
 const HELLO$1 = '「我只是去市場，剛好經過。」媽媽這樣說，袋子裡卻露出半條黃圍裙。\n\n她站在門口，看你擦桌子，看廚房的燈。「……好啦，手有點癢。今天缺不缺人？」';
@@ -13246,6 +13246,8 @@ class World {
     const up = Math.max(this.murT || 0, this.bowlT || 0) > 0.6 && !this.backOn ? lerp$6(3.3, 0.8, this.zk()) : 0; if (Math.abs(up - (v.up || 0)) > 0.004) { v.up = (v.up || 0) + (up - (v.up || 0)) * (1 - Math.exp(-dt * 4)); this.applyView(); } else v.up = up;
     if (v.gx == null) return; const k = 1 - Math.exp(-dt * 5.5); v.x += (v.gx - v.x) * k; v.z += (v.gz - v.z) * k; if (v.gh) v.h += (v.gh - v.h) * k; const x = v.x, z = v.z; this.applyView(); if ((Math.hypot(v.gx - v.x, v.gz - v.z) < 0.03 || Math.hypot(x - v.x, z - v.z) > 0.02) && !(v.gh && Math.abs(v.gh - v.h) > 0.03)) v.gx = null;
   }
+  // 下面被卡片擋住、只看得到最上面 top 那麼高（像素）的時候，讓 (x, z) 的人站在看得到那一塊的中間
+  focusOver(x, z, h, top) { const d = (1 - top / this.size.h) / 2 * h / Math.sin(lerp$6(0.6, 0.735, clamp$d((h - this.hMin) / (this.hMax - this.hMin), 0, 1))) * 0.7071; this.focus(x + d, z + d, h); }
   focus(x, z, h) { if (this.backOn) return; const v = this.view, q = { x, z }; this.bound(q, h ? clamp$d((h - this.hMin) / (this.hMax - this.hMin), 0, 1) : this.zk()); v.th = null; v.gx = q.x; v.gz = q.z; v.gh = h || null; }
   project(x, y, z, out) { _v$4.set(x, y, z).project(this.cam); out.x = (_v$4.x + 1) / 2 * this.size.w; out.y = (1 - _v$4.y) / 2 * this.size.h; return out; }
   // 影子隔一格才重算一次，手機比較省力
@@ -16067,7 +16069,7 @@ class UI {
     if (this.w.backOn && !['cleanup', 'patrol'].includes(ph)) this.backShut();
     const g = this.g, el = this.el, live = ['service', 'patrol', 'cleanup', 'tyclean'].includes(ph); if (this.mobOn) this.closeModal(); this.hideCard(); this.gz = null; this.tugOn = false; this.infoHtml = this.railHtml = ''; this.el.rail.innerHTML = ''; this.w.siren = false; this.bookOpen = false;
     for (const k of ['bar', 'marks', 'crew', 'ctl']) el[k].hidden = !live; if (live && ph !== 'service') el.ctl.hidden = el.crew.hidden = true; if (!live) this.clearMarks();
-    if (ph === 'intro') { this.closeSheet(); const go = () => { if (g.phase === 'intro') this.renderIntro(false); }; if (this.opts.film && !this.noOpen) this.opts.film('open', go); else go(); } else if (ph === 'morning') { this.tab = 'today'; this.sold.clear(); if (g.day.todo && g.day.todo.length) this.closeSheet(); else this.renderMorning(); this.w.focus(4.6, 7.4, this.w.hDef); }
+    if (ph === 'intro') { this.closeSheet(); const go = () => { if (g.phase === 'intro') this.renderIntro(false); }; if (this.opts.film && !this.noOpen) this.opts.film('open', go); else go(); } else if (ph === 'morning') { this.tab = 'today'; this.sold.clear(); this.closeSheet(); this.dawn = performance.now() - 400; this.w.focus(4.6, 7.4, this.w.hDef); }      // 早上的卡片一張一張談完（morningDone），才打開「開店前」
     else if (ph === 'patrol') { this.closeSheet(); this.clearMarks(); this.patrolInfo(); this.w.focus(5.6, 6.2, this.w.hDef); this.toast(g.rt.out && g.rt.out.length ? '大家換好衣服，陸續要回家了' : '大家都回家了。店裡只剩你和冰箱的聲音。', 'info', null, 4200); }
     else if (ph === 'cleanup') { this.closeSheet(); this.clearMarks(); this.cleanInfo(); this.w.focus(7.6, 6, Math.min(this.w.hMax, this.w.hDef * 1.3)); }
     else if (ph === 'tyclean') { this.closeSheet(); this.clearMarks(); this.tyInfo(); this.w.focus(6.4, 7.6, Math.min(this.w.hMax, this.w.hDef * 1.3)); }
@@ -16227,8 +16229,8 @@ class UI {
   // side：左欄（標題、頁籤、金額、大按鈕）；body：右邊的內容
   openSheet(o, keep) {
     const sh = this.el.sheet, old = sh.querySelector('.body'), top = keep && old ? old.scrollTop : 0, was = !sh.hidden;
-    // 面板打開的時候，提示要浮在面板上面；店裡剛剛留下來的就先收掉
-    this.el.toasts.classList.add('top'); if (!was) for (const t of [...this.el.toasts.children]) if (t._t && (this.g.phase !== 'morning' || performance.now() - t._t > 400)) t.remove();
+    // 面板打開的時候，提示要浮在面板上面；店裡剛剛留下來的就先收掉。早上第一次打開時，被卡片擋住的消息（dawn 以後的）留著
+    this.el.toasts.classList.add('top'); if (!was) { const from = this.g.phase === 'morning' ? this.dawn || performance.now() - 400 : Infinity; this.dawn = 0; for (const t of [...this.el.toasts.children]) if (t._t < from) t.remove(); }
     sh.innerHTML = `<div class="panel${o.cls ? ' ' + o.cls : ''}"${was || keep ? ' style="animation:none"' : ''}><aside><h2>${o.title}</h2><p>${o.sub || ''}</p>${o.nav || '<div class="sp"></div>'}<div class="sum">${o.sum || ''}</div>${o.btn}</aside><div class="body">${o.body}</div></div>`; sh.hidden = false; const nb = sh.querySelector('.body'); nb.scrollTop = top; const pn = sh.firstElementChild; pn.scrollTop = 0;
   }
   closeSheet() { this.el.sheet.hidden = true; this.el.sheet.innerHTML = ''; this.el.toasts.classList.remove('top'); }
@@ -16342,7 +16344,7 @@ class UI {
   // 一段話、一顆按鈕的最後一行不要只剩一兩個字：最後四個字一起換行（句號留在外面，行尾剛好放滿的時候瀏覽器才能把它縮進去）
   ends(s) { return String(s ?? '').replace(/((?:[我你妳他她它牠咱人](?=們))?[^\s<>&;]{3}[^\s<>&;。！？…～」』）])(?=[。！？…～」』）]{0,3}(?:\n|$))/gu, '<span class="ends">$1</span>'); }
   dlg(o) { this.gz = null; this.mobOff(); this.tuck(); this.el.modal.innerHTML = `<div class="evc${o.cls ? ' ' + o.cls : ''}${o.choices.split('<button').length === 2 ? ' one' : ''}" role="dialog" aria-modal="true">${o.face || ''}<div class="tx"><h2><span class="tag${o.blue ? ' b' : ''}">${o.tag}</span>${this.ends(o.title)}</h2>${o.note ? `<p class="hint">${this.ends(o.note)}</p>` : ''}<p class="txt">${this.ends(o.text.replace(/\n+/g, '\n'))}</p>${o.extra || ''}</div><div class="choices">${o.choices.replace(/>([^<>]{9,})(?=<)/g, (m, s) => '>' + this.ends(s))}</div></div>`; this.el.modal.hidden = false; }
-  showEvent(ev) { this.ev = ev; this.hideCard(); this.audio.play('alert'); if (ev.def.id === 'apply') { this.tip('cv'); return this.applyDraw(ev); } if (ev.def.id === 'judge') return this.judgeShow(ev); if (ev.x != null) this.w.focus(ev.x, ev.z + 0.8); const g = this.g, d = ev.def; this.dlg({ cls: d.id === 'fest' ? 'fsc' : '', face: this.evFace(ev), tag: d.tag, title: d.title, note: d.old ? g.metLine(d) : '', text: d.text(ev.ctx), extra: d.id === 'invite' ? this.festPaper() : d.id === 'letter' ? this.festLetter() : d.id === 'sweet' ? this.sweetPics() : '', choices: (d.id === 'fest' ? this.festList() : '') + d.choices.map((c, i) => `<button type="button" class="btn" data-act="choice" data-v="${i}"${g.choiceOff(ev, i) ? ' disabled' : ''}>${g.choiceLabel(ev, i)}${c.hint ? `<small>${g.choiceHint(ev, i)}</small>` : ''}</button>`).join('') }); }
+  showEvent(ev) { this.ev = ev; this.hideCard(); this.audio.play('alert'); if (ev.def.id === 'apply') { this.tip('cv'); return this.applyDraw(ev); } if (ev.def.id === 'judge') return this.judgeShow(ev); if (ev.x != null && !ev.morning) this.w.focus(ev.x, ev.z + 0.8); const g = this.g, d = ev.def; this.dlg({ cls: d.id === 'fest' ? 'fsc' : '', face: this.evFace(ev), tag: d.tag, title: d.title, note: d.old ? g.metLine(d) : '', text: d.text(ev.ctx), extra: d.id === 'invite' ? this.festPaper() : d.id === 'letter' ? this.festLetter() : d.id === 'sweet' ? this.sweetPics() : '', choices: (d.id === 'fest' ? this.festList() : '') + d.choices.map((c, i) => `<button type="button" class="btn" data-act="choice" data-v="${i}"${g.choiceOff(ev, i) ? ' disabled' : ''}>${g.choiceLabel(ev, i)}${c.hint ? `<small>${g.choiceHint(ev, i)}</small>` : ''}</button>`).join('') }); if (ev.x != null && ev.morning) this.w.focusOver(ev.x, ev.z, 5.4, this.el.modal.firstElementChild.offsetTop); }
   resolve(i) {
     const c = this.ev.def.choices[i], cx = this.ev.ctx || (this.ev.ctx = {});
     if (c.mini && cx.acc == null) return this.miniRun(c.mini, { tag: this.ev.def.tag, title: this.ev.def.title, skip: ['放棄，我不會', 0.2] }, (acc, ok) => { cx.acc = ok ? Math.max(0.55, acc) : Math.min(0.4, acc); this.resolve(i); });
