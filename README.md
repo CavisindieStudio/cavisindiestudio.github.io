@@ -7,11 +7,13 @@ Small stories, lasting echoes.
 
 | 遊戲 | 網址 |
 |---|---|
+| ZOOM | https://cavisindiestudio.github.io/zoom/ |
 | 小吃部營業中 | https://cavisindiestudio.github.io/xiaochibu/ |
 
 ## 資料夾
 
 - `index.html`、`img/`：工作室首頁。一棟公寓，一款遊戲開一層樓
+- `zoom/`：《ZOOM》，用到的開源元件授權在 `zoom/THIRD_PARTY_NOTICES.txt`
 - `xiaochibu/`：《小吃部營業中》
 - `lib/`：遊戲共用的程式庫
 - `404.html`：網址打錯時看到的頁面
