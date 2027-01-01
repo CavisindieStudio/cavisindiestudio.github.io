@@ -715,6 +715,8 @@ small .nb { display: inline-block; }
 @container (max-width: 640px) and (max-height: 460px) { .clr ~ .dv .dvp:has(.hint) .cm { display: none; } }
 @container (max-height: 331px) { .clr ~ .dv .dvp:has(.hint) .cm { display: none; } }
 @container (min-width: 641px) and (max-width: 720px) and (max-height: 460px) { .clr ~ .dv .dvp .btn small { letter-spacing: -.05em; } }
+/* 最矮的手機：投履歷下面兩顆按鈕排成一排，三顆都看得到，不用滑 */
+@container (max-width: 640px) and (max-height: 300px) { .evc.apc:has(.rsm):not(.one) > .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .evc.apc:has(.rsm):not(.one) > .choices > :first-child { grid-column: 1 / -1; } }
 
 </style>
 <style>
@@ -1581,6 +1583,9 @@ const STAFF_LINES = {
   tou: { work: ['客人辛苦了～', '這邊幫您收一下', '好的沒問題'], idle: ['奧客我看多了', '（在心裡搖手搖飲）'] },
   ping: { work: ['我記一下喔…', '好的馬上來！', '小心燙～'], idle: ['環島還差八千', '這個托盤好重', '店長你幾歲啊'] },
   guo: { work: ['……', '湯，好了', '燙'], idle: ['……', '（看著鍋子）', '水要滾了'] },
+  xia: { work: ['火再大一點', '讓一讓，起鍋了！', '這盤兩分鐘就好', '催什麼，鍋子比你還急'], idle: ['手一停就想擦爐台', '這口鍋養得不錯', '以前這時候，外面都在划拳'] },
+  rong: { work: ['甩起來！', '蔥花最後才放', '鍋子夠熱才下油', '我爸都是這樣炒的'], idle: ['左手也來練一下', '好想吃自己炒的飯', '鍋鏟我洗好了'] },
+  jin: { work: ['顏色漂亮，小孩就會吃', '慢慢吃，不要用跑的', '手洗了沒？', '這鍋才十人份，輕鬆啦'], idle: ['以前這時候，在洗九百個碗', '那張椅子歪歪的', '誰的水壺忘在桌上？'] },
   ya: { work: ['切好了，下一個', '碗來，都來', '咚咚咚咚'], idle: ['海綿該換了', '這把刀要磨', '碗架我重排過了'] },
   xi: { work: ['來了～小心燙喔', '這碗我幫您放這邊', '慢慢吃，不急', '今天也辛苦了！'], idle: ['Sol 改裝坊今天有一台車要換尾燈', '等一下可以再聽一個故事嗎？', '窗邊的光好漂亮', '這裡聞起來像回家'] },
   any: { work: ['來了！', '借過借過', '小心燙'], idle: ['腳有點痠', '今天天氣不錯', '等一下吃什麼'] },
@@ -1719,7 +1724,7 @@ const marketOf = day => {
   return weatherOf(day) === '雨' ? pick([3, 8, 12]) : (day - 1) % 7 === 5 ? r < 0.6 ? pick([6, 13]) : undefined : r < 0.42 ? pick([5, 9, 11, 14]) : undefined;
 };
 const FIRST = '媽媽把鑰匙放在櫃檯上，沒有收回去。今天還是你拉鐵門。';
-const SAY$6 = {
+const SAY$7 = {
   rain: ['下雨。騎樓的機車又停得亂七八糟，門口多了一排傘。', '雨下了一整晚。隔壁五金行把雨衣掛到門口賣。', '下雨天，滷鍋的熱氣飄得特別慢。'],
   0: ['禮拜一。市場的阿土伯說，他也不想起床。', '禮拜一。公園那邊有跳舞的音樂，媽媽應該站在第一排。'],
   4: ['禮拜五。對面公司的人說，下班要來坐那張圓桌。', '禮拜五。冰櫃先塞滿，晚上會有人要啤酒。'],
@@ -1727,7 +1732,7 @@ const SAY$6 = {
   6: ['禮拜天。還沒開門，就有一家人在長椅上等了。', '禮拜天。廚房的燈比你早亮，有人提早來顧滷鍋。'],
   any: ['早餐店的老闆跟你揮手，說昨天又有人跟他問路。', '有人在門口放了一袋自己種的青菜，沒有留名字。', '隔壁雜貨店的老闆在換燈泡，叫你幫他扶一下梯子。', '里長騎車經過，按了兩下喇叭。', '郵差把信夾在鐵門上。有一張是上個月的客人寄來的明信片。', '阿公們已經把棋盤擺好了，叫你下班也來下一盤。'],
 };
-const briefOf = (day, first) => { if (day <= DAYS) return BRIEF[day - 1]; if (first) return FIRST; const wk = (day - 1) % 7, n = Math.floor((day - 1) / 7), l = weatherOf(day) === '雨' ? SAY$6.rain : SAY$6[wk]; return l ? l[n % l.length] : SAY$6.any[(n * 3 + wk) % SAY$6.any.length]; };
+const briefOf = (day, first) => { if (day <= DAYS) return BRIEF[day - 1]; if (first) return FIRST; const wk = (day - 1) % 7, n = Math.floor((day - 1) / 7), l = weatherOf(day) === '雨' ? SAY$7.rain : SAY$7[wk]; return l ? l[n % l.length] : SAY$7.any[(n * 3 + wk) % SAY$7.any.length]; };
 
 /* ===== textures.js ===== */
 // 用 canvas 畫出來的貼圖：舊灰泥牆、磨石子、花磚、琺瑯圓招牌、老廣告牌、海報、價目條、花布門簾。沒有任何圖檔。
@@ -2377,7 +2382,7 @@ const isSweet = id => typeof id === 'string' && id.startsWith('sw_');
 // 吃飽了還想吃甜的：每一種客人，每個人有多少機會加點。乘上 K（賣的樣數愈多，愈多人點）
 const LIKE$1 = { office: 0.17, worker: 0.11, elder: 0.25, student: 0.32, family: 0.3, tourist: 0.36, group: 0.22 };
 const K$1 = n => n ? 0.5 + 0.09 * n : 0;
-const SAY$5 = { any: ['吃飽了還是有另一個胃裝甜的！', '這個好懷念喔。', '小時候廟口就有賣這個！', '飯後來一碗，剛剛好。', '再一碗會不會太多？'], elder: ['就是這個味道，跟我媽做的一樣。', '好久沒吃到這個了。'], kid: ['我還要吃！', '這個最好吃！'] };
+const SAY$6 = { any: ['吃飽了還是有另一個胃裝甜的！', '這個好懷念喔。', '小時候廟口就有賣這個！', '飯後來一碗，剛剛好。', '再一碗會不會太多？'], elder: ['就是這個味道，跟我媽做的一樣。', '好久沒吃到這個了。'], kid: ['我還要吃！', '這個最好吃！'] };
 const pickOf = (g, a) => a[Math.floor(g.rand() * a.length)];
 
 // 廚房來提議。說過幾天，就隔三天再問一次
@@ -2441,7 +2446,7 @@ const Sweet = {
   sweetShare() { return 0.245 * K$1(this.sweetSell().length); },
   // 端上桌：記一筆，有人會說兩句
   sweetServed(pa, it) {
-    this.s.swN = (this.s.swN || 0) + 1; if (it.bad || !pa.members || pa.togo || !this.chance(0.3)) return; const q = this.pick(pa.members); if (q) this.say(q, pickOf(this, q.look.kid ? SAY$5.kid : pa.type === 'elder' ? SAY$5.elder : SAY$5.any), 'heart');
+    this.s.swN = (this.s.swN || 0) + 1; if (it.bad || !pa.members || pa.togo || !this.chance(0.3)) return; const q = this.pick(pa.members); if (q) this.say(q, pickOf(this, q.look.kid ? SAY$6.kid : pa.type === 'elder' ? SAY$6.elder : SAY$6.any), 'heart');
   },
 };
 
@@ -3543,7 +3548,7 @@ const MORE3 = [
 // 育嬰室：帶著寶寶的媽媽會去裡面餵母奶。布簾拉上以後外面看不到，過一會兒自己出來。方法會掛到 Game 上。
 // 每一餐至少會有一位；沒有來吃飯的媽媽路過，也會進來問能不能借（events3.js 的 nurseask）。
 
-const N$2 = P$1.nurse, SAY$4 = {
+const N$2 = P$1.nurse, SAY$5 = {
   go: ['寶寶餓了，我去一下育嬰室', '有育嬰室耶，太好了', '我先去餵一下，很快回來', '乖，我們去餵ㄋㄟㄋㄟ'], end: ['喝飽睡著了', '裡面好安靜，椅子好舒服', '終於不用在廁所餵了…', '布簾拉起來，好安心'], dad: ['去吧，菜我幫妳留著', '妳慢慢來', '湯我幫妳蓋著'], full: ['有人在用，等一下好了'],
   thx: ['謝謝老闆，救了我一命', '下次帶全家來吃飯', '寶寶笑了，他也謝謝你'],
 };
@@ -3566,13 +3571,13 @@ const Nurse = {
     const rt = this.rt, n = rt.nurse, u = n.u; n.cool -= h;
     for (const pa of rt.parties) if (pa.nurseAt > 0 && (pa.state === 'waitFood' || pa.state === 'eating')) {
       pa.nurseAt -= h; if (pa.nurseAt > 0) continue; const p = pa.members.find(q => q.look.sling);
-      if (!p || n.u || rt.lost || n.cool > 0 || rt.closing || pa.pin || pa.trip || pa.outs.length || !p.sit || (pa.state === 'eating' && pa.eatT > pa.eatDur * 0.75)) { pa.nurseAt = 2; if (n.u && p && p.sit && !pa.nurseFull) { pa.nurseFull = true; this.say(p, this.pick(SAY$4.full), 'sweat'); } if (pa.state === 'eating' && pa.eatT > pa.eatDur * 0.75) pa.nurseAt = 0; continue; }
-      pa.nurseAt = 0; this.leaveSeat(pa, p); this.goSay(pa, p, 'nurse', () => this.say(p, this.pick(SAY$4.go), 'heart')); const o = pa.members.find(q => q !== p && q.sit && !q.look.kid); if (o && this.chance(0.6)) this.say(o, this.pick(SAY$4.dad), 'happy'); this.nurseGo(p, pa);
+      if (!p || n.u || rt.lost || n.cool > 0 || rt.closing || pa.pin || pa.trip || pa.outs.length || !p.sit || (pa.state === 'eating' && pa.eatT > pa.eatDur * 0.75)) { pa.nurseAt = 2; if (n.u && p && p.sit && !pa.nurseFull) { pa.nurseFull = true; this.say(p, this.pick(SAY$5.full), 'sweat'); } if (pa.state === 'eating' && pa.eatT > pa.eatDur * 0.75) pa.nurseAt = 0; continue; }
+      pa.nurseAt = 0; this.leaveSeat(pa, p); this.goSay(pa, p, 'nurse', () => this.say(p, this.pick(SAY$5.go), 'heart')); const o = pa.members.find(q => q !== p && q.sit && !q.look.kid); if (o && this.chance(0.6)) this.say(o, this.pick(SAY$5.dad), 'happy'); this.nurseGo(p, pa);
     }
     if (!u) return; const { p, pa } = u; if (p.gone || (pa && (p.leaving || !pa.table || pa.table.party !== pa))) return this.nurseDrop();
     if (u.st === 2) { u.t += h; if (u.t > 0.9) p.hidden = true; if (pa && pa.state === 'waitFood') pa.wait = Math.max(0, pa.wait - h * 0.25); if (u.t > 12 || (rt.closing && u.t > 3)) { u.st = 1; u.t = 0; } }
     else if (u.st === 1) {
-      u.t += h; if (u.t < 0.7) { if (u.t > 0.25) p.hidden = false; return; } this.nurseDrop(); p.x = N$2.in.x; p.z = N$2.in.z; this.say(p, this.pick(SAY$4.end), 'heart'); this.day.nurses = (this.day.nurses || 0) + 1;
+      u.t += h; if (u.t < 0.7) { if (u.t > 0.25) p.hidden = false; return; } this.nurseDrop(); p.x = N$2.in.x; p.z = N$2.in.z; this.say(p, this.pick(SAY$5.end), 'heart'); this.day.nurses = (this.day.nurses || 0) + 1;
       if (pa) { pa.sat.b += 5; if (this.chance(0.2)) this.addReview('nurse', 1.1); this.go(p, N$2.door.x, N$2.door.z, () => this.backToSeat(pa, p)); } else this.nurseBye(p);
     }
   },
@@ -3588,7 +3593,7 @@ const Nurse = {
   nurseLeave(p) { p.hidden = false; p.sit = false; this.go(p, P$1.spawnR.x, P$1.spawnR.z, () => this.remove(p)); },
   // 出來以後：大多會外帶一份謝謝老闆
   nurseBye(p) {
-    this.say(p, this.pick(SAY$4.thx), 'heart'); if (!this.rt.closing && this.chance(p.water ? 0.9 : 0.6) && this.togoIn(p)) return; this.nurseLeave(p);
+    this.say(p, this.pick(SAY$5.thx), 'heart'); if (!this.rt.closing && this.chance(p.water ? 0.9 : 0.6) && this.togoIn(p)) return; this.nurseLeave(p);
   },
   nurseDrop() { const n = this.rt.nurse, u = n.u; if (!u) return; n.u = null; n.cool = 3; u.p.hidden = false; u.p.sit = false; u.p.anim = 'idle'; if (!u.pa && this.phase !== 'service') this.remove(u.p); },
 };
@@ -3597,7 +3602,7 @@ const Nurse = {
 // 第四批突發狀況（第十九版）：老面孔回來了，還有後半段才有的小日常。格式跟 events.js 一樣，多了這幾個：
 // old 是接著哪一件事；fit(m) 看當初的紀錄（s.met，again.js）決定演哪一種；come 是整桌一起來吃飯的；fresh 是第九天以後才輪到的新鮮事。
 
-const OLD = { tag: '老面孔', scripted: true, timeout: 26, days: [9, 999] };
+const OLD$1 = { tag: '老面孔', scripted: true, timeout: 26, days: [9, 999] };
 const fmt$7 = n => Math.round(n).toLocaleString('en-US'), nm$1 = st => st ? st.def.name : null, acc = c => c.acc ?? 0.62;
 const he = q => q && q.f ? '她' : '他', you = q => q && q.f ? '妳' : '你', pa = q => q && q.f ? '媽媽' : '爸爸';
 const met = (g, id) => g.s.met[id] || { d: 1, c: -2, t: '', l: [], x: 0, n: 0 };
@@ -3633,7 +3638,7 @@ const pineOn = g => g.flag('pine', g.s.day), art = (g, c) => { g.flag('art', c.p
 const MORE4 = [
   // ---------- 求婚成功的那一對 ----------
   {
-    ...OLD, id: 'b_ring', old: 'ring', title: '「我們爸媽，明天見面。」', where: 'counter', visitor: 'takeout', tool: ['pineapple', null], w: 1.5, fit: m => m.c !== -1, cond: g => g.feastFree(),
+    ...OLD$1, id: 'b_ring', old: 'ring', title: '「我們爸媽，明天見面。」', where: 'counter', visitor: 'takeout', tool: ['pineapple', null], w: 1.5, fit: m => m.c !== -1, cond: g => g.feastFree(),
     can: (g, pl) => { if (!g.feastFree()) { if (pl) pl.tries = 99; return null; } const m = met(g, 'ring'), l = [m.l[0] || HIM, m.l[1] || HER]; return { m, l, vlook: l[0], face: l[0], A: he(l[0]), B: he(l[1]) }; },
     start: (g, c, ev) => g.oldMates(ev, [{ look: c.l[1], ...BY[0], anim: 'wave' }]),
     text: c => `兩個人一起走進來，手上抱著一顆大鳳梨。\n\n「老闆，還記得我們嗎？」${c.B}把左手舉起來晃了晃，戒指亮亮的。${RING[c.m.c] ? RING[c.m.c](c.A, c.B, c.m) : ''}\n\n${c.A}的聲音突然變小：「兩邊的爸媽第一次一起吃飯，想約在這裡，可以嗎？我爸話很少，${c.B}爸話更少。」`,
@@ -3645,7 +3650,7 @@ const MORE4 = [
     ],
   },
   {
-    ...OLD, id: 'b_ring2', old: 'ring', chain: 1, come: 1, title: '「我練了一個禮拜。」', where: 'counter', per: 'dinner', w: 1.4, fit: m => m.c === -1,
+    ...OLD$1, id: 'b_ring2', old: 'ring', chain: 1, come: 1, title: '「我練了一個禮拜。」', where: 'counter', per: 'dinner', w: 1.4, fit: m => m.c === -1,
     can: (g, pl) => { const m = met(g, 'ring'), l = [m.l[0] || HIM, m.l[1] || HER], c = g.oldCome(pl || {}, 'office', l); return c && { ...c, m, l, A: he(l[0]), B: he(l[1]) }; },
     start: (g, c) => desk(g, c, c.party.members[0]), done: back,
     text: c => `上次把絨布小盒子收回口袋的那位${c.l[0].f ? '小姐' : '先生'}，又來了。這次${c.A}沒有假裝拿牙籤，直接走到櫃檯前面。\n\n「我練了一個禮拜。」${c.A}的聲音很小，「上次你在忙……這次你可不可以看著我？看著我就好。」`,
@@ -3658,7 +3663,7 @@ const MORE4 = [
   },
   // ---------- 找不到家的阿公 ----------
   {
-    ...OLD, id: 'b_grand', old: 'grandpa', come: 1, title: '「少年仔，第一次來齁？」', where: 'counter', w: 1.3, fit: m => m.c !== 2 && m.c !== -1,
+    ...OLD$1, id: 'b_grand', old: 'grandpa', come: 1, title: '「少年仔，第一次來齁？」', where: 'counter', w: 1.3, fit: m => m.c !== 2 && m.c !== -1,
     can: (g, pl) => { const c = g.oldCome(pl || {}, 'family', [g.LOOKS.grandpa, SIS, BRO, KID]); return c && { ...c, m: met(g, 'grandpa') }; },
     start: (g, c) => desk(g, c, c.party.members[0]), done: back,
     text: c => `一家四口坐下來，阿公坐不住，自己走到櫃檯前面，笑瞇瞇地看著你。\n\n${c.m.c === 1 ? '「少年仔，第一次來齁？這條路我熟啦。上次有人陪我走，走很慢，都沒有催我。」\n\n他女兒在後面跟你點頭，用嘴型說：「就是你們店裡的人。」' : '「少年仔，第一次來齁？我跟你講，這間的湯很好喝。」\n\n他女兒在後面跟你點頭，用嘴型說：「不好意思，他忘記了。」'}`,
@@ -3670,7 +3675,7 @@ const MORE4 = [
     ],
   },
   {
-    ...OLD, id: 'b_grand2', old: 'grandpa', title: '手機裡的那張照片', where: 'counter', visitor: 'takeout', tool: ['mobile', null], fit: m => m.c === 2 || m.c === -1,
+    ...OLD$1, id: 'b_grand2', old: 'grandpa', title: '手機裡的那張照片', where: 'counter', visitor: 'takeout', tool: ['mobile', null], fit: m => m.c === 2 || m.c === -1,
     can: g => ({ m: met(g, 'grandpa'), vlook: SIS, face: { ...SIS, F: { smile: 0.4, browA: -0.7 } }, noon: g.rt.per === 'lunch' }),
     text: () => '一位大姊站在櫃檯前面，手機上是一張阿公的照片。\n\n「不好意思，前幾天我爸走丟，有人看到他從這裡走出去。」她停了一下，「後來找到了，沒事。我只是想知道，他那天有沒有吃東西。」',
     late: g => { g.fx({ gw: -1 }); return '她等了一會兒，把手機收起來，自己走了。'; },
@@ -3682,7 +3687,7 @@ const MORE4 = [
   },
   // ---------- 躲貓貓的小朋友 ----------
   {
-    ...OLD, id: 'b_kid', old: 'lostkid', title: '捲起來的圖畫紙', where: 'counter', visitor: 'takeout', tool: ['rolled', null], w: 1.5, fit: () => true,
+    ...OLD$1, id: 'b_kid', old: 'lostkid', title: '捲起來的圖畫紙', where: 'counter', visitor: 'takeout', tool: ['rolled', null], w: 1.5, fit: () => true,
     can: g => { const m = met(g, 'lostkid'), l = [m.l[0] || KID, m.l[1] || HER]; return { m, l, vlook: l[0], face: l[0], K: he(l[0]), P: pa(l[1]), ago: g.metAgo('lostkid'), pic: m.c === -1 ? 3 : m.c >= 0 && !m.x ? 2 : 1 }; },
     start: (g, c, ev) => g.oldMates(ev, [{ look: c.l[1], ...BY[0], anim: 'idle' }]),
     text: c => `上次躲貓貓的那個小朋友又來了，兩隻手捧著一張捲起來的圖畫紙，用橡皮筋綁著。\n\n${['', '「這個給你。」\n\n打開一看，是你。頭很大，圍裙畫成了披風，旁邊寫著：店ㄓㄤˇ。', `「${c.P}說，你那天也在找我。」\n\n打開一看，是你。眼睛畫成兩個問號，旁邊寫著：找不到。`, `「${c.P}說，你那天很忙。」\n\n打開一看，是你。你有八隻手，每一隻手都端著一個碗。`][c.pic]}`,
@@ -3695,7 +3700,7 @@ const MORE4 = [
   },
   // ---------- 里長伯的帳 ----------
   {
-    ...OLD, id: 'b_li1', old: 'lizhang', come: 1, title: '「里長跟我們說……」', where: 'table', fit: m => m.c === 0,
+    ...OLD$1, id: 'b_li1', old: 'lizhang', come: 1, title: '「里長跟我們說……」', where: 'table', fit: m => m.c === 0,
     can: (g, pl) => { const c = g.oldCome(pl || {}, 'elder', AH); return c && { ...c, m: met(g, 'lizhang') }; },
     text: c => `${c.tn} 桌三位長輩把菜單看了兩遍，朝你招招手。\n\n「老闆，里長跟我們說，他來你們這裡吃飯都免錢。」阿伯把聲音壓低，「我們是他的里民，可不可以算便宜一點？」`,
     late: () => '三位長輩等不到你，自己商量好了：「算了啦，人家做生意也辛苦。」',
@@ -3706,7 +3711,7 @@ const MORE4 = [
     ],
   },
   {
-    ...OLD, id: 'b_li2', old: 'lizhang', title: '里長伯帶來的訂單', where: 'counter', visitor: 'lizhang', fit: m => m.c === 1, cond: g => g.stockOf('rice') >= 12 && g.stockOf('pork') >= 12,
+    ...OLD$1, id: 'b_li2', old: 'lizhang', title: '里長伯帶來的訂單', where: 'counter', visitor: 'lizhang', fit: m => m.c === 1, cond: g => g.stockOf('rice') >= 12 && g.stockOf('pork') >= 12,
     can: g => g.stockOf('rice') >= 12 && g.stockOf('pork') >= 12 ? { m: met(g, 'lizhang') } : null, start: (g, c, ev) => g.oldMates(ev, [{ look: VOL[0], ...BY[0] }, { look: VOL[1], ...BY[1] }]),
     text: () => '里長伯走在前面，後面跟著兩位穿背心的志工，鞋子上都是草。\n\n「我們剛掃完公園，大家說要吃好一點的。」他把手往櫃檯上一拍，「十二個便當！阿滿教出來的，我放心。」',
     late: g => { g.fx({ gw: -2 }); return '里長伯等了一下，帶著志工走了：「忙好，忙表示生意好。」'; },
@@ -3717,7 +3722,7 @@ const MORE4 = [
     ],
   },
   {
-    ...OLD, id: 'b_li3', old: 'lizhang', title: '里長伯的太太', where: 'counter', visitor: 'takeout', fit: m => m.c === 2 || m.c === -1 || m.c === -2 && m.x === 2,
+    ...OLD$1, id: 'b_li3', old: 'lizhang', title: '里長伯的太太', where: 'counter', visitor: 'takeout', fit: m => m.c === 2 || m.c === -1 || m.c === -2 && m.x === 2,
     can: g => ({ m: met(g, 'lizhang'), vlook: WIFE, face: WIFE }), start: (g, c, ev) => g.oldMates(ev, [{ look: g.LOOKS.lizhang, ...BY[0], anim: 'idle' }]),
     text: c => `一位太太站在櫃檯前面，上下打量你。里長伯站在她旁邊，看著天花板。\n\n「就是你喔？${c.m.c === 2 ? '那天他回家唸了一個晚上，說阿滿的小孩跟他算得清清楚楚。' : c.m.c === -1 ? '那天他等不到人，自己把錢壓在計算機下面，回家唸了一個晚上。' : '那天他從這裡回家，唸了一個晚上。'}」\n\n她突然笑了：「我說，${c.m.c === 2 ? '這個孩子老實，我要去吃。' : c.m.c === -1 ? '人家一個人顧店，你是在急什麼。' : '人家老老實實做生意，你是在唸什麼。'}」`,
     late: g => { g.fx({ gw: -1 }); return '太太等了一下，牽著里長伯走出去：「走啦，下次再來。人家在忙，里長也要排隊。」'; },
@@ -3729,7 +3734,7 @@ const MORE4 = [
   },
   // ---------- 撿到的皮夾 ----------
   {
-    ...OLD, id: 'b_wallet', old: 'wallet', title: '大頭貼裡的小女孩', where: 'counter', visitor: 'takeout', fit: m => m.c !== 2,
+    ...OLD$1, id: 'b_wallet', old: 'wallet', title: '大頭貼裡的小女孩', where: 'counter', visitor: 'takeout', fit: m => m.c !== 2,
     can: g => ({ m: met(g, 'wallet'), vlook: DAD, face: GIRL }), start: (g, c, ev) => g.oldMates(ev, [{ look: GIRL, ...BY[0], anim: 'peek' }]),
     text: c => `一位爸爸牽著小女孩走進來。你覺得她很眼熟，想了一下——是那個皮夾裡的大頭貼。\n\n「就是這位老闆，幫爸爸把皮夾${c.m.c === 1 ? '送去派出所' : '收得好好'}的。」\n\n小女孩抬頭看你：「真的嗎？裡面有我的照片喔。」`,
     late: g => { g.fx({ gw: 1 }); return '爸爸帶著小女孩等了一下，不好意思打擾你。她在櫃檯上留了一顆糖果，是草莓口味的。'; },
@@ -3740,7 +3745,7 @@ const MORE4 = [
     ],
   },
   {
-    ...OLD, id: 'b_wallet2', old: 'wallet', title: '那個皮夾的主人', where: 'counter', visitor: 'takeout', fit: m => m.c === 2,
+    ...OLD$1, id: 'b_wallet2', old: 'wallet', title: '那個皮夾的主人', where: 'counter', visitor: 'takeout', fit: m => m.c === 2,
     can: g => ({ m: met(g, 'wallet'), vlook: DAD, face: { ...DAD, F: { smile: -0.1, browA: 0.1, open: 0 } } }),
     text: () => '一位先生走進來，你一眼就認出他。他也認得你。店裡安靜了一下。\n\n他從衣服裡拉出一條繩子，皮夾綁在上面。「掉過一次，學乖了。」\n\n他看著牆上的菜單：「我女兒一直說想吃你們的滷肉飯。她不知道那件事。」',
     late: g => { g.fx({ gw: -2 }); return '他等了一下，把皮夾塞回衣服裡，自己走了。'; },
@@ -3752,7 +3757,7 @@ const MORE4 = [
   },
   // ---------- 吃爆阿凱 ----------
   {
-    ...OLD, id: 'b_film', old: 'influencer', title: '「這次一刀不剪！」', where: 'counter', visitor: 'influencer', fit: () => true,
+    ...OLD$1, id: 'b_film', old: 'influencer', title: '「這次一刀不剪！」', where: 'counter', visitor: 'influencer', fit: () => true,
     can: (g, pl) => { if (g.rt.clock > g.rt.lastOrder - 50 || g.rt.reel) { if (pl) pl.tries = 99; return null; } const m = met(g, 'influencer'); return { m, v0: m.c === -2 ? 0 : m.x > 0 ? 1 : m.x < 0 ? 2 : 3 }; },
     text: c => ['「老闆！留言一直在問，你們家什麼時候再拍一次。」阿凱把自拍棒舉高。\n\n「這次的主題是：實測小吃部的一個小時。從現在開始，一刀不剪！」', '「老闆！上次那支，三十萬觀看！」阿凱衝進來，自拍棒差點打到招財貓。\n\n「可是大家都在問，你們是不是只有那天做得好。所以這次的主題是：實測小吃部的一個小時。從現在開始，一刀不剪！」', '阿凱站在櫃檯前面，講話很小聲。\n\n「老闆……上次那支，底下都在罵我，說你們家明明就很好吃。」他把自拍棒拿出來，「我可不可以重拍一支？這次一個小時，一刀不剪。」', '阿凱又來了。這次他沒有先舉起自拍棒。\n\n「我後來想一想，店家為什麼要請我吃飯？」他抓抓頭，「這次我自己付錢。拍一個小時，一刀不剪，可以嗎？」'][c.v0],
     late: () => '阿凱等了一下，看大家忙成一團，把自拍棒放下來：「這個不用拍，我懂。」',
@@ -3764,7 +3769,7 @@ const MORE4 = [
   },
   // ---------- 賣玉蘭花的阿婆 ----------
   {
-    ...OLD, id: 'b_flower', old: 'flower', title: '阿婆今天來當客人', where: 'counter', visitor: 'flower', fit: () => true,
+    ...OLD$1, id: 'b_flower', old: 'flower', title: '阿婆今天來當客人', where: 'counter', visitor: 'flower', fit: () => true,
     can: g => ({ m: met(g, 'flower'), rain: g.weather === '雨' }),
     text: c => `${c.m.c === -1 ? '賣玉蘭花的阿婆在門口站了一下，才走進來。「你們這裡，可以坐一下嗎？我有帶錢。」' : `賣玉蘭花的阿婆走進來。今天她沒有提籃子${c.rain ? '' : '，鞋子也是乾的'}。「花賣完了，我來吃飯。滷肉飯一碗，湯一碗。」`}\n\n她把手帕打開，裡面都是零錢，一塊一塊排在櫃檯上。\n\n你數了一下，少十塊。`,
     late: () => '阿婆把零錢包回手帕裡，自己找了個地方等。「不急，我今天沒有要趕去哪裡。」',
@@ -3776,7 +3781,7 @@ const MORE4 = [
   },
   // ---------- 發酒瘋的先生 ----------
   {
-    ...OLD, id: 'b_tipsy', old: 'tipsy', title: '對柱子鞠躬的先生', where: 'counter', visitor: 'takeout', tool: ['fruit', null], fit: () => true,
+    ...OLD$1, id: 'b_tipsy', old: 'tipsy', title: '對柱子鞠躬的先生', where: 'counter', visitor: 'takeout', tool: ['fruit', null], fit: () => true,
     can: g => { const m = met(g, 'tipsy'), q = m.l[0] || TIPSY$1; return { m, vlook: q, face: { ...q, F: { ...(q.F || {}), smile: 0.8, browA: -0.7, open: 0 } } }; },
     text: c => `一位先生提著一袋蘋果走進來，先對著柱子鞠了一個躬。\n\n「那天的事，我都想起來了。」他的耳朵很紅，「我本來希望不要想起來的。」\n\n${c.m.c === 1 && !c.m.x ? '「那杯茶我也記得。是我自己沒坐好。」' : TIP$1[c.m.c] || '「店裡的大家，那天辛苦了。」'}`,
     late: g => { g.fx({ gw: 1 }); return '他把蘋果放在櫃檯上，又對柱子鞠了一個躬，才走出去。'; },
@@ -3788,7 +3793,7 @@ const MORE4 = [
   },
   // ---------- 吃霸王餐的兩個年輕人 ----------
   {
-    ...OLD, id: 'b_dash', old: 'dash', title: '「這次是用走的。」', where: 'counter', visitor: 'dasher', tool: ['envelope', null], fit: m => m.c !== -2 && !m.x,
+    ...OLD$1, id: 'b_dash', old: 'dash', title: '「這次是用走的。」', where: 'counter', visitor: 'dasher', tool: ['envelope', null], fit: m => m.c !== -2 && !m.x,
     can: g => { const m = met(g, 'dash'); return { m, v0: m.n || 240 }; }, start: (g, c, ev) => g.oldMates(ev, [{ look: g.LOOKS.dasher2, ...BY[0] }]),
     text: () => '兩個年輕人在門口推來推去，最後一起被對方推進來。\n\n前面那個把一個信封放在櫃檯上，上面寫著兩行字：飯錢。對不起。\n\n「我們領到第一份薪水了。」後面那個說。',
     late: (g, c) => { g.fx({ money: c.v0, gw: 1 }); return '兩個年輕人把信封壓在計算機下面，鞠了一個躬，走出去。這次真的是用走的。'; },
@@ -3799,7 +3804,7 @@ const MORE4 = [
     ],
   },
   {
-    ...OLD, id: 'b_dash2', old: 'dash', title: '先付錢再點菜的兩個人', where: 'counter', visitor: 'dasher', fit: m => m.c === -2 || m.x > 0,
+    ...OLD$1, id: 'b_dash2', old: 'dash', title: '先付錢再點菜的兩個人', where: 'counter', visitor: 'dasher', fit: m => m.c === -2 || m.x > 0,
     can: g => ({ m: met(g, 'dash') }), start: (g, c, ev) => g.oldMates(ev, [{ look: g.LOOKS.dasher2, ...BY[0] }]),
     text: () => '兩個年輕人在門口推來推去，最後一起被對方推進來。\n\n「老闆，上次跑出去的是我們。」前面那個從口袋拿出兩張一百元，兩隻手放在櫃檯上，「今天我們先付錢，再點菜。」',
     late: g => { g.fx({ gw: 1 }); return '兩個年輕人在櫃檯前面站了很久，把一百元壓在計算機下面，寫了一張紙條：上次的湯，還沒說謝謝。'; },
@@ -3811,7 +3816,7 @@ const MORE4 = [
   },
   // ---------- 刮中兩千塊的客人 ----------
   {
-    ...OLD, id: 'b_lotto', old: 'lotto', title: '十張刮刮樂', where: 'counter', visitor: 'takeout', tool: ['tickets', null], fit: () => true,
+    ...OLD$1, id: 'b_lotto', old: 'lotto', title: '十張刮刮樂', where: 'counter', visitor: 'takeout', tool: ['tickets', null], fit: () => true,
     can: g => { const m = met(g, 'lotto'), q = m.l[0] || WIN; const el = g.elderIn(); return { m, vlook: q, face: q, W: he(q), el, E: el && el.p.look.f ? '阿嬤' : '阿公' }; },
     text: c => `上次在這裡刮中兩千塊的客人又來了。這次${c.W}手上有十張刮刮樂，排成一個扇形。\n\n「我想過了，那天會中，不是因為我。」${c.W}指著招牌，「滿福、滿福，福氣都在這裡。老闆，你幫我刮。」`,
     late: (g, c) => `${c.W}等了一下，自己把十張都刮完了。櫃檯上沒有留下半點碎屑，${c.W}用手接著，帶走了。`,
@@ -3823,7 +3828,7 @@ const MORE4 = [
   },
   // ---------- 借育嬰室的媽媽 ----------
   {
-    ...OLD, id: 'b_nurse', old: 'nurseask', come: 1, title: '媽媽群組派人來了', where: 'table', fit: m => m.c !== 2 && m.c !== -1,
+    ...OLD$1, id: 'b_nurse', old: 'nurseask', come: 1, title: '媽媽群組派人來了', where: 'table', fit: m => m.c !== 2 && m.c !== -1,
     can: (g, pl) => { const m = met(g, 'nurseask'), a = m.l[0] || { ...MOMS[1], sling: NURSE_WRAP[1] }, r = MOMS.filter(q => q.seed !== a.seed || q.hair !== a.hair).slice(0, 2), c = g.oldCome(pl || {}, 'office', [a, ...r.map((q, i) => ({ ...q, sling: NURSE_WRAP[(i * 2 + 2) % NURSE_WRAP.length] }))]); return c && { ...c, m, face: a }; },
     text: c => `${c.tn} 桌坐了三位媽媽，一人揹一個寶寶。其中一位你見過。\n\n「我把你們放進我們的媽媽群組了。」她說，「有乾淨的育嬰室，老闆人很好，湯不會太鹹。」\n\n她旁邊那位把手機放在桌上：「我們今天是來驗證的。」`,
     late: g => { g.fx({ rep: 1 }); return '三位媽媽等不到你，低頭在群組裡打字。你瞄到一句：老闆很忙，可是東西好吃。'; },
@@ -3834,7 +3839,7 @@ const MORE4 = [
     ],
   },
   {
-    ...OLD, id: 'b_nurse2', old: 'nurseask', title: '「我可以坐一下嗎？」', where: 'counter', visitor: 'takeout', fit: m => m.c === 2 || m.c === -1,
+    ...OLD$1, id: 'b_nurse2', old: 'nurseask', title: '「我可以坐一下嗎？」', where: 'counter', visitor: 'takeout', fit: m => m.c === 2 || m.c === -1,
     can: g => { if (!g.nurseFree()) return null; const m = met(g, 'nurseask'), q = m.l[0] || { ...MOMS[1], sling: NURSE_WRAP[1] }; return { m, vlook: q, face: { ...q, F: { ...(q.F || {}), smile: 0.4, browA: -0.6, open: 0 } } }; },
     text: () => '上次來借育嬰室的那位媽媽又走進來，腳步很輕。寶寶在揹巾裡睡著了。\n\n「我可以坐一下嗎？一下就好。」她的聲音更輕，「才剛睡著。」',
     late: g => { g.fx({ gw: -3 }); return '她等了一會兒，看大家都在忙，把寶寶抱緊，又走出去了。'; },
@@ -4795,6 +4800,19 @@ const WALKIN = [
     cv: ['吉他社　副社長', '國中掃廁所比賽　第一名', '出生：（塗改液塗過）'], note: '生日那一欄塗了三層立可白。書包上掛著國中的校徽，他用手遮著。', soft: 'honest', stub: 'blunt',
     no: { honest: '「等你滿十六歲，帶家長同意書來。位子我幫你留著。」他抓抓頭：「還有一年半……好！老闆你不可以忘記喔！」', refer: '「樂器行可以用打掃抵學費？真的假的！」他騎上腳踏車就衝過去了。', meal: '他三分鐘吃完一大碗。「……其實我十四歲半。」他自己招了。', blunt: '「小氣鬼！」他跑掉了，過了五分鐘又跑回來拿書包。' },
     look: { skin: 1, hair: 'boy', hc: '#1E1613', top: '#F4F1EA', bot: '#27496D', kit: 'shirt', bag: '#2F6DB5', teen: true, shorts: true, build: 0, F: { smile: 1.8, eye: 1.15 } } },
+  // 三位掌鍋的女師傅：炒鍋本來四位都是男生，想開一間全是女生的店會少一種人手
+  { id: 'xia', ad: 1, name: '阿霞姐', role: 'wok', age: 46, skill: 4, charm: 3, stam: 4, wage: 1480, traits: ['strong'], bio: '在熱炒店掌鍋十二年，火愈大她愈冷靜。', say: '「鍋子先讓我看一下。人等一下再看。」',
+    cv: ['百元熱炒　掌鍋十二年', '一個晚上一百二十道', '（手臂上的疤就不列了）'], note: '履歷寫在點菜單的背面。正面還留著一行：<span class="nb">第七桌，炒海瓜子。</span>', soft: 'refer', stub: 'honest', again: '「港邊那間的爐子只有兩口，我手施展不開。」',
+    no: { honest: '「累？你沒看過禮拜五晚上的熱炒店吧？」她笑到拍桌子，反而更想來了。', refer: '「港邊那間在找掌鍋？爐子幾口？」她把圍裙塞回包包，「謝啦，改天請你吃海瓜子。」', meal: '她先聞，再看，最後才吃。「飯不錯。」吃完自己把碗端去水槽。', blunt: '「喔，好。」她把點菜單翻回正面，摺成一半，走了。' },
+    look: { skin: 1, f: true, hair: 'topbun', hc: '#5B2A22', tieC: '#E8A13A', hat: 'band', bandC: '#C8322B', top: '#35424E', bot: '#2B2B30', kit: 'tee', apron: '#8A2F2A', bib: false, towel: true, build: 0.5, glasses: false, squint: false, shoe: '#2B2624', seed: 53391, F: { smile: 1.3, browA: 0.25 } } },
+  { id: 'rong', ad: 1, name: '佳蓉', role: 'wok', age: 24, skill: 3, charm: 4, stam: 4, wage: 1150, traits: ['learner'], bio: '在爸爸的夜市炒飯攤長大，板凳就擺在鍋子旁邊。', say: '「我只會炒飯。可是，我炒飯很好吃。」',
+    cv: ['夜市炒飯攤　從小幫忙', '餐飲比賽　第二名', '會甩鍋（左手也可以）'], note: '照片裡的她抱著鍋鏟。「第二名」旁邊補了一行小字：<span class="nb">第一名是我爸。</span>', soft: 'meal', stub: 'refer', again: '「我本來說要練一年的。練了三天，還是想來。」',
+    no: { honest: '「站十小時？我站過跨年夜的夜市。」她說得很小聲，可是很得意。', refer: '「飯店的廚房？那種地方，我只能切洋蔥啦。」她把鍋鏟握得更緊，「我想站在鍋子前面。」', meal: '「你們的滷汁好厲害……」她把鍋鏟收回背包，「我回去再練一年，練好了再來。」', blunt: '她把鍋鏟收回背包，收了三次才收進去。「……好，謝謝你。」' },
+    look: { skin: 0, f: true, hair: 'braid', hc: '#3A2A22', tieC: '#E8604A', hat: 'band', bandC: '#F2C94C', top: '#8FC1D6', bot: '#3A4660', kit: 'tee', apron: '#EFE8D8', build: 0, glasses: false, squint: false, shoe: '#F1EBDD', seed: 41143, F: { smile: 1.8, eye: 1.1 } } },
+  { id: 'jin', ad: 1, name: '金枝姨', role: 'wok', age: 60, skill: 5, charm: 4, stam: 2, wage: 1700, traits: ['steady'], bio: '國小營養午餐的掌鍋阿姨，上個月剛退休。', say: '「九百個小孩的青椒，我炒到沒有人剩。」',
+    cv: ['國小營養午餐　二十八年', '最大的鍋　九百人份', '青椒沒有剩（三次）'], note: '背面貼著一張畢業班的合照。每個小朋友旁邊，都寫了<span class="nb">他不吃什麼。</span>', soft: 'honest', stub: 'meal', again: '「孫子說他會自己洗澡了。那我晚上就有空了。」',
+    no: { honest: '「晚上要做到九點喔？我八點半要幫孫子洗澡……」她把合照收好，「那我先不耽誤你們。」', refer: '「安親班的廚房？」她搖搖頭，「小朋友的飯我煮夠了，我想煮給大人吃吃看。」', meal: '她吃完飯，把鍋子也看了一遍：「這口鍋要養。」她捲起袖子，已經站到爐子前面了。', blunt: '「喔，沒關係啦。」她走到門口，又回頭把歪掉的椅子靠整齊，才慢慢走出去。' },
+    look: { skin: 0, f: true, hair: 'perm', hc: '#A39A90', kerchief: '#E4EEF3', kerC: '#8DBAD2', top: '#F4F1EA', bot: '#5A6A7A', kit: 'shirt', apron: '#E5A79B', elder: true, boot: true, build: 0.6, glasses: false, squint: false, seed: 12304, F: { smile: 2, browA: -0.3 } } },
 ];
 const T = {
   xiang: { like: 'praise', real: 5, honest: 0.96, hi: '「你好。我自己帶了圍裙。」', work: '「一天兩百碗，麵都是我自己揉的。履歷寫不下，我也不會寫。」', life: '「早上四點起床習慣了。睡到五點，還會覺得自己偷懶。」', why: '「你們店裡有老味道。我想待在這種地方。」' },
@@ -4803,6 +4821,9 @@ const T = {
   mo: { like: 'praise', real: 4, honest: 0.95, hi: '「（鞠躬）……你、你好。」', work: '「阿嬤的雜貨店，算錢我不會錯。講話……我可以練習。」', life: '「都在畫圖。我會把每個客人喜歡吃什麼畫下來，這樣比較好記。」', why: '「我想把這間店畫下來。所以想知道它每天怎麼醒過來。」' },
   biao: { like: 'money', real: 2, honest: 0.3, hi: '「主廚的位子在哪？我先坐坐看。」', work: '「細節不能講，有簽保密。……炒飯？炒飯要先放飯還是先放蛋，看心情。」', life: '「禮拜五六日我固定要休息，這是行規。」', why: '「老實說啦，前一間、前兩間，還有前三間，都跟我不合。」' },
   yue: { like: 'praise', real: 4, honest: 0.98, hi: '「你就是阿寶喔？跟你媽長得一模一樣。」', work: '「我包水餃一分鐘八顆，每一顆都站得起來。」', life: '「膝蓋不好，坐著做事都沒問題。每個禮拜三要陪孫子上學。」', why: '「自己賺的錢包紅包，比較有面子。」' },
+  xia: { like: 'drink', real: 4, honest: 0.93, hi: '「你好。你們的快速爐，是中壓的喔？」', work: '「一個晚上一百二十道。客人喊快一點，我都當作在幫我加油。」', life: '「小孩大學畢業了，換我輕鬆一點。禮拜一早上要去爬山，其他時間都可以。」', why: '「熱炒店的客人都在划拳，沒有人記得那盤菜什麼味道。你們這裡的人，會慢慢吃。」' },
+  rong: { like: 'praise', real: 3, honest: 0.95, hi: '「你好！我、我自己帶了鍋鏟。」', work: '「炒飯一天一百多份。其他的菜……我都站在旁邊看我爸做，看了十年。」', life: '「攤子上個月收掉了。現在到了晚上沒事做，手會癢。」', why: '「我爸說，想學別的菜，要找一間還在用老鍋的店。」' },
+  jin: { like: 'praise', real: 5, honest: 0.97, hi: '「你好。手洗了沒？……歹勢，講習慣了。」', work: '「九百人份的鍋，鍋鏟跟船槳一樣長。小鍋我反而要習慣一下。」', life: '「退休第一天，我煮了三十人份的早餐。家裡才三個人。」', why: '「在學校，他們吃完就跑去玩，沒有人跟你說好不好吃。我想聽聽看。」' },
   kai: { like: 'food', real: 4, honest: 0.6, hi: '「老闆好！」', work: '「我會掃廁所！得過獎！」', life: '「要上課……啊不是，我是說，我沒有在上課！」', why: '「電吉他要一萬二。我存到八百了。」' },
 }; Object.assign(TALK$3, T);
 const GENERIC = { honest: '「這裡很累喔？……我知道了，謝謝你先跟我說。」', refer: '「那邊也在找人？好，我去問問看。」', meal: '「謝謝招待。……那，有缺人的時候再打給我。」', blunt: '「喔，好。」他把履歷收回去，走了。' };
@@ -4815,17 +4836,18 @@ const Walkin = {
   // 今天會不會有人來投履歷。第二天中午一定有一個
   planWalkin(per, start, len) { const s = this.s; if (s.day < 2 || s.flags.apDay === s.day || !(s.day === 2 && per === 'lunch') && !this.chance(per === 'lunch' ? 0.5 : 0.45)) return null; s.flags.apDay = s.day; return { id: 'apply', t: start + 26 + this.rand() * Math.max(10, len - 110), tries: 0 }; },
   walkinPick() {
-    const s = this.s, on = id => s.staff.some(x => x.id === id) || s.cands.includes(id) || (s.nope || []).includes(id) || s.seen['ap_' + id];
-    const a = WALKIN.filter(x => !on(x.id)), b = CANDIDATES.filter(x => !on(x.id) && x.id !== 'ping'); return a.length && this.chance(0.8) ? this.pick(a) : b.length ? this.pick(b) : a.length ? this.pick(a) : null;
+    const s = this.s, on = id => s.staff.some(x => x.id === id) || s.cands.includes(id) || (s.nope || []).includes(id) || s.seen['ap_' + id] || this.hireWait(id) > 0 || this.rt.job && this.rt.job.wait.some(w => w.id === id);
+    // ad：要貼徵人文才找得到的人。十五天裡自己走進來的，跟有她們以前一模一樣（難度不會變）；繼續營業以後，她們也會走進來
+    const a = WALKIN.filter(x => !on(x.id) && (s.after || !x.ad)), b = CANDIDATES.filter(x => !on(x.id) && x.id !== 'ping'); return a.length && this.chance(0.8) ? this.pick(a) : b.length ? this.pick(b) : a.length ? this.pick(a) : null;
   },
-  nope(id) { const s = this.s; s.cands = s.cands.filter(x => x !== id); if (!(s.nope ||= []).includes(id)) s.nope.push(id); },
+  nope(id) { const s = this.s; s.cands = s.cands.filter(x => x !== id); if (!(s.nope ||= []).includes(id)) s.nope.push(id); this.hireLeft(id, 'no'); },
   walkinKeep(c) { const s = this.s; if (!s.cands.includes(c.id)) s.cands.push(c.id); },
   // 勸退：will 是他想留下來的念頭，兩次機會。說對了他會笑著走，說錯了反而更想來
   offStart(ev) { return (this.off = { ev, c: ev.ctx.c, will: 100, used: {}, turns: 2, state: 'open', line: this.pick(['「那個……我是不是哪裡不夠好？」', '「你的表情，好像有話要說。」', '「需要我再補充什麼嗎？」']) }); },
   offAct(k) {
     const q = this.off; if (!q || q.state !== 'open' || q.used[k]) return q; const c = q.c, soft = c.soft || 'refer', stub = c.stub || 'blunt'; q.used[k] = 1; q.turns--; this.fxLog = []; if (k === 'meal') this.useStock({ rice: 1, pork: 1 }); if (k === 'refer') this.mgrBusy(1.5);
     q.line = c.no ? c.no[k] : ta(GENERIC[k], c); const hit = k === soft || c.minor && k !== 'blunt'; q.will = hit || k === 'blunt' ? 0 : Math.max(20, q.will - (k === stub ? 5 : 45 + Math.round(this.rand() * 20))); q.last = k === 'blunt' ? 'cold' : hit ? 'hit' : k === stub ? 'worse' : 'some';
-    if (k === 'blunt') { q.state = 'cold'; this.fx({ gw: -2.5, why: '應徵的人', rep: stub === 'blunt' ? -5 : -3 }); this.nope(c.id); } else if (hit) { q.state = 'bye'; this.fx({ gw: 3, why: '應徵的人', rep: 3 }); this.nope(c.id); } else if (q.turns <= 0 || q.will <= 20 && k !== stub) { if (q.will <= 45) { q.state = 'bye'; this.fx({ gw: 1 }); this.nope(c.id); } else { q.state = 'stay'; this.walkinKeep(c); } }
+    if (k === 'blunt') { q.state = 'cold'; this.fx({ gw: -2.5, why: '應徵的人', rep: stub === 'blunt' ? -5 : -3 }); this.nope(c.id); } else if (hit) { q.state = 'bye'; this.fx({ gw: 3, why: '應徵的人', rep: 3 }); this.nope(c.id); if (!c.back) this.s.away[c.id].w = 'soft'; } else if (q.turns <= 0 || q.will <= 20 && k !== stub) { if (q.will <= 45) { q.state = 'bye'; this.fx({ gw: 1 }); this.nope(c.id); } else { q.state = 'stay'; this.walkinKeep(c); } }
     q.fx = this.fxLog; this.fxLog = null; const p = q.ev.ctx.v && q.ev.ctx.v.p; if (p) { p.anim = q.state === 'bye' ? 'bow' : q.state === 'cold' ? 'slump' : q.last === 'worse' ? 'cheer' : 'cv'; p.face = { hit: 'soft', cold: 'sad', worse: 'joy', some: 'worry' }[q.last]; }
     this.sfx(q.state === 'cold' ? 'bad' : hit ? 'good' : 'tap'); return q;
   },
@@ -4838,7 +4860,7 @@ const Walkin = {
 // 沒有畫面的時候（自動測試）也走得完的簡單版本
 EVENTS.push({
   id: 'apply', tag: '應徵', title: '有人來投履歷', where: 'counter', timeout: 13, scripted: true, visitor: 'guide', anim: 'cv', tool: ['resume', null], days: [2, 15], w: 0,
-  can: (g, pl) => { const c = pl && pl.who ? g.s.staff.some(x => x.id === pl.who) ? null : g.candidate(pl.who) : g.walkinPick(); return c ? { c, vlook: c.look, face: c.look } : null; },
+  can: (g, pl) => { const c = pl && pl.who ? g.s.staff.some(x => x.id === pl.who) ? null : g.candidate(pl.who) : g.walkinPick(); return c ? { c: g.hireFace(c), vlook: c.look, face: c.look } : null; },
   start: (g, c) => { g.s.seen['ap_' + c.c.id] = 1; },
   text: c => `${c.c.name}（${c.c.age} 歲）拿著履歷站在櫃檯前面，想應徵${ROLE[c.c.role]}。\n\n${c.c.say}`,
   late: (g, c) => { g.walkinKeep(c.c); g.fx({ why: '應徵的人', rep: -3 }); return ta(`${c.c.name}等了很久，沒有人理他。他把履歷輕輕壓在招財貓下面，自己走了。`, c.c); },
@@ -4916,7 +4938,7 @@ const Manage = {
   // 存檔補欄位。舊存檔（七天版）也從這裡接上
   upgrade(s) {
     if (!s.sup && s.day > DAYS) s.flags.endSeen = 1; this.inspUpgrade(s); this.judgeUpgrade(s); this.supUpgrade(s); this.vetUpgrade(s); this.sweetUpgrade(s); this.againUpgrade(s); s.out ||= {}; delete s.honor; delete s.honorLog; if (s.flags.newIdeaName === '模範員工照片牆') s.flags.newIdeaName = '老電影海報牆';   // 模範員工那塊板子換成老電影海報了
-    s.dev ||= []; s.clues ||= { 蘭嫂滷蛋豆腐: { k: 'ms', log: [{ src: 'o', who: '媽媽', day: 1 }] } }; s.shift ||= {}; s.ideas ||= {}; s.box ||= []; s.gear ||= {}; s.info ||= {}; s.cool ||= {}; s.leaves ||= []; s.nextLeave ??= s.day <= 1 ? 2 + (this.rand() < 0.4 ? 1 : 0) : s.day + 1; s.ideaSeen ||= []; s.thefts ||= { n: 0, got: 0, lost: 0 }; s.recipes ||= []; s.hits ||= 0; if (!s.deck) { const last = CARDS$1.slice(-3).map(c => c.id), a = CARDS$1.slice(0, -3).map(c => c.id); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(this.rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } s.deck = [...a, ...last]; }
+    s.dev ||= []; s.clues ||= { 蘭嫂滷蛋豆腐: { k: 'ms', log: [{ src: 'o', who: '媽媽', day: 1 }] } }; s.shift ||= {}; s.ideas ||= {}; s.box ||= []; s.gear ||= {}; s.info ||= {}; s.cool ||= {}; s.away ||= {}; s.leaves ||= []; s.nextLeave ??= s.day <= 1 ? 2 + (this.rand() < 0.4 ? 1 : 0) : s.day + 1; s.ideaSeen ||= []; s.thefts ||= { n: 0, got: 0, lost: 0 }; s.recipes ||= []; s.hits ||= 0; if (!s.deck) { const last = CARDS$1.slice(-3).map(c => c.id), a = CARDS$1.slice(0, -3).map(c => c.id); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(this.rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } s.deck = [...a, ...last]; }
     this.achUpgrade(s); for (const x of s.staff) { x.honest ??= HONEST[x.id] ?? 0.8; x.run ??= 0; if (x.id === 'mei' && x.look.top === '#D96C8A') { const l = this.candidate('mei').look; x.look.top = l.top; x.look.hc = l.hc; } } setDevDishes(s.dev); if (!s.flags.crew8) { s.flags.crew8 = 1; const inn = []; for (const id of ['zhu', 'wei']) if (!s.staff.some(x => x.id === id) && !(s.gone || []).includes(id) && s.staff.length < MAX_STAFF && s.staff.filter(x => !isCook$4(x.role)).length < 5) { const d = this.candidate(id); s.staff.push({ ...d, mood: 88, honest: HONEST[id], run: 0, traits: [...d.traits], look: { ...d.look } }); inn.push(d.name); } this.helpers = inn; } return s;
   },
   candidate(id) { return ALL$1().find(x => x.id === id); },
@@ -5024,9 +5046,9 @@ const Manage = {
   // heart 是對方的意願，到 100 就會點頭。加薪最快，可是每天都要付；請吃請喝只能各一次
   // live 是營業中走進來投履歷的那個人（visitor），他已經站在櫃檯前面了
   startTalk(id, live) {
-    const s = this.s, c = this.candidate(id), t = TALK$3[id]; if (!c || s.staff.length >= MAX_STAFF || s.cool[id] === s.day) return null; if (this.talk) this.endTalk();
+    const s = this.s, c = this.candidate(id); if (!c || s.staff.length >= MAX_STAFF || s.cool[id] === s.day) return null; const t = this.hireTalk(id); if (this.talk) this.endTalk();
     const p = live ? live.p : this.person('visitor', c.look, P$1.doorOut.x, P$1.doorOut.z); if (live) { p.tool = null; p.anim = 'wait'; } else this.go(p, P$1.desk.x, P$1.desk.z, () => { p.rot = -Math.PI / 2; p.anim = 'wait'; });
-    const again = s.info[id] || {}, T = this.talk = { id, c, t, p, want: c.wage, offer: Math.round(c.wage * 0.8 / 50) * 50, heart: clamp$u(18 + (s.rep - 25) * 0.25 + (again.tries ? 10 : 0), 8, 34) + this.pitchBonus(id), turns: 5, max: 5, used: {}, raise: 0, know: { ...again }, line: t.hi, by: 'you', tip: 'start', state: 'open', live }; return T;
+    const again = s.info[id] || {}, T = this.talk = { id, c, t, p, want: c.wage, offer: Math.round(c.wage * 0.8 / 50) * 50, heart: clamp$u(18 + (s.rep - 25) * 0.25 + (again.tries || t.back ? 10 : 0), 8, 34) + this.pitchBonus(id), turns: 5, max: 5, used: {}, raise: 0, know: { ...(t.back ? { skill: t.real, honest: t.honest } : {}), ...again }, line: t.hi, by: 'you', tip: 'start', state: 'open', live }; return T;
   },
   talkOpts() {
     const T = this.talk, s = this.s, t = T.t, u = T.used, dk = DRINKS.some(d => s.drinks[d.id] > 0), ml = this.stockOf('rice') > 0 && this.stockOf('pork') > 0, know = !!T.know.like, he = heOf(T.c);
@@ -5050,7 +5072,7 @@ const Manage = {
   talkDeal() {
     const T = this.talk, s = this.s; if (!T || T.state !== 'open') return null; const ok = this.chance(this.talkOdds()); T.state = ok ? 'yes' : 'no'; T.line = this.pick(TALK_SAY[T.state]);
     if (ok) {
-      const c = T.c, def = { ...c, wage: T.offer, [abilKey(c)]: T.t.real, mood: clamp$u(74 + T.heart * 0.2, 0, 98), honest: T.t.honest, run: 0, traits: [...c.traits], look: { ...c.look } }; s.staff.push(def); s.cands = s.cands.filter(x => x !== T.id); s.shift[def.id] = [1, 1]; T.def = def; this.day.log.push(`錄用${c.name}，日薪 ${T.offer} 元`); s.hiredN = (s.hiredN || 0) + 1; (this.day.hired ||= []).push(c.name); s.gone = (s.gone || []).filter(x => x !== c.id);
+      const c = T.c, def = { ...c, wage: T.offer, [abilKey(c)]: T.t.real, mood: clamp$u(74 + T.heart * 0.2, 0, 98), honest: T.t.honest, run: 0, traits: [...c.traits], look: { ...c.look } }; s.staff.push(def); s.cands = s.cands.filter(x => x !== T.id); s.shift[def.id] = [1, 1]; T.def = def; this.day.log.push(`錄用${c.name}，日薪 ${T.offer} 元`); s.hiredN = (s.hiredN || 0) + 1; (this.day.hired ||= []).push(c.name); this.hireIn(c.id);
       if (T.live) { T.live.hired = true; this.rt.visitors = this.rt.visitors.filter(x => x !== T.live); } this.remove(T.p); const st = this.addStaffRt(def, false); st.p.x = T.p.x; st.p.z = T.p.z; st.p.anim = 'cheer'; T.st = st; T.p = st.p; this.sfx('good'); this.achCheck();
     } else { s.cool[T.id] = s.day; const i = s.info[T.id] = { ...(s.info[T.id] || {}) }; i.tries = (i.tries || 0) + 1; if (i.tries >= 2) { s.cands = s.cands.filter(x => x !== T.id); T.gone = true; } this.sfx('bad'); }
     return T;
@@ -5213,6 +5235,58 @@ const Rep = {
   },
   lastReview(cats) { const l = (this.day && this.day.reviews) || []; for (let i = l.length - 1; i >= 0 && i > l.length - 12; i--) if (l[i].text && l[i].text.length <= 16 && cats.includes(l[i].cat)) return '：' + l[i].text; return ''; },
   repToday() { return Math.round(this.s.rep) - Math.round((this.day && this.day.rep0) ?? this.s.rep); },
+};
+
+/* ===== hire.js ===== */
+// 徵人：誰現在找得到、離開過的人什麼時候願意再來。純邏輯，會掛到 Game 上。
+// 沒有人會永遠不見：說過「不適合」的、被資遣的、累到自己走掉的，隔三天看到徵人文就會再回。
+// 舊存檔沒有記是哪一天走的，就當作很久了，馬上找得到人（玩家回報：後來都徵不到炒鍋）。
+
+const AWAY$1 = 3;
+const OLD = [...STARTERS, HONG], NEW = [...CANDIDATES, ...WALKIN];      // OLD：本來就在店裡、或有自己故事的人，離開過才會出現在徵人文的回覆裡
+const LIKES = { cai: 'praise', xue: 'praise', an: 'food', fen: 'drink', qin: 'praise', zhu: 'praise' };
+// 再來的時候開口的第一句。fire 被資遣、tired 累到走的、storm 颱風天走的、no 上次說過不用、talk 上次沒談成、wait 履歷還在抽屜裡
+const SAY$4 = {
+  fire: ['「圍裙我還留著，洗好了。」', '「這張徵人文，寫的是我的位子吧？」', '「在家休息了幾天，手有點癢。」'],
+  tired: ['「上次是真的累壞了。睡了三天，好多了。」', '「我休息夠了。下次累的時候，我會先跟你說。」'],
+  storm: ['「那天我是真的生氣。氣消了，就想回來了。」'],
+  no: ['「上次你說先不用。現在呢？」', '「我又看到你們在找人，就再來問問看。」', '「想了幾天，我還是比較想來你們這裡。」'],
+  talk: ['「上次沒談成，我回去又想了一下。」', '「上次講到一半，我們再聊聊？」'],
+  wait: ['「我的履歷，你看過了嗎？」', '「我還在等你們的電話。」', '「我的履歷在你們抽屜裡，還沒有去別間問。」'],
+}, SAYX = { guo: '「……我又來了。」', wei: '「報告！我又來了！」', an: '「……我可以再回來嗎？」' };      // 話少的人、喊報告的人，有自己的說法
+// 在店裡做過的人，不用再自我介紹一次
+const BACK$3 = { hi: ['「好久不見。……也才幾天啦。」', '「我又來了。這次不用帶我認識環境了吧？」'], work: '「碗放哪裡、哪個鍋子會黏，我閉著眼睛都知道。」', life: '「休息的這幾天，每天還是同一個時間醒來。」', why: '「別的地方我也去看過了。還是這裡的飯比較香。」' };
+const BACKNO = { honest: '「有多累，我會不知道嗎？」他把袖子捲起來，反而更想回來了。', refer: '「那邊也在找人？……好，我去看看。有空再回來吃飯。」', meal: '他吃完，把碗拿去洗，放回原來的位置。「……我還是想回來。」', blunt: '「喔，好。」他把圍裙留在櫃檯上，摺得整整齊齊。' };
+const at = (l, id, n = 0) => l[[...id].reduce((a, c) => a + c.charCodeAt(0), n) % l.length];
+
+const Hire = {
+  // 記下是哪一天、怎麼走的。在店裡做過的人，學會的手藝也一起記著
+  hireLeft(id, w, def) { const a = this.s.away ||= {}, o = a[id] = { ...a[id], d: this.s.day, w }; if (def) { o.g = 1; o.v = Math.round(abilOf(def)); } },
+  // 還要幾天才會再看徵人文，0 是現在就找得到。颱風天走掉的人，照颱風那邊說好的日子
+  hireWait(id) { const s = this.s, t = s.ty, a = (s.away || {})[id]; return t && t.back && t.quit.includes(id) ? Math.max(0, t.back - s.day) : a ? Math.max(0, a.d + AWAY$1 - s.day) : 0; },
+  // 這個人是不是回頭的：{ w 怎麼走的, g 在店裡做過, line 開口第一句 }；沒見過的人是 null
+  hireHow(id, drawer) {
+    const s = this.s, a = (s.away || {})[id] || {}, c = this.candidate(id) || {}, g = !!a.g || (s.gone || []).includes(id) || STARTERS.some(x => x.id === id), w = a.w || ((s.gone || []).includes(id) ? 'fire' : (s.nope || []).includes(id) ? 'no' : ((s.info || {})[id] || {}).tries && s.cool[id] !== s.day ? 'talk' : drawer ? 'wait' : '');
+    return w ? { w, g, line: ta(w === 'soft' && c.again || SAYX[id] && w !== 'wait' && SAYX[id] || at(SAY$4[w] || SAY$4.no, id, a.d), c) } : null;
+  },
+  // 看到徵人文會回的人；先後是：沒見過的、離開過或說過不用的、履歷已經在抽屜裡的
+  jobPool(role) { const s = this.s; return [...NEW, ...OLD].filter(x => !x.minor && (!role || x.role === role) && !s.staff.some(q => q.id === x.id) && s.cool[x.id] !== s.day && !this.hireWait(x.id) && (NEW.includes(x) || s.cands.includes(x.id) || this.hireHow(x.id))); },
+  jobRank(id) { return this.s.cands.includes(id) ? 2 : this.hireHow(id) ? 1 : 0; },
+  // 一個人都沒有的時候，老實說為什麼：最快幾天後會有人（0 是今天談過的，明天再貼）；-1 是會的人都在我們店裡了
+  jobNone(role) { const s = this.s, l = [...NEW, ...OLD].filter(x => !x.minor && x.role === role && !s.staff.some(q => q.id === x.id) && (NEW.includes(x) || this.hireHow(x.id) || this.hireWait(x.id))).map(x => this.hireWait(x.id)); return l.length ? Math.min(...l) : -1; },
+  likeOf(id) { return (TALK$3[id] || {}).like || LIKES[id] || 'praise'; },
+  // 投履歷、應徵名單、徵人文的回覆要顯示的樣子：回頭的人說的話不一樣
+  hireFace(c) {
+    const h = c && this.hireHow(c.id); if (!h) return c; const o = { ...c, say: h.line, back: h.g ? 'g' : 'n' }; if (!h.g) return o;
+    return { ...o, bio: '在店裡做過，東西放哪裡都知道。', cv: ['滿福小吃部　做過一陣子', '（其他的，你都知道了）'], note: '圍裙洗得乾乾淨淨，跟履歷一起放在櫃檯上。', soft: 'refer', stub: 'honest', no: Object.fromEntries(Object.entries(BACKNO).map(([k, v]) => [k, ta(v, c)])) };
+  },
+  // 面談用的：說過的話、真正的手藝、老不老實、在意什麼
+  hireTalk(id) {
+    const c = this.candidate(id), h = this.hireHow(id), a = (this.s.away || {})[id] || {}, t = { like: this.likeOf(id), real: abilOf(c), honest: HONEST[id] ?? 0.9, ...TALK$3[id] }; if (!h) return t;
+    return h.g ? { ...t, real: Math.max(t.real, a.v || 0), hi: at(BACK$3.hi, id, a.d), work: BACK$3.work, life: BACK$3.life, why: BACK$3.why, back: 1 } : { ...t, hi: h.line };
+  },
+  // 上工了：以前的事就不記了
+  hireIn(id) { const s = this.s; s.nope = (s.nope || []).filter(x => x !== id); s.gone = (s.gone || []).filter(x => x !== id); if (s.away) delete s.away[id]; if (s.info[id]) s.info[id] = { ...s.info[id], tries: 0 }; },
 };
 
 /* ===== backroom.js ===== */
@@ -5886,8 +5960,6 @@ const RV_STAR = { great: 5, nurse: 5, photo: 5, good: 4, wcgood: 4, slow: 2, wcq
 const Phone = {
   jobName(k) { return (JOBS.find(j => j[0] === k) || [])[1] || ROLE[k]; },
   pitchName(k) { return PT[k]; },
-  // 還沒來過的人。kai 還沒成年，不會出現在網路上
-  jobPool(role) { const s = this.s, on = id => s.staff.some(x => x.id === id) || s.cands.includes(id) || (s.nope || []).includes(id) || (s.gone || []).includes(id); return [...CANDIDATES, ...WALKIN].filter(x => !x.minor && (!role || x.role === role) && !on(x.id)); },
   // 現在不能貼徵人文的原因；可以就回傳空字串
   jobBlock() {
     const rt = this.rt; if (this.phase !== 'service' || !rt.open || rt.closing) return '開店的時候才能貼'; if (this.s.staff.length >= MAX_STAFF) return `已經 ${MAX_STAFF} 個人，請滿了`;
@@ -5895,21 +5967,23 @@ const Phone = {
   },
   cmdJob(role, pitch) {
     const s = this.s, rt = this.rt; if (this.jobBlock() || !PT[pitch]) return null; const pool = this.jobPool(role), n = Math.min(pool.length, s.rep >= 75 ? 3 : 2), who = [];
-    for (let i = 0; i < n; i++) { const c = this.weighted(pool.filter(x => !who.includes(x.id)), x => (TALK$3[x.id] || {}).like === pitch ? 3 : 1); who.push(c.id); }
-    let t = rt.clock + 5; rt.job = { role, pitch, time: this.clockText(), wait: who.map(id => ({ id, t: (t += 3 + this.rand() * 5) })), list: [], none: !n, seen: true };
+    for (let i = 0; i < n; i++) { const l = pool.filter(x => !who.includes(x.id)), r = Math.min(...l.map(x => this.jobRank(x.id))), c = this.weighted(l.filter(x => this.jobRank(x.id) === r), x => this.likeOf(x.id) === pitch ? 3 : 1); who.push(c.id); }      // 誰會回看 hire.js：沒見過的人先，再來是離開過的，最後才是履歷已經在抽屜裡的
+    let t = rt.clock + 5; rt.job = { role, pitch, time: this.clockText(), wait: who.map(id => ({ id, t: (t += 3 + this.rand() * 5) })), list: [], none: !n, why: n ? null : this.jobNone(role), seen: true };
     this.day.log.push(`在網路上徵${this.jobName(role)}`); this.sfx('good'); return rt.job;
   },
   // 回覆會一則一則來。回過的人先放進應徵名單，沒叫他來的話，明天早上在「員工」那一頁等
   jobTick() {
-    const rt = this.rt, J = rt.job; if (!J || !J.wait.length || rt.clock < J.wait[0].t) return; const { id } = J.wait.shift(), s = this.s, c = this.candidate(id); if (!c || s.staff.some(x => x.id === id)) return;
-    if (!s.cands.includes(id)) s.cands.push(id); (s.like ||= {})[id] = J.pitch; J.list.push({ id, st: 'new', time: this.clockText() }); J.seen = false; this.sfx('paper'); this.toast(`${c.name}回了你的徵人文，拿手機看看`, 'info');
+    const rt = this.rt, J = rt.job; if (!J || !J.wait.length || rt.clock < J.wait[0].t) return; const { id } = J.wait.shift(), s = this.s, c = this.candidate(id);
+    // 等回覆的這幾分鐘，他自己先走進店裡來了：換別人回；沒有別人的話，手機上照實說
+    if (!c || s.staff.some(x => x.id === id) || this.hireWait(id) || s.cool[id] === s.day) { const l = this.jobPool(J.role).filter(x => ![...J.wait, ...J.list].some(q => q.id === x.id)).sort((a, b) => this.jobRank(a.id) - this.jobRank(b.id)); if (l.length) { J.wait.push({ id: l[0].id, t: rt.clock + 4 }); J.wait.sort((a, b) => a.t - b.t); } else if (!J.wait.length && !J.list.length) { J.none = true; J.why = this.jobNone(J.role); } return; }
+    const h = this.hireHow(id, s.cands.includes(id)); if (!s.cands.includes(id)) s.cands.push(id); (s.like ||= {})[id] = J.pitch; J.list.push({ id, st: 'new', time: this.clockText(), say: h ? h.line : '', g: !!(h && h.g) }); J.seen = false; this.sfx('paper'); this.toast(h && h.g ? `${c.name}看到徵人文，說想回來上班` : `${c.name}回了你的徵人文，拿手機看看`, 'info');
   },
   // 叫他現在過來：走原本投履歷的流程，到櫃檯前面談
   callBlock(id) { const rt = this.rt, s = this.s; return s.staff.length >= MAX_STAFF ? '人請滿了' : rt.closing || rt.clock > rt.lastOrder - 6 ? '快休息了，明天早上談' : s.cool[id] === s.day ? '今天談過了' : ''; },
   cmdCall(id) { const rt = this.rt, q = rt.job && rt.job.list.find(x => x.id === id); if (!q || q.st !== 'new' || this.callBlock(id)) return false; q.st = 'come'; this.s.seen['ap_' + id] = 1; rt.plan.events.push({ id: 'apply', t: rt.clock + 3, tries: 0, who: id }); this.sfx('order'); return true; },
   cmdPass(id) { const q = this.rt.job && this.rt.job.list.find(x => x.id === id); if (!q || q.st !== 'new') return false; q.st = 'no'; this.nope(id); this.sfx('tap'); return true; },
   // 徵人文寫的剛好是他在意的事，面談一開始就比較有好感
-  pitchBonus(id) { const k = (this.s.like || {})[id]; return !k ? 0 : (TALK$3[id] || {}).like === k ? 16 : 4; },
+  pitchBonus(id) { const k = (this.s.like || {})[id]; return !k ? 0 : this.likeOf(id) === k ? 16 : 4; },
   // 評論一寫下來字就決定了，手機上看到的和打烊後看到的是同一則
   reviewText(cat) { const a = REVIEWS[cat], n = this.day.reviews.filter(r => r.cat === cat).length; return a[(this.s.day * 3 + n) % a.length]; },
 };
@@ -7265,6 +7339,21 @@ const TALES = {
     ['「我想開一間自己的便當店，本子寫了七年了。菜色都排好了，就是不敢。」', '可以給我看看嗎？', '她從圍裙口袋拿出一本油油的小本子。「……你是第一個看的喔。」', '那就開在我們隔壁', '「那我不就搶你生意？哈哈哈！」'],
     ['「我把本子第一頁的日期塗掉了。不是放棄喔，是改成『準備好的那一天』。在這裡，我慢慢知道怎麼帶人了。」', '開幕那天，我去排第一個', '「說好了喔！我幫你留一支雞腿。」', '在那之前，先借我們店用', '「好，利息是一天一顆滷蛋。」'],
   ],
+  xia: [
+    ['「這條疤是我第一年燙的。師傅說，炒菜的人都會有一條。後來我教新人，都先教他們怎麼樣才不會有。」', '你一定是很好的師傅', '「……沒有人這樣講過。他們都說我很兇。」', '現在還會痛嗎？', '「下雨前會癢，比氣象報告還準。」'],
+    ['「我剛去掌鍋的時候，客人會跑到廚房門口看，說，欸，真的是女生在炒。」', '那他們後來有說好吃嗎？', '「有啊。吃完就不看我了，都在看鍋子。」', '那你怎麼回他？', '「我說，要看可以，不要擋到出菜的。」'],
+    ['「我兒子畢業典禮，我穿裙子去。他同學說，你媽媽好漂亮。我兒子說，她炒菜的時候更漂亮。」', '我也這樣覺得', '她把毛巾拉起來擦臉，擦了好久。「流汗啦。」', '那件裙子還在嗎？', '「在啊。等你開分店那天，我再穿。」'],
+  ],
+  rong: [
+    ['「我五歲就會打蛋了，站在板凳上，我爸炒、我打。客人說，老闆，你女兒好厲害。我爸說，不對，她才是老闆。」', '你爸一定很驕傲', '「他嘴巴都不講。可是那張板凳，他到現在都還留著。」', '那你一次可以打幾顆？', '「兩隻手各一顆！你要看嗎？」'],
+    ['「攤子收掉那天，我爸把最後一盤炒飯給我吃，說以後想吃就自己炒。我炒了一個月，都不是那個味道。」', '可能是少了他在旁邊', '她愣了一下，拿出手機。「……我叫他明天來店裡坐。」', '差在哪裡？', '「他說差一個夜市。我到現在還聽不懂。」'],
+    ['「我今年又去比賽了。第一名是我，第二名是我爸。他下台的時候一直笑，笑得比我還大聲。」', '他等這一天很久了', '「他說他是忘記放鹽。……我知道他沒有忘。」', '那明年還要比嗎？', '「要啊！換他來搶我的。」'],
+  ],
+  jin: [
+    ['「有個孩子每天把青椒藏在口袋，口袋都是綠的。我就把青椒切成星星。隔天他跑來廚房說，阿姨，今天的星星好好吃。」', '你還記得他的名字嗎？', '「記得啊。他現在都當爸爸了，他的小孩也不吃青椒。」', '青椒可以切成星星喔？', '「橫著切啊。來，我切給你看。」'],
+    ['「我煮了二十八年的午餐，自己都是兩點才吃，吃冷的。退休那天，六年級的孩子端了一碗熱的來，說，阿姨，今天換你先吃。」', '（盛一碗熱的）今天也換你先吃', '她捧著那碗飯，笑了好久。「你們這些孩子喔。」', '那碗好吃嗎？', '「鹹死了。我全部吃完。」'],
+    ['「我走在路上，常常有大人跟我說阿姨好。我想不起來是誰，他就說，我是那個不吃紅蘿蔔的啦。」', '你把好多小孩煮大了', '「……哎唷，被你講得我好像很偉大。」', '那你想起來了嗎？', '「想起來了！他現在比我高兩個頭！」'],
+  ],
   xi: [
     ['「我剛剛看到一段，念給你聽。『牠不會講很大聲的話，牠只是每天早上都在。』……我覺得好像在說這間店。」', '也很像在說你', '她把書蓋在臉上。「……你這樣，我會看不下去啦。」', '這本書在講什麼？', '「講一隻知更鳥，住在一間小吃部的招牌後面。」'],
     ['「Sol 改裝坊的車，送來的時候都壞壞的，走的時候都會發亮。這裡也一樣，餓的人走進來，走的時候也會發亮。」', '那我們算是同行耶', '「嗯！我們都是修東西的。」', '你比較喜歡哪一邊？', '「這邊有滷肉飯。」'],
@@ -7330,7 +7419,7 @@ const BACKX = {
 const PAL = { noon: 6, late: 4, hit: 8, best: 3, stay: 0.5, ease: 0.9 };
 const GAIN = { chat: 12, joke: 12, towel: 12, drink: 14, quilt: 14 };
 // 每個人平常比較想要什麼（一半的時候是這個，一半隨機）
-const LIKE = { cai: 'towel', xue: 'chat', an: 'joke', fen: 'drink', qin: 'towel', zhu: 'joke', mei: 'chat', zhong: 'drink', hao: 'towel', wei: 'drink', hui: 'chat', kun: 'drink', lan: 'chat', lun: 'towel', tou: 'joke', ping: 'joke', guo: 'towel', ya: 'joke', xi: 'chat' };
+const LIKE = { cai: 'towel', xue: 'chat', an: 'joke', fen: 'drink', qin: 'towel', zhu: 'joke', mei: 'chat', zhong: 'drink', hao: 'towel', wei: 'drink', hui: 'chat', kun: 'drink', lan: 'chat', lun: 'towel', tou: 'joke', ping: 'joke', guo: 'towel', ya: 'joke', xi: 'chat', xia: 'drink', rong: 'joke', jin: 'chat' };
 const SHE = ['xue', 'fen', 'qin', 'zhu', 'mei', 'hui', 'lan', 'ping', 'ya', 'xi'];
 const taOf = d => SHE.includes(d.id) || (d.look && d.look.f) ? '她' : '他';
 
@@ -7393,7 +7482,7 @@ const Pal = {
 const PAY = { day: 17, nine: 100, ten: 200, again: 5, ask: 2, mood: 20 };
 const sumOf = d => Math.round(abilOf(d)) + Math.round(d.stam), upTo = d => { const n = sumOf(d); return n >= 10 ? PAY.ten : n >= 9 ? PAY.nine : 0; };
 const SAY$2 = {
-  xi: '「560 是我喜歡的數字，袋子上還是寫 560 好不好？多的那包，我寫『說故事的錢』。」', tou: '「我以為你要叫我去搬瓦斯。……謝謝。真的。」', jie: '「加薪！老闆，我今天可以搬五箱高麗菜！」', kai: '「電吉他！我的電吉他！……好啦，我先去擦桌子。」', ping: '「我可以跟我媽講嗎？她一定不相信。」', wei: '「報告！收到！……我可以小聲地說耶嗎？」', an: '「……真的喔。那我去把水槽再刷一次。」', kun: '「我太太會以為我中獎。」', guo: '「……嗯。」他把湯又撈了一次浮沫。', ya: '「那我洗碗要再快一點。你可以計時。」', hong: '「第一次有人說我值得加薪。」',
+  xi: '「560 是我喜歡的數字，袋子上還是寫 560 好不好？多的那包，我寫『說故事的錢』。」', tou: '「我以為你要叫我去搬瓦斯。……謝謝。真的。」', jie: '「加薪！老闆，我今天可以搬五箱高麗菜！」', kai: '「電吉他！我的電吉他！……好啦，我先去擦桌子。」', ping: '「我可以跟我媽講嗎？她一定不相信。」', wei: '「報告！收到！……我可以小聲地說耶嗎？」', an: '「……真的喔。那我去把水槽再刷一次。」', kun: '「我太太會以為我中獎。」', guo: '「……嗯。」他把湯又撈了一次浮沫。', ya: '「那我洗碗要再快一點。你可以計時。」', hong: '「第一次有人說我值得加薪。」', xia: '「加薪喔？那火再幫你開大一格。」', rong: '「我可以打電話跟我爸講嗎？……爸！我加薪了！……他說他也要來應徵。」', jin: '「在學校二十八年，加薪都是貼在公布欄。第一次有人當面跟我說。」',
 };
 const GEN = ['「真的假的？我今天要提早來開門！」', '「謝謝老闆。我會好好做。」', '「那我今天晚餐可以加一顆滷蛋嗎？」', '「你有在看喔……我以為沒人發現。」'];
 
@@ -8172,7 +8261,7 @@ const Typhoon = {
   tyRest() { for (const x of this.s.staff) this.s.shift[x.id] = [0, 0]; this.sfx('good'); },
   // 還排人上班：被排到的人直接不做。隔幾天氣消了，才能再去找他們談
   tyQuit() {
-    const s = this.s, l = this.tyWork(), T = s.ty; if (!l.length) return []; s.staff = s.staff.filter(x => !l.includes(x)); for (const x of l) { delete s.shift[x.id]; delete T.shift[x.id]; (s.gone ||= []).push(x.id); } s.quits += l.length; for (const x of s.staff) x.mood = clamp$n(x.mood - 12, 0, 100);
+    const s = this.s, l = this.tyWork(), T = s.ty; if (!l.length) return []; s.staff = s.staff.filter(x => !l.includes(x)); for (const x of l) { delete s.shift[x.id]; delete T.shift[x.id]; (s.gone ||= []).push(x.id); this.hireLeft(x.id, 'storm', x); } s.quits += l.length; for (const x of s.staff) x.mood = clamp$n(x.mood - 12, 0, 100);
     T.quit = l.map(x => x.id); T.back = s.day + TY.back; this.rep(TY.rep, '颱風天叫員工上班', 1); this.sfx('bad'); return l;
   },
   tyGo() { if (this.day.ty !== 2 || this.phase !== 'morning' || this.tyWork().length) return false; this.phase = 'storm2'; this.emit('phase', 'storm2'); return true; },
@@ -8602,7 +8691,7 @@ class Game {
   fire(id) {
     const s = this.s, def = s.staff.find(x => x.id === id); if (!def) return;
     s.staff = s.staff.filter(x => x.id !== id); delete s.shift[id];
-    s.money -= def.wage; this.day.misc -= def.wage; this.day.sever = (this.day.sever || 0) + def.wage; this.day.log.push(`資遣${def.name}，給了一天工資`); (this.day.fired ||= []).push(def.name); (s.gone ||= []).push(id);
+    s.money -= def.wage; this.day.misc -= def.wage; this.day.sever = (this.day.sever || 0) + def.wage; this.day.log.push(`資遣${def.name}，給了一天工資`); (this.day.fired ||= []).push(def.name); (s.gone ||= []).push(id); this.hireLeft(id, 'fire', def);
     const st = this.rt.staff.find(x => x.def === def);
     if (st) { this.rt.staff = this.rt.staff.filter(x => x !== st); this.go(st.p, P$1.spawnL.x, P$1.spawnL.z, () => this.remove(st.p)); }
     for (const o of s.staff) o.mood = clamp$m(o.mood - 4, 0, 100);
@@ -9643,7 +9732,7 @@ class Game {
     // 耐心磨光的人，第一次會先放話，第二次就真的不來了
     s.flags.warnToday = null;
     const worn = s.staff.filter(x => !x.temp && x.mood < 9 + CL.mood * -2).sort((a, b) => a.mood - b.mood)[0];
-    if (worn && worn.warned) { s.staff = s.staff.filter(x => x !== worn); s.flags.quitToday = worn.name; s.quits++; (s.gone ||= []).push(worn.id); }
+    if (worn && worn.warned) { s.staff = s.staff.filter(x => x !== worn); s.flags.quitToday = worn.name; s.quits++; (s.gone ||= []).push(worn.id); this.hireLeft(worn.id, 'tired', worn); }
     else if (worn) { worn.warned = true; s.flags.warnToday = worn.name; }
     for (const x of s.staff) {
       // 睡一覺會回復，但累過頭的人回不滿
@@ -9729,7 +9818,7 @@ class Game {
   }
   clockText() { const c = Math.floor(this.rt.clock); return `${String(Math.floor(c / 60)).padStart(2, '0')}:${String(c % 60).padStart(2, '0')}`; }
 }
-Object.assign(Game.prototype, Life, Manage, Plan, Rep, Night, Goals, Loo, Walkin, Yard, Nurse, Join, Trouble, Supper, Clues, MomChat, Ideas2, Insp, Fun, Outside, Xi, Phone, Ach, Cover, Bday, Supplies, Cleanup, Backroom, After, Judge, Due, Chores, Sign, Vet, Pal, Pay, Sweet, Noon, MomBack, Typhoon, Again);
+Object.assign(Game.prototype, Life, Manage, Plan, Rep, Night, Goals, Loo, Walkin, Yard, Nurse, Join, Trouble, Supper, Clues, MomChat, Ideas2, Insp, Fun, Outside, Xi, Hire, Phone, Ach, Cover, Bday, Supplies, Cleanup, Backroom, After, Judge, Due, Chores, Sign, Vet, Pal, Pay, Sweet, Noon, MomBack, Typhoon, Again);
 Game.prototype.LOOKS = VISITORS;
 P$1.photo0 = P$1.photo[0];
 
@@ -13603,6 +13692,8 @@ function hair(m, L, R) {
   const brow = L.hat === 'band' ? 0.46 : 1, side = a => a < 0.7 ? Math.min(brow, lerp$3(0.6, 0.42, a / 0.7)) : a < 1.25 ? lerp$3(0.42, -0.02, (a - 0.7) / 0.55) : a < 1.75 ? 0.16 : lerp$3(0.0, -0.5, Math.min(1, (a - 1.75) / 0.6));
   const long = a => a < 0.75 ? Math.min(brow, lerp$3(0.6, 0.4, a / 0.75)) : a < 1.2 ? lerp$3(0.4, -0.35, (a - 0.75) / 0.45) : -0.62;
   const fringe = (n = 5, len = 0.07, sweep = 0.02) => { for (let i = 0; i < n; i++) { const u = (i / (n - 1) - 0.5) * 2, a = u * 0.72, p = headPt(a, 0.86, F, 0.09), q = headPt(a + 0.05, 0.6, F, 0.15), e = headPt(a + sweep * 5, 0.6 - len * 5, F, 0.1); tuft(p, q, e, 0.032, 0.004, i % 2 ? hc : hi, 0.5); } };
+  // 從頭帶下面出來的瀏海：p 是每一撮的位置，out 往兩邊撥開多少（沒戴頭帶就從頭髮裡長出來）
+  const wisp = (p, len, out) => p.forEach((a, i) => { const b = L.hat === 'band' ? 0.4 : 0.62, e = a + Math.sign(a) * 0.16 * out + 0.05; tuft(headPt(a, b, F, L.hat === 'band' ? -0.02 : 0.06), headPt((a + e) / 2, b - 0.17, F, 0.066), headPt(e, b - 0.3 - len - (i % 2) * 0.05, F, 0.05), 0.03, 0.004, i % 2 ? hc : hi, 0.45); });
   // 帽子底下的頭髮：貼著頭，只露出瀏海和臉旁邊兩撮
   if (L.hood) { shell(side, 0.05, 6, 0.012); for (let i = 0; i < 6; i++) { const a = (i / 5 - 0.5) * 1.5; tuft(headPt(a, 0.7, F, 0.0), headPt(a + 0.03, 0.52, F, 0.07), headPt(a + 0.1, 0.3 - (i % 2) * 0.05, F, 0.06), 0.021, 0.004, i % 2 ? hc : hi, 0.5); } if (L.f) for (const s of [1, -1]) tuft(headPt(s * 0.8, 0.42, F, 0.05), headPt(s * 0.9, 0.0, F, 0.08), headPt(s * 0.84, -0.5, F, 0.06), 0.027, 0.004); }
   else switch (L.kerchief ? 'wrap' : L.hair) {
@@ -13624,6 +13715,15 @@ function hair(m, L, R) {
     case 'crew': shell(a => side(a) + 0.02, 0.06, 7, 0.016); break;
     case 'pony': shell(side, 0.07); fringe(5, 0.075, 0.03); m.box(0.05, 0.028, 0.05, 0, 0.085, -0.19, L.tieC || '#C8322B', { b: 0.008 }); m.tube([[0, 0.092, -0.185], [0, 0.096, -0.226], [0, 0.066, -0.266], [0, 0.006, -0.288], [0, -0.06, -0.28], [0.004, -0.12, -0.258], [0.012, -0.178, -0.246]], [0.022, 0.04, 0.05, 0.05, 0.042, 0.028, 0.003], 9, hc, { cols: [hc, hc, gl, hi, hc, hc, lo] }); for (const [s, l] of [[1, 0.02], [-1, 0]]) m.tube([[s * 0.016, 0.084, -0.215], [s * 0.034, 0.05, -0.262], [s * 0.04, -0.012, -0.278], [s * 0.032, -0.075, -0.262], [s * 0.026, -0.14 + l, -0.244]], [0.014, 0.026, 0.027, 0.02, 0.003], 6, hi); for (const s of [1, -1]) tuft(headPt(s * 0.9, 0.5, F, 0.08), headPt(s * 1.02, 0.05, F, 0.1), headPt(s * 1.0, -0.4, F, 0.06), 0.017, 0.002); break;
     case 'bun': shell(side, 0.07); fringe(4, 0.05, -0.03); m.rock(0.072, 0, 0.215, -0.07, hc, { j: 0.03, top: gl, sy: 0.86, detail: 2 }); m.tube([[-0.05, 0.178, -0.05], [0, 0.17, -0.015], [0.05, 0.178, -0.05]], 0.011, 4, L.tieC || '#2F8F7F'); break;
+    case 'topbun': {      // 高高的丸子頭：綁在頭頂，從正面也看得到；瀏海中分，臉旁邊留兩撮
+      shell(side, 0.07); wisp([-0.7, -0.42, 0.42, 0.7], 0.04, 1); m.rock(0.074, 0, 0.276, -0.03, hc, { j: 0.02, top: gl, sy: 0.84, detail: 2 }); m.tube(Array.from({ length: 13 }, (_, i) => { const u = i / 12, g = u * 8.6, r = lerp$3(0.0725, 0.02, u); return [Math.sin(g) * r, lerp$3(0.266, 0.338, u), -0.03 + Math.cos(g) * r]; }), 0.0085, 5, hi, { flat: 0.7 });
+      m.tube(Array.from({ length: 13 }, (_, i) => [Math.sin(i / 6 * Math.PI) * 0.05, 0.224, -0.03 + Math.cos(i / 6 * Math.PI) * 0.05]), 0.0115, 6, L.tieC || '#C8322B'); for (const s of [1, -1]) tuft(headPt(s * 1.06, 0.3, F, 0.0), headPt(s * 1.04, -0.14, F, 0.1), headPt(s * 0.9, -0.66, F, 0.07), 0.022, 0.003); break; }
+    case 'braid': {      // 兩條麻花辮：從耳朵後面垂到下巴旁邊，一股壓著一股（再長的話，手舉起來會戳進袖子）
+      shell(side, 0.066); wisp([-0.62, -0.3, 0.02, 0.34, 0.64], 0.02, 0);
+      for (const s of [1, -1]) {
+        const P = u => [s * (0.139 + 0.035 * Math.sin(u * 1.7)), lerp$3(-0.055, -0.168, u), lerp$3(-0.082, -0.004, u)], tie = L.tieC || '#C8322B'; for (let i = 0; i < 6; i++) { const u = i / 5, q = P(u), z = i % 2 ? 1 : -1; m.rock(lerp$3(0.034, 0.0215, u), q[0] + s * 0.004 * z, q[1], q[2] + 0.009 * z, i % 2 ? hi : hc, { detail: 1, soft: 1, j: 0.02, sy: 0.84, rx: z * 0.5, top: i % 2 ? gl : hi }); }
+        const e = P(1.21), f = P(1.44); m.rock(0.0185, e[0], e[1], e[2], tie, { detail: 1, soft: 1, j: 0, sy: 0.62 }); m.tube([[e[0], e[1] - 0.004, e[2]], [f[0] + s * 0.004, f[1] + 0.008, f[2]], [f[0] + s * 0.008, f[1] - 0.012, f[2] + 0.004]], [0.012, 0.0165, 0.003], 6, hc);
+      } break; }
     case 'long': shell(long, 0.075); fringe(5, 0.085, 0.02); curtain(m, hc, hi, { n: 12, a0: 1.06, ridge: 0.011, tip: 0.02, vary: 0.03, path: a => { const q = headPt(a, -0.55, F, 0.16); return [...crown(headPt, F, a), headPt(a, -0.2, F, 0.132), q, [q[0] * 1.02, -0.205, q[2] * 1.05], [q[0] * 0.95, -0.285, q[2] * 1.0]]; } }); break;
     case 'flow': shell(long, 0.075); fringe(5, 0.085, 0.02); flowHair(m, F, headPt, hc, hi); break;
     case 'bob': shell(long, 0.09); fringe(6, 0.085, 0); curtain(m, hc, hi, { n: 12, a0: 1.0, ridge: 0.011, tip: 0.007, vary: 0.012, path: a => { const q = headPt(a, -0.5, F, 0.22); return [...crown(headPt, F, a, 1.08), headPt(a, -0.2, F, 0.172), q, [q[0] * 1.0, -0.125, q[2] * 1.02], [q[0] * 0.86, -0.158, q[2] * 0.9]]; } }); break;
@@ -13653,7 +13753,7 @@ function hair(m, L, R) {
     const g = T.map(t => ring(t, 0.185)); m.skinRows(g, cc, { open: true }); m.skinRows(T.map(t => ring(t, 0.165)), shade(cc, 0.5), { open: true, inner: true }); const top = g[T.length - 1], c = [0, HR[1] * F.long * 1.2 + 0.006, 0]; for (let i = 0; i < n; i++) m.tri(top[i], top[i + 1], c, cc);
     const lo = T.filter(t => t <= 0.62); m.tube([...lo.map(t => ring(t, 0.178)[0]), headPt(0.3, 0.655, F, 0.18), headPt(0, 0.67, F, 0.183), headPt(-0.3, 0.655, F, 0.18), ...lo.slice().reverse().map(t => ring(t, 0.178)[n])], 0.011, 5, shade(cc, 0.84));
   }
-  if (L.kerchief) { const k = L.kerchief, g = []; for (let j = 0; j <= 5; j++) { const r = []; for (let i = 0; i < N; i++) { const a = i / N * 6.283, d = Math.min(a, 6.283 - a); r.push(headPt(a, lerp$3(d < 0.9 ? 0.56 : d < 1.8 ? 0.2 : -0.12, 0.985, j / 5), F, 0.12)); } g.push(r); } for (let j = 0; j < 5; j++) for (let i = 0; i < N; i++) { const q = (i + 1) % N; m.quad(g[j][i], g[j][q], g[j + 1][q], g[j + 1][i], (i + j * 2) % 5 === 0 ? '#C8322B' : k); } const c = [0, 0.218 * F.long, 0]; for (let i = 0; i < N; i++) m.tri(g[5][i], g[5][(i + 1) % N], c, k); for (let i = 0; i < N; i++) { const q = (i + 1) % N, u = p => p.map(v => v * 0.88); m.quad(g[0][q], g[0][i], u(g[0][i]), u(g[0][q]), shade(k, 0.72)); } for (const s of [1, -1]) m.tube([[0, -0.03, -0.2], [s * 0.05, -0.05, -0.235], [s * 0.075, -0.1, -0.23]], [0.016, 0.02, 0.004], 4, k, { flat: 0.4 }); }
+  if (L.kerchief) { const k = L.kerchief, g = []; for (let j = 0; j <= 5; j++) { const r = []; for (let i = 0; i < N; i++) { const a = i / N * 6.283, d = Math.min(a, 6.283 - a); r.push(headPt(a, lerp$3(d < 0.9 ? 0.56 : d < 1.8 ? 0.2 : -0.12, 0.985, j / 5), F, 0.12)); } g.push(r); } for (let j = 0; j < 5; j++) for (let i = 0; i < N; i++) { const q = (i + 1) % N; m.quad(g[j][i], g[j][q], g[j + 1][q], g[j + 1][i], (i + j * 2) % 5 === 0 ? L.kerC || '#C8322B' : k); } const c = [0, 0.218 * F.long, 0]; for (let i = 0; i < N; i++) m.tri(g[5][i], g[5][(i + 1) % N], c, k); for (let i = 0; i < N; i++) { const q = (i + 1) % N, u = p => p.map(v => v * 0.88); m.quad(g[0][q], g[0][i], u(g[0][i]), u(g[0][q]), shade(k, 0.72)); } for (const s of [1, -1]) m.tube([[0, -0.03, -0.2], [s * 0.05, -0.05, -0.235], [s * 0.075, -0.1, -0.23]], [0.016, 0.02, 0.004], 4, k, { flat: 0.4 }); }
 }
 
 // 布料的每個頂點跟著誰：前面跟著抬起來的大腿，後面跟著往後踢的腿。跟多少是算出來的，坐下時剛好蓋在腿上，不陷進去也不飄起來
@@ -13800,9 +13900,9 @@ function build(L) {
 
 // 補齊外觀：沒有指定的臉型、鞋子等，用種子隨機決定，同一個人永遠長一樣
 const s0Of = Math.sin;
+const seedOf = look => { if (look.seed) return look.seed; let h = 7; for (const ch of JSON.stringify(look)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return (h % 100000) + 1; };
 function norm(look) {
-  let h = 7; for (const ch of JSON.stringify(look)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const L = { ...look }; L.seed = L.seed || (h % 100000) + 1; const r = rng(L.seed);
+  const L = { ...look }; L.seed = seedOf(look); const r = rng(L.seed);
   L.f = L.f ?? ['pony', 'bun', 'long', 'perm', 'bob', 'flow'].includes(L.hair);
   if (L.hair === 'short') L.hair = ['short', 'side', 'spiky', 'crew'][Math.floor(r() * 4)];
   if (['cap', 'helmet', 'hat'].includes(L.hair) && !L.capC) { L.capC = L.hc; L.hc = L.elder ? '#A8A29A' : '#2A1C16'; }
@@ -14109,7 +14209,7 @@ class People {
     return { B, bones };
   }
   // 全店換新圍裙（look.own 是自己帶來的圍裙，不換）
-  dress(p) { const k = this.uni && p.look.apron && !p.look.own && (p.kind === 'staff' || p.kind === 'mgr') ? { ...p.look, apron: '#1F7A68', bib: undefined, uni: 1 } : p.look; const m = this.masked && COOKS.includes(p.role) ? { ...k, mask: '#BFE0E8' } : k; return p.rc ? coat(m, p.rc) : m; }
+  dress(p) { const k = this.uni && p.look.apron && !p.look.own && (p.kind === 'staff' || p.kind === 'mgr') ? { ...p.look, apron: '#1F7A68', bib: undefined, uni: 1 } : p.look; const m = this.masked && COOKS.includes(p.role) ? { ...k, mask: '#BFE0E8' } : k, o = p.rc ? coat(m, p.rc) : m; return o === p.look ? o : { ...o, seed: seedOf(p.look) }; }      // 換了衣服還是同一張臉：眼鏡、臉型、鞋子都照原來的
   // 廚房的人上班時間戴口罩，午休、打烊就拿下來
   maskUp(on) { if (!!this.masked === on) return; this.masked = on; this.redo.push(...[...this.map.values()].filter(o => COOKS.includes(o.p.role)).map(o => o.p)); }      // 一格換一個人，畫面才不會頓
   // 換一套衣服（口罩、雨衣）：姿勢接著原來的。有雨衣的人兩套都留著，出門再穿就不用重做
@@ -14863,7 +14963,7 @@ const GUIDE = [
   { id: 'truck', i: 'truck', t: '貨車來卸貨', l: [['', '右邊廁所前面黃色框框是卸貨區。藍色的是阿土伯蔬果，橘色的是小胖鳥雜貨，有時候會開來卸貨。那些貨媽媽出國前就付過錢了。'], ['truck', '點頭上的貨車，派一個人過去清點，點完就會搬進廚房。'], ['', '放著不管，司機會自己放了就走，貨常常會少。']] },
   { id: 'chair', i: 'chair', t: '訂位、併桌、兒童椅', l: [['phone', '接訂位電話，先問一句要不要兒童椅，再記下電話號碼。沒問兒童椅的話，到時候可能會手忙腳亂。'], ['resv', '四顆星以後，會有人冒充訂位。客人說他有訂位，點他頭上的圖案，拿訂位表核對姓氏、人數、電話前四碼。有一樣對不上，就請他到外面候位。'], ['chair', '兒童椅一共八張，疊成兩疊收在門口內的右邊。小小孩沒椅子坐，點他就會有人去搬。'], ['resv', '客人快到的時候，員工會來問要不要先擺桌。先擺好，客人會很開心。'], ['join', '五、六個人坐不下一張方桌。圓桌也滿了，就點他們頭上的長桌，問要不要併桌。沒去問，店員等一下也會問。最多併兩張，三張太長他們不肯。'], ['resv', '照先來後到坐，圓桌只給五、六個人的。排在前面的那組要併兩張，先空出來的方桌會替他們留著，桌上的牌子寫「留給 6 位」。'], ['glass', '沙漏下面寫「等大桌」，是現在沒有能併的桌子。寫「等圓桌」，是他們想圍著圓桌吃。']] },
   { id: 'rep', i: 'star', t: '口碑和星星', l: [['star', '口碑 25 分是二星，50 分三星，75 分四星，100 分五星。一開始只有二星。'], ['', '做好事、客人寫好評，口碑會加。被投訴、突發狀況沒處理好，口碑會扣。一次大概五分。'], ['', '口碑愈高，來的客人愈多，要求也愈高：三星以後，同一件好事加得比較少。自己貼錢辦的社區活動不打折。'], ['', '早上的「活動」會寫口碑加多少。自己貼的錢愈多，口碑漲得愈多，想先賺錢還是先賺口碑，你自己決定。']] },
-  { id: 'mob', i: 'mobile', t: '你的手機', l: [['mobile', '左下角的手機，點開來遊戲會先暫停。'], ['pan', '食譜：每道菜要什麼料、還能做幾份，秘方線索也在這裡。'], ['cv', '招攬：人手不夠就上網徵人，中午、晚上各能貼一次。'], ['', '有人回訊息，可以叫他現在過來談。談得來，當場就上工。沒空理他，明天早上在「員工」那一頁等你。'], ['star', '評論：口碑和星星為什麼會動，看客人寫了什麼就知道。']] },
+  { id: 'mob', i: 'mobile', t: '你的手機', l: [['mobile', '左下角的手機，點開來遊戲會先暫停。'], ['pan', '食譜：每道菜要什麼料、還能做幾份，秘方線索也在這裡。'], ['cv', '招攬：人手不夠就上網徵人，中午、晚上各能貼一次。'], ['', '有人回訊息，可以叫他現在過來談。談得來，當場就上工。沒空理他，明天早上在「員工」那一頁等你。'], ['', '離開的人、說過不用的人，過三天看到徵人文，還會再回。'], ['star', '評論：口碑和星星為什麼會動，看客人寫了什麼就知道。']] },
   { id: 'ach', i: 'medal', t: '成就和禮物', l: [['medal', '顧店的時候做到特別的事，就會拿到成就。手機最右邊那一頁看得到全部，早上在「店裡」也有。'], ['gift', '湊滿 3、6、9、12、15、17、20、23、25 個，隔天早上都會有人送東西來，一共九樣，每樣都有一點好處。'], ['sun', '有三個成就，要等媽媽回來以後、繼續顧店才做得到。'], ['', '收到以後，點點看，它們會動。']] },
   { id: 'cv', i: 'talk', t: '有人來投履歷', l: [['', '從第二天開始，會有人拿著履歷走到櫃檯前面。'], ['talk', '看起來不錯：請他坐下來談。聊對了他就會留下來，當場上工。'], ['', '還在考慮：履歷先留著，明天早上在「員工」那一頁再談。'], ['', '不太適合：好好勸他。每個人聽得進去的話不一樣，說錯了他反而更想來。'], ['sun', '第六天，門口的候位長椅上會坐著一個女生。走出去，說個故事給她聽。']] },
   { id: 'kid', i: 'kid', t: '小朋友和遊樂角', l: [['', '右下角的遊樂角一次可以容納三個小朋友。有人在玩，那一桌會更有耐心。'], ['kid', '沒去玩的可能會滿場跑，撞到端菜的人。點他一下，叫他回去坐好。']] },
@@ -14933,8 +15033,8 @@ const PhoneUI = {
     const g = this.g, s = g.s, J = g.rt.job, no = g.jobBlock(), meal = g.rt.per === 'lunch' ? '中午' : '晚上', cnt = r => s.staff.filter(x => x.role === r).length;
     const head = `<p class="jn"><span>現在 <b class="num">${s.staff.length}</b>／${MAX_STAFF} 人</span><span>${JOBS.map(([k, n]) => `${n} ${cnt(k)}`).join('　')}</span></p>`;
     if (J) {
-      J.seen = true; const card = q => { const c = g.candidate(q.id), t = g.s.staff.find(x => x.id === q.id), bl = g.callBlock(q.id), st = t ? 'in' : q.st; return `<div class="jr${st === 'no' ? ' no' : ''}">${this.face(c.look, 'lg')}<div><h4>${c.name}<small>${c.age} 歲．${g.jobName(c.role)}．日薪 ${fmt$5(c.wage)}</small></h4><p>${c.say}</p><small>${c.bio}</small></div>${st === 'in' ? '<p class="jst gn">已經來上班了</p>' : st === 'come' ? `<p class="jst">${s.cool[q.id] === s.day ? '今天談過了' : '在路上了，到了會站在櫃檯前面'}</p>` : st === 'no' ? '<p class="jst">婉拒了</p>' : `<div class="two"><button type="button" class="btn sm" data-act="mob-pass" data-v="${q.id}">不適合</button><button type="button" class="btn sm pri" data-act="mob-call" data-v="${q.id}"${bl ? ' disabled' : ''}>${bl || `請${heOf(c)}現在過來`}</button></div>`}</div>`; };
-      return `${head}<div class="jad"><b>誠徵　${g.jobName(J.role)}</b><p>${g.pitchName(J.pitch)}</p><small>滿福小吃部．${J.time} 貼出</small></div>${J.list.length ? J.list.slice().reverse().map(card).join('') : ''}<p class="hint">${J.none ? '沒有人回。會做這個的，附近都問過了，下一餐換找別的人手。' : J.wait.length ? '貼出去了，等一下就會有人回。可以先回去顧店。' : `${meal}的回覆都在這裡了。沒叫來的人，明天早上在「員工」那一頁等你。`}</p>`;
+      J.seen = true; const card = q => { const c = g.candidate(q.id), t = g.s.staff.find(x => x.id === q.id), bl = g.callBlock(q.id), st = t ? 'in' : q.st; return `<div class="jr${st === 'no' ? ' no' : ''}">${this.face(c.look, 'lg')}<div><h4>${c.name}<small>${c.age} 歲．${g.jobName(c.role)}．日薪 ${fmt$5(c.wage)}</small></h4><p>${q.say || c.say}</p><small>${q.g ? '在店裡做過，東西放哪裡都知道。' : c.bio}</small></div>${st === 'in' ? '<p class="jst gn">已經來上班了</p>' : st === 'come' ? `<p class="jst">${s.cool[q.id] === s.day ? '今天談過了' : '在路上了，到了會站在櫃檯前面'}</p>` : st === 'no' ? '<p class="jst">婉拒了</p>' : `<div class="two"><button type="button" class="btn sm" data-act="mob-pass" data-v="${q.id}">不適合</button><button type="button" class="btn sm pri" data-act="mob-call" data-v="${q.id}"${bl ? ' disabled' : ''}>${bl || `請${heOf(c)}現在過來`}</button></div>`}</div>`; };
+      return `${head}<div class="jad"><b>誠徵　${g.jobName(J.role)}</b><p>${g.pitchName(J.pitch)}</p><small>滿福小吃部．${J.time} 貼出</small></div>${J.list.length ? J.list.slice().reverse().map(card).join('') : ''}<p class="hint">${J.none ? `沒有人回。${J.why < 0 ? '會做這個的，都已經在我們店裡了。' : J.why ? `剛離開、剛婉拒的人，過 ${J.why} 天才會再看徵人文。` : '今天談過的人，明天再貼貼看。'}` : J.wait.length ? '貼出去了，等一下就會有人回。可以先回去顧店。' : `${meal}的回覆都在這裡了。沒叫來的人，明天早上在「員工」那一頁等你。`}</p>`;
     }
     if (no) return `${head}<p class="hint">${no}。</p>`;
     const r = this.jrole || 'server', p = this.jpitch || 'food', chip = (l, on, act) => l.map(([k, n]) => `<button type="button" class="${k === on ? 'on' : ''}" data-act="${act}" data-v="${k}">${n}</button>`).join('');
@@ -15656,7 +15756,7 @@ const Scenes = {
   },
   talkResult() {
     const T = this.g.talkDeal(), c = T.c, yes = T.state === 'yes', ab = abilOf(c), low = T.t.real < ab, up = T.t.real > ab;
-    this.dlg({ face: this.face(c.look, 'xl'), blue: yes, tag: yes ? '錄取' : '沒有談成', title: c.name, text: `${T.line}${yes ? `\n\n日薪 ${T.offer} 元，${T.live ? '現在就開始上班' : '從今天中午開始上班'}。${low ? `（${SKILL_LABEL[c.role]}跟履歷有一點落差，慢慢教。）` : up ? `（${SKILL_LABEL[c.role]}比履歷寫的還要好！）` : ''}` : T.gone ? `\n\n${heOf(c)}把履歷收回去，看來不會再來了。` : `\n\n明天還可以再約一次。這次聊過的，${heOf(c)}會記得。`}`, choices: btn('talk-ok', yes ? `歡迎加入，${c.name}` : '好，我知道了', '', 'pri') });
+    this.dlg({ face: this.face(c.look, 'xl'), blue: yes, tag: yes ? '錄取' : '沒有談成', title: c.name, text: `${T.line}${yes ? `\n\n日薪 ${T.offer} 元，${T.live ? '現在就開始上班' : '從今天中午開始上班'}。${low ? `（${SKILL_LABEL[c.role]}跟履歷有一點落差，慢慢教。）` : up ? `（${SKILL_LABEL[c.role]}比履歷寫的還要好！）` : ''}` : T.gone ? `\n\n${heOf(c)}把履歷收回去了。過幾天再貼徵人文，說不定還會遇到${heOf(c)}。` : `\n\n明天還可以再約一次。這次聊過的，${heOf(c)}會記得。`}`, choices: btn('talk-ok', yes ? `歡迎加入，${c.name}` : '好，我知道了', '', 'pri') });
   },
 
   // ================= 投履歷 =================
@@ -15664,7 +15764,7 @@ const Scenes = {
   resume(c) { return `<div class="rsm"><span class="clip"></span><h3>履歷表</h3><div class="rp">${this.face(c.look, 'lg')}<p><b>${c.name}</b><br>${c.age} 歲<br>應徵　${ROLE[c.role]}<br>希望日薪　${fmt$1(c.wage)}</p></div><ul>${(c.cv || [c.bio.replace(/。$/, '')]).map(x => `<li>${x}</li>`).join('')}</ul></div>`; },
   applyDraw(ev) {
     const g = this.g, c = ev.ctx.c, full = g.s.staff.length >= MAX_STAFF, w = this.w; w.focus(3.2, 8.7, 5.6);
-    this.dlg({ cls: 'apc', face: this.resume(c), blue: 1, tag: '應徵', title: `${c.name}來投履歷`, note: c.bio, text: c.say, extra: c.note ? `<p class="nt">${this.ends(c.note)}</p>` : '', choices: `${btn('ap-talk', `請坐，我們聊聊${full ? `<small>人手已經 ${MAX_STAFF} 位，滿了</small>` : '<small>談得來，今天就能上工</small>'}`, '', full ? 'off' : 'pri')}${btn('ap-keep', '履歷先留著<small>明天早上再決定</small>')}${btn('ap-off', `勸${heOf(c)}打消念頭<small>想一下怎麼說比較好</small>`)}` });
+    this.dlg({ cls: 'apc', face: this.resume(c), blue: 1, tag: '應徵', title: `${c.name}${c.back === 'g' ? '回來了' : c.back ? '又來了' : '來投履歷'}`, note: c.bio, text: c.say, extra: c.note ? `<p class="nt">${this.ends(c.note)}</p>` : '', choices: `${btn('ap-talk', `請坐，我們聊聊${full ? `<small>人手已經 ${MAX_STAFF} 位，滿了</small>` : '<small>談得來，今天就能上工</small>'}`, '', full ? 'off' : 'pri')}${btn('ap-keep', '履歷先留著<small>明天早上再決定</small>')}${btn('ap-off', `勸${heOf(c)}打消念頭<small>想一下怎麼說比較好</small>`)}` });
   },
   offDraw() {
     const g = this.g, q = g.off, c = q.c, end = q.state !== 'open', ml = g.stockOf('rice') > 0 && g.stockOf('pork') > 0;
@@ -16084,7 +16184,7 @@ class UI {
   serviceTips() { const gap = this.g.dueGap(); if (gap) this.toast(`今天至少要賺 ${fmt(gap)} 元，打烊才付得出薪水和房租`, 'alert', null, 6000); if (this.g.s.day === 1 && this.g.rt.per === 'lunch' && !this.tips.go && !this.co) { this.tips.go = 1; this.toast('不知道怎麼做？點右上角的「？」翻說明書', 'info', null, 5200); } }
   renderGuide(from) {
     if (from) this.guideFrom = from; const at = this.hintAt || null; this.hintAt = null; if (this.guideFrom === 'live') { this.hideCard(); this.g.pause('guide', true); }
-    this.openSheet({ title: '菜鳥教學說明書', sub: '媽媽手寫，放在櫃檯抽屜。', sum: '不用一次看完，遇到了再翻就好。', btn: this.big('guide-close', this.guideFrom === 'live' ? '回去顧店' : '收起來'), body: `<div class="gd">${GUIDE.map(c => `<details name="gd"${c.id === at ? ' open' : ''}><summary><i>${ICON[c.i]}</i><b>${c.t}</b></summary><ul>${c.l.map(([ic, tx]) => `<li>${ic ? `<i>${ICON[ic]}</i>` : '<i class="dt"></i>'}<span>${tx}</span></li>`).join('')}</ul></details>`).join('')}</div>` });
+    this.openSheet({ title: '<span class="nb">菜鳥教學</span><span class="nb">說明書</span>', sub: this.ends('媽媽手寫，放在櫃檯抽屜。'), sum: this.ends('不用一次看完，遇到了再翻就好。'), btn: this.big('guide-close', this.guideFrom === 'live' ? '回去顧店' : '收起來'), body: `<div class="gd">${GUIDE.map(c => `<details name="gd"${c.id === at ? ' open' : ''}><summary><i>${ICON[c.i]}</i><b>${c.t}</b></summary><ul>${c.l.map(([ic, tx]) => `<li>${ic ? `<i>${ICON[ic]}</i>` : '<i class="dt"></i>'}<span>${this.ends(tx.replace(/ (?=\d)/g, '\u00a0').replace(/(\d) /g, '$1\u00a0'))}</span></li>`).join('')}</ul></details>`).join('')}</div>` });
     const o = this.el.sheet.querySelector('details[open]'); if (o) o.scrollIntoView({ block: 'nearest' });
   }
   guideClose() { const f = this.guideFrom; this.guideFrom = null; if (f === 'live') { this.closeSheet(); this.g.pause('guide', false); this.updateCtl(); } else if (f === 'book') this.openBook(); else if (f === 'intro') this.renderIntro(); else this.renderMorning(); }
@@ -16277,7 +16377,7 @@ class UI {
   drinkFill(mark) { const g = this.g, n = g.fillDrinks(mark); if (!n) return this.toast('現金不夠', 'bad'); this.audio.play('coin'); if (g.drinkGap().n) this.toast(`錢只夠補 ${n} 瓶，先補了快賣完的`, 'bad'); }
   resBody(resToday) { const s = this.g.s, d = s.day; return `<div class="cols"><div class="card"><h3>今天中午</h3>${this.resList(resToday.filter(r => r.per === 'lunch'))}</div><div class="card"><h3>今天晚上</h3>${this.resList(resToday.filter(r => r.per === 'dinner'))}</div></div>${s.res.some(r => r.day > d) ? `<div class="card"><h3>之後</h3><ul class="plain">${s.res.filter(r => r.day > d).map(r => `<li>${dayTx(r.day)}${PER[r.per]} <b class="num">${TIME(r.time)}</b>　${r.name}　<span class="nb">${r.size} 位</span>${r.hc ? `，兒童椅 ${r.hc} 張` : ''}${r.tel ? `<span class="nb tel num">${mask$1(r.tel)}</span>` : ''}</li>`).join('')}</ul></div>` : ''}<p class="hint">訂位的客人到之前四十分鐘，店裡會先留桌；快到的時候員工會來問要不要先擺好。兒童椅一共八張。五位以上坐圓桌，圓桌有兩張，坐滿了還能問客人要不要併桌。偶爾會有人訂了不來。</p>`; }
   renderMorning(keep) {
-    if (this.tyPage(keep)) return; const g = this.g, s = g.s, d = s.day, tab = this.tab, mk = g.marketNow(marketOf(d)), ty = g.day.ty, tr = g.day.tyR, cost = g.cartCost(), pr = PROMO[s.promo], resToday = s.res.filter(r => r.day === d), cands = s.cands.map(id => g.candidate(id)).filter(Boolean), newDish = DISHES.filter(x => x.unlock === d); let body = '';
+    if (this.tyPage(keep)) return; const g = this.g, s = g.s, d = s.day, tab = this.tab, mk = g.marketNow(marketOf(d)), ty = g.day.ty, tr = g.day.tyR, cost = g.cartCost(), pr = PROMO[s.promo], resToday = s.res.filter(r => r.day === d), cands = s.cands.map(id => g.hireFace(g.candidate(id))).filter(Boolean), newDish = DISHES.filter(x => x.unlock === d); let body = '';
     const due = g.dueOf(), gap = g.dueGap(cost + pr.cost);
     if (tab === 'today') {
       const todo = gap ? [`<b class="warn">今天至少要賺 ${fmt(gap)} 元</b>，打烊才付得出薪水 ${fmt(due - g.day.fixed)} 和房租水電 ${fmt(g.day.fixed)}，不然店就收了。`] : [], sg0 = g.suggest(), low = ALL_KEYS.filter(k => sg0[k] > g.cart[k]), dg = g.drinkGap();
@@ -16289,7 +16389,7 @@ class UI {
       body = `<div class="today">${this.tear(d)}<div><p class="sayq">${TYBRIEF[ty] || briefOf(d, s.after === d)}</p><p><span class="stamp${ty === 1 ? '' : ' g'}">天氣　${ty === 1 ? '颱風接近' : g.weather}</span>${ty === 1 ? '　<span class="hint">越晚客人越少</span>' : g.weather === '雨' ? '　<span class="hint">客人會少一些</span>' : ''}</p>${mk ? `<p class="hint">市場：${mk.note}</p>` : ''}</div></div>${this.goalCard()}${this.festCard()}<div class="card"><h3>開店前</h3><ul class="plain">${todo.map(t => `<li>${t}</li>`).join('')}</ul></div>${newDish.length ? `<div class="card nd"><div class="pics">${newDish.map(x => this.pic(x.id)).join('')}</div><div><h3>媽媽教的新菜</h3><p>今天起可以賣 <b>${newDish.map(x => `${x.name}（${x.price} 元）`).join('、')}</b>。要用到${Object.keys(newDish[0].use).map(k => ING[k].name).join('、')}。</p></div></div>` : ''}<button type="button" class="btn ink sm" data-act="guide" data-v="morning">菜鳥教學說明書</button>`;
     } else if (tab === 'buy') {
       if (this.buySeg === 'sweet' && !s.sweet) this.buySeg = 'food'; const sg = g.suggest(), sgm = this.buySeg || 'food'; body = this.buySegs() + (sgm === 'perk' ? this.perkBody() : `<div class="card"><p class="sayq">${sgm === 'food' ? `阿土伯：「${mk ? mk.note : '今天的菜都漂亮，要多少？'}」` : `小胖鳥雜貨：「${sgm === 'sweet' ? '做點心的料都是乾貨，放得久，價錢也不會跳來跳去。' : '餐盒、碗盤、清潔劑都有。缺什麼跟我說，啾！'}」`}</p><div class="row"><button type="button" class="btn sm" data-act="suggest">照建議量叫貨</button><button type="button" class="btn ink sm" data-act="clear">全部歸零</button><button type="button" class="btn pri sm osend" data-act="order-go"${cost && !this.isSent() ? '' : ' disabled'}>${cost && this.isSent() ? '已送出' : `送出訂單${cost ? `　${fmt(cost)} 元` : ''}`}</button></div></div>${sgm === 'sup' ? this.supBody() : `<div class="cols">${(sgm === 'sweet' ? SWEET_KEYS : ING_KEYS).map(k => { const I = ING[k], st = g.stockOf(k), ex = g.freshOf(k), p = g.prices[k], ch = p > I.cost * 1.12 ? '<span class="up">漲</span>' : p < I.cost * 0.9 ? '<span class="dn">便宜</span>' : ''; return `<div class="buy"><div class="nm"><i style="background:${I.hue}"></i>${I.name}<small>${p} 元 ${ch}</small></div><div class="step"><button type="button" data-act="buy" data-v="${k}" data-d="-5" aria-label="${I.name}減五份">−</button><output class="num">${g.cart[k]}</output><button type="button" data-act="buy" data-v="${k}" data-d="5" aria-label="${I.name}加五份">＋</button></div><div class="inf"><span class="nw">有 <b class="num">${st}</b> 份，</span><span class="nw">建議叫 <b class="num">${sg[k]}</b></span><br><span class="nw">${I.shelf >= 30 ? '放不壞' : `可放 ${I.shelf} 天`}</span>${ex ? '　' + `<span class="nw exp">${ex} 份今晚到期</span>` : ''}</div></div>`; }).join('')}</div>${sgm === 'sweet' ? '<p class="hint">試做一次要四份主料、三份砂糖；學會以後，賣一份各用一份。</p>' : this.drinkCard()}`}`);
-    } else if (tab === 'staff') body = `<h3 class="sec">來應徵的人</h3>${cands.length ? `<div class="cols">${cands.map(x => this.staffCard(x, true)).join('')}</div>` : `<p class="hint">${d === 1 ? '門口貼了徵人啟事，明天應該會有人來。' : '今天沒有新的人來應徵。'}</p>`}<h3 class="sec">現在的班底（${s.staff.length}／${MAX_STAFF}）</h3><div class="cols">${s.staff.map(x => this.staffCard(x, false)).join('')}</div><p class="hint">先問問題看人適不適合，再談薪水。廚房要有煮麵、炒菜、下手三個位置，外場至少兩個人，櫃檯是你自己站。每個人都有耐心：太忙、被催、遇到奧客會掉，掉到底就會出包，磨光兩次人就走了。閒下來也會偷懶，看到就點他一下。</p>`;
+    } else if (tab === 'staff') body = `<h3 class="sec">來應徵的人</h3>${cands.length ? `<div class="cols">${cands.map(x => this.staffCard(x, true)).join('')}</div>` : `<p class="hint">${d === 1 ? '門口貼了徵人啟事，明天應該會有人來。' : '今天沒有新的人來應徵。要找人的話，開店後拿手機貼徵人文。'}</p>`}<h3 class="sec">現在的班底（${s.staff.length}／${MAX_STAFF}）</h3><div class="cols">${s.staff.map(x => this.staffCard(x, false)).join('')}</div><p class="hint">先問問題看人適不適合，再談薪水。廚房要有煮麵、炒菜、下手三個位置，外場至少兩個人，櫃檯是你自己站。每個人都有耐心：太忙、被催、遇到奧客會掉，掉到底就會出包，磨光兩次人就走了。閒下來也會偷懶，看到就點他一下。</p>`;
     else if (tab === 'shift') body = this.shiftBody(); else if (tab === 'dev') body = this.devBody(); else if (tab === 'shop') body = this.shopBody();
     else if (tab === 'promo') body = `${this.promoBody()}<h3 class="sec">訂位</h3>${this.resBody(resToday)}`;
     if (tab === 'menu') body = `<div class="cols">${DISHES.map(x => { const lock = !g.unlocked(x), on = !s.off[x.id], can = Math.min(...Object.keys(x.use).map(k => Math.floor((g.stockOf(k) + g.cart[k]) / x.use[k]))); return `<div class="dish${lock ? ' lock' : on ? '' : ' off'}">${this.pic(x.id)}<b>${x.name}<span class="num">${x.price} 元</span></b>${lock ? `<span class="stamp k">第 ${x.unlock} 天</span>` : `<button type="button" class="sw${on ? ' on' : ''}" data-act="dish" data-v="${x.id}" aria-pressed="${on}">${on ? '在賣' : '停賣'}</button>`}<small>${lock ? '媽媽還沒教' : `料夠做 ${can} 份`}</small></div>`; }).join('')}</div>`;
